@@ -1,5 +1,6 @@
 import { createRenderer, fetchExhibit } from './gl.js';
-import { createLevel, entrance, exhibits, gallery, passable, portals } from './level.js';
+import { entrance, exhibits, firstOpenGallery, galleryAt, nearbyClosedGallery } from './layout.js';
+import { createLevel, passable } from './level.js';
 
 const byId = id => document.getElementById(id);
 const canvas = byId('scene');
@@ -80,22 +81,27 @@ function updateHud(modelErrors) {
     }
     return;
   }
-  if (eye.x > gallery.wall + .25 && eye.z < gallery.far && eye.z > gallery.near) {
-    place.textContent = '展室 01 · 风筝与陀螺';
-    const nearby = exhibits.find(exhibit => Math.hypot(exhibit.x-eye.x, exhibit.z-eye.z) < 2.25);
+  const currentGallery = galleryAt(eye.x, eye.z, .25);
+  if (currentGallery) {
+    place.textContent = '展室 ' + currentGallery.number + ' · ' + currentGallery.title;
+    const nearby = currentGallery.exhibits.find(exhibit => Math.hypot(exhibit.x-eye.x, exhibit.z-eye.z) < 2.25);
     if (nearby) {
       prompt(nearby.title + ' · ' + nearby.subtitle, '阅读展签', () => readExhibit(nearby));
     } else {
-      prompt(modelErrors.size ? '部分展品模型加载失败，仍可走近阅读展签。' : '走近展台，按 E 阅读展签。');
+      const hasModelError = currentGallery.exhibits.some(exhibit => modelErrors.has(exhibit.id));
+      prompt(hasModelError ? '部分展品模型加载失败，仍可走近阅读展签。' : '走近展台，按 E 阅读展签。');
     }
     return;
   }
   place.textContent = '博物馆走廊';
-  const sealed = portals.findIndex((z, index) => index > 0 && Math.abs(eye.z-z) < 1.35);
-  if (sealed !== -1 && eye.x > 1.45) {
-    prompt('展室 0' + (sealed+1) + ' · Coming soon');
+  const sealed = nearbyClosedGallery(eye.x, eye.z);
+  if (sealed) {
+    prompt('展室 ' + sealed.number + ' · Coming soon');
+  } else if (firstOpenGallery) {
+    const side = firstOpenGallery.side < 0 ? '左' : '右';
+    prompt('展室 ' + firstOpenGallery.number + ' 已开放，入口在走廊' + side + '侧。');
   } else {
-    prompt('第一间展室已开放，入口在走廊右侧。');
+    prompt('展室暂未开放。');
   }
 }
 

@@ -9,7 +9,7 @@ const models = new Map([
   ['/exhibits/gasing', new URL('../Asset/gasing.glb', import.meta.url)],
 ]);
 const files = new Set([
-  '/index.html', '/styles.css', '/src/museum.js', '/src/level.js', '/src/gl.js',
+  '/index.html', '/styles.css', '/src/museum.js', '/src/layout.js', '/src/level.js', '/src/gl.js',
 ]);
 const mime = {
   '.html': 'text/html; charset=utf-8',
