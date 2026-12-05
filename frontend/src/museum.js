@@ -1,6 +1,8 @@
 import { createRenderer, fetchExhibit } from './gl.js';
-import { entrance, exhibits, firstOpenGallery, galleryAt, nearbyClosedGallery } from './layout.js';
+import { doorClearance, drawDoor } from './doors.js';
+import { entrance, exhibits, galleryAt, groundHeight, nearbyGallery, openGallery } from './layout.js';
 import { createLevel, passable } from './level.js';
+import { material } from './materials.js';
 
 const byId = id => document.getElementById(id);
 const canvas = byId('scene');
@@ -10,12 +12,13 @@ const action = byId('interact');
 const actionLabel = byId('action-label');
 const exhibitDialog = byId('exhibit');
 const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
-const spawn = { x: 0, z: 0, yaw: 0, pitch: 0 };
+const spawn = { x: 0, z: 0, yaw: 0, pitch: .18 };
 const eye = { ...spawn };
 const keys = new Set();
 const touchKeys = new Map();
-let doorTarget = 0;
-let door = 0;
+const opening = new Set();
+const doorStates = new Map();
+let doorVersion = 0;
 let activeAction;
 let lastPrompt = '';
 let lastFrame = performance.now();
@@ -28,7 +31,9 @@ function rotate(dx, dy) {
 
 function reset() {
   Object.assign(eye, spawn);
-  door = doorTarget = 0;
+  opening.clear();
+  doorStates.clear();
+  doorVersion++;
   keys.clear();
   touchKeys.clear();
   canvas.focus({ preventScroll: true });
@@ -51,12 +56,12 @@ function controls(frameTime, walls) {
   const forward = Number(pressed('KeyW')) - Number(pressed('KeyS'));
   const strafe = Number(pressed('KeyD')) - Number(pressed('KeyA'));
   if (!forward && !strafe) return;
-  const stride = frameTime * 3.05 / Math.hypot(forward, strafe);
+  const stride = frameTime * 4.6 / Math.hypot(forward, strafe);
   const sx = Math.sin(eye.yaw), cz = Math.cos(eye.yaw);
   const x = eye.x + stride*(sx*forward + cz*strafe);
   const z = eye.z + stride*(cz*forward - sx*strafe);
-  if (passable(x, eye.z, walls, door)) eye.x = x;
-  if (passable(eye.x, z, walls, door)) eye.z = z;
+  if (passable(x, eye.z, walls, doorStates)) eye.x = x;
+  if (passable(eye.x, z, walls, doorStates)) eye.z = z;
 }
 
 function prompt(text, label, callback) {
@@ -71,19 +76,27 @@ function prompt(text, label, callback) {
 
 function updateHud(modelErrors) {
   if (eye.z < entrance.z) {
-    place.textContent = '博物馆入口';
-    if (doorTarget) {
-      prompt(door < .88 ? '大门正在打开。' : '大门已打开，向前进入博物馆。');
-    } else if (Math.abs(eye.x) < 1.85 && entrance.z - eye.z < 2.7) {
-      prompt('博物馆大门', '打开大门', () => { doorTarget = 1; });
+    place.textContent = '博物馆正门';
+    const bay = entrance.z-eye.z < 3.35 &&
+      entrance.bays.find(({ x }) => Math.abs(x-eye.x) < entrance.halfDoor+.45);
+    if (bay?.id === 'entrance') {
+      if (!doorStates.has(bay.id) && !opening.has(bay.id)) {
+        prompt('Pintu Utama · 入口', '打开大门', () => opening.add(bay.id));
+      } else {
+        prompt((doorStates.get(bay.id) ?? 0) < doorClearance ? '入口正在打开。' : '入口已打开，向前进入大厅。');
+      }
+    } else if (bay?.id === 'tickets') {
+      prompt('Kaunter Tiket · 售票处');
+    } else if (bay?.id === 'closed') {
+      prompt('Ditutup · 此门关闭');
     } else {
-      prompt('向前走到大门，按 E 开门。');
+      prompt('上台阶后向左走，左侧是可进入的正门。');
     }
     return;
   }
-  const currentGallery = galleryAt(eye.x, eye.z, .25);
+  const currentGallery = galleryAt(eye.x, eye.z);
   if (currentGallery) {
-    place.textContent = '展室 ' + currentGallery.number + ' · ' + currentGallery.title;
+    place.textContent = currentGallery.name + ' · ' + currentGallery.title;
     const nearby = currentGallery.exhibits.find(exhibit => Math.hypot(exhibit.x-eye.x, exhibit.z-eye.z) < 2.25);
     if (nearby) {
       prompt(nearby.title + ' · ' + nearby.subtitle, '阅读展签', () => readExhibit(nearby));
@@ -93,13 +106,17 @@ function updateHud(modelErrors) {
     }
     return;
   }
-  place.textContent = '博物馆走廊';
-  const sealed = nearbyClosedGallery(eye.x, eye.z);
-  if (sealed) {
-    prompt('展室 ' + sealed.number + ' · Coming soon');
-  } else if (firstOpenGallery) {
-    const side = firstOpenGallery.side < 0 ? '左' : '右';
-    prompt('展室 ' + firstOpenGallery.number + ' 已开放，入口在走廊' + side + '侧。');
+  place.textContent = 'Muzium Negara · 大厅';
+  const nearby = nearbyGallery(eye.x, eye.z);
+  if (nearby && !nearby.open) {
+    prompt(nearby.name + ' · Coming soon');
+  } else if (nearby && !doorStates.has(nearby.id) && !opening.has(nearby.id)) {
+    prompt(nearby.name + ' · ' + nearby.title, '打开雕花木门', () => opening.add(nearby.id));
+  } else if (nearby) {
+    prompt((doorStates.get(nearby.id) ?? 0) < doorClearance ? nearby.name + ' 的门正在打开。' : nearby.name + ' 已开门，可以进入。');
+  } else if (openGallery) {
+    const side = openGallery.side < 0 ? '左' : '右';
+    prompt(openGallery.name + ' 已开放，门在大厅' + side + '侧。');
   } else {
     prompt('展室暂未开放。');
   }
@@ -176,36 +193,38 @@ function start() {
   }
   attachControls();
   function draw() {
-    renderer.begin(eye);
+    renderer.begin({ ...eye, y: groundHeight(eye.z)+1.68 });
     renderer.draw(level.base);
-    const eased = door*door*(3-2*door);
-    for (const leaf of level.doors) {
-      renderer.draw(leaf.shape, [leaf.side*entrance.halfWidth,0,entrance.z], leaf.side*eased*1.57);
-    }
-    for (const plaque of level.signs) renderer.draw(plaque.shape, undefined, 0, 1, plaque.texture, 1);
+    for (const surface of level.surfaces) renderer.draw(surface.shape, undefined, 0, 1, surface.texture, surface.material);
+    for (const door of level.doors) drawDoor(renderer, door, doorStates.get(door.id) ?? 0);
     if (eye.z > entrance.z) {
       for (const exhibit of exhibits) {
         const model = models.get(exhibit.id);
         if (!model) continue;
         const y = exhibit.height - model.bottom*exhibit.size;
-        renderer.draw(model.shape, [exhibit.x,y,exhibit.z], exhibit.rotation, exhibit.size, model.texture, 2);
+        renderer.draw(model.shape, [exhibit.x,y,exhibit.z], exhibit.rotation, exhibit.size, model.texture, material.artifact);
       }
     }
   }
-  const drawn = { ...eye, door: -1, density: 0 };
+  const drawn = { ...eye, doorVersion: -1, density: 0 };
   function frame(now) {
     const elapsed = Math.min(.15, (now-lastFrame)/1000);
     lastFrame = now;
-    door = Math.min(doorTarget, door + elapsed*1.04);
+    for (const id of opening) {
+      const progress = Math.min(1, (doorStates.get(id) ?? 0) + elapsed*1.04);
+      doorStates.set(id, progress);
+      if (progress === 1) opening.delete(id);
+      doorVersion++;
+    }
     if (!exhibitDialog.open && (keys.size || touchKeys.size)) {
       const steps = Math.ceil(elapsed/.032);
       for (let step = 0; step < steps; step++) controls(elapsed/steps, level.walls);
     }
     updateHud(modelErrors);
     if (redraw || drawn.x !== eye.x || drawn.z !== eye.z || drawn.yaw !== eye.yaw ||
-      drawn.pitch !== eye.pitch || drawn.door !== door || drawn.density !== devicePixelRatio) {
+      drawn.pitch !== eye.pitch || drawn.doorVersion !== doorVersion || drawn.density !== devicePixelRatio) {
       draw();
-      Object.assign(drawn, eye, { door, density: devicePixelRatio });
+      Object.assign(drawn, eye, { doorVersion, density: devicePixelRatio });
       redraw = false;
     }
     requestAnimationFrame(frame);

@@ -33,7 +33,7 @@ uniform vec3 eye;
 out vec4 pixel;
 void main() {
   vec3 base = tint;
-  if (material != 0) {
+  if (material >= 1 && material <= 3) {
     vec4 sampleColor = texture(colorMap, texCoord);
     if (sampleColor.a < .5) discard;
     if (material == 1) {
@@ -53,8 +53,8 @@ void main() {
     float pattern = fract(sin(dot(floor(paving), vec2(12.9898,78.233))) * 43758.5453);
     base *= .80 + .13*grout + .08*pattern;
   }
-  if (material == 0 && point.z > 3.1 && point.x < 3.45 && abs(point.x) < 3.45) {
-    light += pow(.5 + .5*cos((point.z-6.)*.98), 3.)*.18;
+  if (material != 2) {
+    light += pow(.5 + .5*cos(point.z*.84), 3.)*.075;
   }
   float haze = 1. - exp(-length(point-eye)*.012);
   pixel = vec4(mix(base*light, vec3(.17,.18,.17), haze*.56),1.);
@@ -81,7 +81,7 @@ export function createRenderer(canvas) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(.085, .119, .116, 1);
+  gl.clearColor(.43, .59, .68, 1);
   const uniform = name => gl.getUniformLocation(program, name);
   const [eye, right, up, forward, offset, transform, lens, material] =
     ['eye', 'right', 'up', 'forward', 'offset', 'transform', 'lens', 'material'].map(uniform);
@@ -107,14 +107,14 @@ export function createRenderer(canvas) {
     return { vao, count: indices?.length ?? vertices.length / stride, indexed: Boolean(indices) };
   }
 
-  function texture(image) {
+  function texture(image, repeat = false) {
     const handle = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, handle);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
     return handle;
   }
 
@@ -132,7 +132,7 @@ export function createRenderer(canvas) {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const cy = Math.cos(camera.yaw), sy = Math.sin(camera.yaw);
       const cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
-      gl.uniform3f(eye, camera.x, 1.68, camera.z);
+      gl.uniform3f(eye, camera.x, camera.y, camera.z);
       gl.uniform3f(right, cy, 0, -sy);
       gl.uniform3f(up, -sy*sp, cp, -cy*sp);
       gl.uniform3f(forward, sy*cp, sp, cy*cp);

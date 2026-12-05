@@ -13,12 +13,27 @@ Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用�
 也可以在项目根目录运行 `npm --prefix frontend run dev`，打开 [HeritageVerse](http://127.0.0.1:4173)。需要 Node.js 18 或更新版本以及支持 WebGL 2 的浏览器。无需安装 npm 依赖。
 
 - 用 **WASD** 移动，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
-- 玩家从地面原点 `(0, 0, 0)` 出发，向前开门进入走廊。四间展室沿走廊按左、右、左、右排列。左侧第一间展室已开放，另外三扇门标有 **Coming soon**。
-- 展台上是 Wau Bulan（月亮风筝）与 Gasing（马来陀螺）。走近展台后按 **E** 阅读展签。
+- 玩家从地面原点 `(0, 0, 0)` 出发。沿台阶上去，从正面左侧的 **Pintu Utama** 按 **E** 开门。中间是展示用售票窗口，右侧封闭。
+- 进入大厅后，左侧从近到远是 **Gallery A、Gallery B**，右侧是 **Gallery C、Gallery D**。走到 Gallery B 门前按 **E** 打开雕花木门。其余三扇门标有 **Coming soon**。
+- Gallery B 的胡桃木地板展室内有 Wau Bulan（月亮风筝）与 Gasing（马来陀螺）。走近展台按 **E** 阅读展签。大厅二楼栏杆和后方楼梯属于场景布置，当前参观动线在一楼。
 
-服务端首次访问展品时从 `Asset/` 内的原始 GLB 文件生成浏览器用的轻量网格，并在本次运行期间缓存。下文是比赛项目的整体方案。
+### 3D 场景模块与接口
 
-展室位置、开放状态和展品清单集中配置在 `frontend/src/layout.js`。门框、展室、碰撞和参观提示都从这份配置读取。
+场景坐标以玩家起点为原点，`+Z` 是入馆方向，`+X` 是进门后的右侧，`Y` 是高度。大厅地面面积为改造前的 `4.5` 倍（约 `747.72` 场景单位²），Gallery B 为原开放展室的 `4.5` 倍（约 `340.93` 场景单位²）。
+
+| 模块 | 接口与职责 |
+|---|---|
+| `frontend/src/layout.js` | `entrance`、`lobby`、`galleryDimensions` 和 `galleries` 定义位置、大小和开放状态。`galleryAt(x, z)` 查询开放展室，`nearbyGallery(x, z)` 查询交互范围内的门，`groundHeight(z)` 返回当前楼面高度。 |
+| `frontend/src/exterior.js` / `lobby.js` / `gallery.js` | `buildExterior(scene, renderer, textures)`、`buildLobby(scene, renderer, textures)` 和 `buildGallery(scene, renderer, textures, gallery)` 分别生成正门与台阶、大厅、展室门框与内部。 |
+| `frontend/src/geometry.js` | `createSceneBuilder(renderer)` 提供 `block(...)`、`wall(...)`、`gable(...)`、`surface(vertices, texture, material)`。`wall` 同时登记地面碰撞；`finish()` 返回供渲染的 `base`、`surfaces` 与 `walls`。 |
+| `frontend/src/materials.js` | `createMaterials(renderer)` 创建可重复的大厅地砖和胡桃木贴图，以及窗格和雕花材质。`floor(...)`、`texturedPanel(...)` 和 `sign(...)` 将材质与招牌放进场景。 |
+| `frontend/src/doors.js` | `gates` 由入口和展厅配置生成。`buildDoor(...)` 生成门扇，`drawDoor(renderer, door, progress)` 绘制开门动画，`doorBlocks(gate, x, z, progress)` 判断通行。启用的门达到开启阈值后才可通过。 |
+| `frontend/src/level.js` / `museum.js` | `createLevel(renderer)` 组装场景，`passable(x, z, walls, doorStates)` 检查边界与碰撞。`doorStates` 是以门 ID 为键、开启进度为值的 `Map`。浏览器入口 `museum.js` 管理玩家、门状态、HUD 和展签。 |
+| `frontend/src/gl.js` / `exhibit-mesh.js` | `createRenderer(canvas)` 提供 WebGL 2 网格、纹理和绘制接口。`fetchExhibit(id, renderer)` 从 `GET /exhibits/:id` 加载展品。`prepareExhibit(buffer)` 将原始 GLB 转为轻量网格，服务端在本次运行期间缓存。 |
+
+调整门位或展品时，先改 `layout.js` 的展厅配置。要新增模型，在 `frontend/server.js` 的 `models` 注册 `/exhibits/<id>` 到对应 GLB，再在展厅的 `exhibits` 填入相同 `id`、相对门中心的 `offsetZ`、模型 `size` 和展签文字。新增浏览器模块时，把文件路由加入同一服务器的 `files` 清单。
+
+下文是比赛项目的整体方案。
 
 ---
 
