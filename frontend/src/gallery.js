@@ -38,14 +38,6 @@ export function buildGallery(scene, renderer, textures, gallery) {
     return;
   }
   floor(scene,{x:center,y,z,width,depth},textures.walnut,2.4);
-  // Furnish the larger plan along both long walls while leaving the route between doors clear.
-  for (const end of [-1,1]) {
-    const benchZ=z+end*depth*.36;
-    const benchX=inner+side*width*.55;
-    wall(benchX,y+.22,benchZ,2.65,.44,.78,c.walnut);
-    block(benchX,y+.47,benchZ,2.86,.12,.94,c.timber);
-    block(benchX,y+.55,benchZ,2.54,.04,.82,c.brass);
-  }
   for(const edge of [near,far]) {
     wall(center,y+height/2,edge,width,height,.26,c.dark);
     const toward=edge<z ? .15 : -.15;

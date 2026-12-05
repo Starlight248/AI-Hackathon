@@ -17,6 +17,7 @@ export const galleryDimensions = {
   width: sceneConfig.gallery.width, halfDepth: sceneConfig.gallery.depth / 2,
   halfDoor: 1.6,
 };
+const galleryPortalOffset = galleryDimensions.halfDepth * .7;
 
 const galleryPlans = [
   { id: 'A', side: 1, level: 1, open: false },
@@ -45,8 +46,8 @@ export const galleries = galleryPlans.map(plan => ({
   near: galleryCenter - galleryDimensions.halfDepth,
   far: galleryCenter + galleryDimensions.halfDepth,
   portals: [
-    { id: plan.id + '-entrance', role: 'entrance', z: galleryCenter - 5.65 },
-    { id: plan.id + '-exit', role: 'exit', z: galleryCenter + 5.65 },
+    { id: plan.id + '-entrance', role: 'entrance', z: galleryCenter - galleryPortalOffset },
+    { id: plan.id + '-exit', role: 'exit', z: galleryCenter + galleryPortalOffset },
   ],
   exhibits: (plan.exhibits ?? []).map(exhibit => ({
     ...exhibit,
