@@ -57,7 +57,8 @@ export function buildGallery(scene, renderer, textures, gallery) {
   ],side);
   for(const offset of [-6,-2.5,2.5,6]) {
     block(center,y+height-.23,z+offset,width,.15,.20,c.walnut);
-    for(const distance of [5,11.2,16]) {
+    for(const fraction of [.25,.5,.75]) {
+      const distance=width*fraction;
       block(inner+side*distance,y+height-.36,z+offset,1.12,.12,.30,c.brass);
       block(inner+side*distance,y+height-.44,z+offset,1.02,.045,.22,c.glow);
     }

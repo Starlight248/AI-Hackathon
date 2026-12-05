@@ -1,6 +1,6 @@
 import { createRenderer, fetchExhibit } from './gl.js';
 import { doorClearance, drawDoor } from './doors.js';
-import { entrance, exhibits, galleryAt, groundHeight, nearbyPortal, openGallery, stairBarrierZ } from './layout.js';
+import { buildingHeightScale, entrance, exhibits, galleryAt, groundHeight, nearbyPortal, openGallery, stairBarrierZ } from './layout.js';
 import { createLevel, passable } from './level.js';
 import { material } from './materials.js';
 
@@ -213,7 +213,7 @@ function start() {
   }
   attachControls();
   function draw() {
-    renderer.begin({ ...eye, y: groundHeight(eye.z)+1.68 });
+    renderer.begin({ ...eye, y: groundHeight(eye.z)*buildingHeightScale+1.68 });
     renderer.draw(level.base);
     for (const surface of level.surfaces) renderer.draw(surface.shape, undefined, 0, 1, surface.texture, surface.material);
     for (const door of level.doors) drawDoor(renderer, door, doorStates.get(door.id) ?? 0);
@@ -221,7 +221,7 @@ function start() {
       for (const exhibit of exhibits) {
         const model = models.get(exhibit.id);
         if (!model) continue;
-        const y = exhibit.height - model.bottom*exhibit.size;
+        const y = exhibit.height*buildingHeightScale - model.bottom*exhibit.size;
         renderer.draw(model.shape, [exhibit.x,y,exhibit.z], exhibit.rotation, exhibit.size, model.texture, material.artifact);
       }
     }

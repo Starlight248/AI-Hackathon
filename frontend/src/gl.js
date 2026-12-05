@@ -1,5 +1,8 @@
+import { buildingHeightScale as configuredHeightScale } from './layout.js';
+
 const vertexSource = `#version 300 es
 precision highp float;
+precision highp int;
 layout(location=0) in vec3 position;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec2 uv;
@@ -8,6 +11,8 @@ uniform vec3 eye, right, up, forward;
 uniform vec3 offset;
 uniform vec4 transform;
 uniform vec2 lens;
+uniform float buildingHeightScale;
+uniform int material;
 out vec3 point, surfaceNormal, tint;
 out vec2 texCoord;
 vec3 rotate(vec3 p) {
@@ -15,6 +20,7 @@ vec3 rotate(vec3 p) {
 }
 void main() {
   point = rotate(position * transform.z) + offset;
+  if (material != 2) point.y *= buildingHeightScale;
   surfaceNormal = rotate(normal);
   tint = color;
   texCoord = uv;
@@ -25,6 +31,7 @@ void main() {
 
 const fragmentSource = `#version 300 es
 precision highp float;
+precision highp int;
 in vec3 point, surfaceNormal, tint;
 in vec2 texCoord;
 uniform sampler2D colorMap;
@@ -83,9 +90,10 @@ export function createRenderer(canvas) {
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(.43, .59, .68, 1);
   const uniform = name => gl.getUniformLocation(program, name);
-  const [eye, right, up, forward, offset, transform, lens, material] =
-    ['eye', 'right', 'up', 'forward', 'offset', 'transform', 'lens', 'material'].map(uniform);
+  const [eye, right, up, forward, offset, transform, lens, material, buildingHeightScale] =
+    ['eye', 'right', 'up', 'forward', 'offset', 'transform', 'lens', 'material', 'buildingHeightScale'].map(uniform);
   gl.uniform1i(uniform('colorMap'), 0);
+  gl.uniform1f(buildingHeightScale, configuredHeightScale);
 
   function buffer(target, data) {
     const handle = gl.createBuffer();

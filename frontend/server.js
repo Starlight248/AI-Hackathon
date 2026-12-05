@@ -9,13 +9,14 @@ const models = new Map([
   ['/exhibits/gasing', new URL('../Asset/gasing.glb', import.meta.url)],
 ]);
 const files = new Set([
-  '/index.html', '/styles.css', '/src/museum.js', '/src/layout.js', '/src/level.js', '/src/gl.js',
+  '/index.html', '/styles.css', '/scene-config.json', '/src/museum.js', '/src/layout.js', '/src/level.js', '/src/gl.js',
   '/src/geometry.js', '/src/materials.js', '/src/doors.js', '/src/exterior.js', '/src/lobby.js', '/src/gallery.js', '/src/stairs.js',
 ]);
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
 };
 const prepared = new Map();
 

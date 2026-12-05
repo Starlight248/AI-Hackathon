@@ -18,7 +18,7 @@ export function buildExterior(scene, renderer, textures) {
     block(side*9.72,.58,9.8,.56,1.26,8.2,c.cream);
     block(side*10.02,1.26,10,.65,.20,8.5,c.roof);
     block(side*10.4,.8,6,.75,1.6,1.2,c.ivory);
-    const wing = side*15.25;
+    const wing = side*(lobby.halfWidth+6.275);
     block(wing,floor/2,z+.52,12.55,floor,1.9,c.limestone);
     block(wing,floor+2.18,z+.52,12.55,4.36,1.9,c.cream);
     block(wing,floor+4.47,z+.28,13.05,.25,2.7,c.roof);

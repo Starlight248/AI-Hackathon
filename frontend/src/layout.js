@@ -1,4 +1,7 @@
+import sceneConfig from '../scene-config.json' with { type: 'json' };
+
 export const areaMultiplier = 4.5;
+export const buildingHeightScale = sceneConfig.building.heightScale;
 export const entrance = {
   z: 14, floor: 1.68, halfDoor: 1.63,
   bays: [
@@ -7,12 +10,11 @@ export const entrance = {
     { id: 'closed', x: 4.6, title: 'Ditutup', subtitle: 'Closed' },
   ],
 };
-export const lobby = { halfWidth: 9, height: 10.2, start: entrance.z, upperRise: 4.95, upperWalkway: 2 };
-lobby.end = lobby.start + (6.7 * 24.8 * areaMultiplier) / (2 * lobby.halfWidth);
+export const lobby = { halfWidth: sceneConfig.lobby.width / 2, height: 10.2, start: entrance.z, upperRise: 4.95, upperWalkway: 2 };
+lobby.end = lobby.start + sceneConfig.lobby.depth;
 const galleryCenter = (lobby.start + lobby.end) / 2;
-const roomWidth = 19;
 export const galleryDimensions = {
-  width: roomWidth, halfDepth: (10.45 * 7.25 * areaMultiplier) / roomWidth / 2,
+  width: sceneConfig.gallery.width, halfDepth: sceneConfig.gallery.depth / 2,
   halfDoor: 1.6,
 };
 
@@ -48,7 +50,7 @@ export const galleries = galleryPlans.map(plan => ({
   ],
   exhibits: (plan.exhibits ?? []).map(exhibit => ({
     ...exhibit,
-    x: plan.side * (lobby.halfWidth + 11.2),
+    x: plan.side * (lobby.halfWidth + galleryDimensions.width / 2),
     z: galleryCenter + exhibit.offsetZ,
     height: entrance.floor + 1.06,
     rotation: -plan.side * Math.PI / 2,
