@@ -893,3 +893,5 @@ Future Business Model：
 优先完成 Wayang Kulit 的完整交互闭环，再考虑增加其他展品。
 
 **Build Small. Think Big. Deliver a Working Demo.**
+
+https://chatgpt.com/s/cx_6b143a842b08819196674b93811ae6d4
