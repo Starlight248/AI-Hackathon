@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
@@ -28,7 +29,7 @@ function exhibit(path) {
 }
 
 const port = Number(process.env.PORT || 4173);
-createServer(async (request, response) => {
+const server = createServer(async (request, response) => {
   if (!['GET', 'HEAD'].includes(request.method)) {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
@@ -51,4 +52,17 @@ createServer(async (request, response) => {
     console.error(error);
     response.writeHead(500).end();
   }
-}).listen(port, '127.0.0.1', () => console.log('HeritageVerse http://127.0.0.1:' + port));
+});
+
+server.listen(port, '127.0.0.1', () => {
+  const url = 'http://127.0.0.1:' + server.address().port + '/';
+  console.log('HeritageVerse ' + url);
+  if (process.platform === 'win32' && process.argv.includes('--open')) {
+    const browser = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', url], {
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+    browser.on('error', () => console.error('Open this address in your browser: ' + url));
+    browser.unref();
+  }
+});

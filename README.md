@@ -8,7 +8,9 @@
 
 ## 本地 3D 展厅
 
-在项目根目录运行 `npm --prefix frontend run dev`，打开 [HeritageVerse](http://127.0.0.1:4173)。需要 Node.js 18 或更新版本以及支持 WebGL 2 的浏览器。无需安装 npm 依赖。
+Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用端口，并在服务器就绪后打开默认浏览器。保持启动窗口运行即可继续参观。
+
+也可以在项目根目录运行 `npm --prefix frontend run dev`，打开 [HeritageVerse](http://127.0.0.1:4173)。需要 Node.js 18 或更新版本以及支持 WebGL 2 的浏览器。无需安装 npm 依赖。
 
 - 用 **WASD** 移动，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
 - 玩家从地面原点 `(0, 0, 0)` 出发，向前开门进入走廊。右侧第一间展室已开放，另外三扇门标有 **Coming soon**。
