@@ -5,9 +5,20 @@
     "category": "Traditional Performing Arts",
     "model": "/models/wayang.glb",
     "description": "Traditional Malaysian shadow puppetry performed using intricately carved leather puppets (typically buffalo or goat hide) illuminated by an oil lamp or light source behind a translucent white cotton screen (kelir).",
-    "history": "Wayang Kulit has been practiced in the Malay Peninsula—particularly in Kelantan, Terengganu, and Kedah—for centuries. It evolved through regional cultural exchanges across Southeast Asia, blending Hindu-Buddhist epics such as the Ramayana (locally adapted as Hikayat Seri Rama) with local Malay folklore, humor, and Islamic values. In Kelantan, Wayang Kulit Siam is the most prominent living tradition, led by a master puppeteer known as the Tok Dalang.",
-    "culturalSignificance": "Wayang Kulit serves not only as community entertainment during harvests, weddings, and royal ceremonies, but also as a medium for moral storytelling, spiritual reflection, and social commentary. The Tok Dalang voices all characters, directs the traditional gamelan-style ensemble (including gendang, serunai, and gong), and manipulates the puppets simultaneously. It is recognized as a key intangible cultural heritage of Malaysia.",
+    "history": "Wayang Kulit has been practiced in the Malay Peninsula—particularly in Kelantan, Terengganu, and Kedah—for centuries. It evolved through regional cultural exchanges across Southeast Asia, blending epics such as the Ramayana (locally adapted as Hikayat Seri Rama) with local Malay folklore, humor, and Islamic values. In Kelantan, Wayang Kulit Kelantan is the most prominent living tradition, led by a master puppeteer known as the Tok Dalang.",
+    "culturalSignificance": "Wayang Kulit serves not only as community entertainment during harvests, weddings, and royal ceremonies, but also as a medium for moral storytelling, spiritual reflection, and social commentary. The Tok Dalang voices all characters, directs the traditional ensemble (including gendang, serunai, and gong), and manipulates the puppets simultaneously. It is recognized as a key intangible cultural heritage of Malaysia.",
     "source": "Jabatan Warisan Negara (Department of National Heritage, Malaysia) & UNESCO Intangible Cultural Heritage",
+    "referenceUrl": "https://www.heritage.gov.my/",
+    "references": [
+      {
+        "title": "Jabatan Warisan Negara (Department of National Heritage, Malaysia)",
+        "url": "https://www.heritage.gov.my/"
+      },
+      {
+        "title": "UNESCO Intangible Cultural Heritage — Wayang Puppet Theatre",
+        "url": "https://ich.unesco.org/en/RL/wayang-puppet-theatre-00063"
+      }
+    ],
     "experience": "shadow_play",
     "aiReconstruction": true
   },
@@ -18,8 +29,19 @@
     "model": "/models/gasing.glb",
     "description": "A traditional Malaysian spinning top handcrafted from dense hardwoods (such as keranji, merbau, or leban) and sometimes reinforced with lead or iron rims, wound with a strong cord and launched with a skillful throw.",
     "history": "Gasing has been played across the Malay world for generations, especially in rural villages on the east coast of Peninsular Malaysia (Kelantan and Terengganu) as well as Melaka and Sarawak. Historically, villagers played Gasing after the rice harvest season. Competitions evolved into two main forms: Gasing Pangkah (top-striking, where players aim to knock out or stop an opponent's top) and Gasing Uri (endurance spinning, where the longest-spinning top wins).",
-    "culturalSignificance": "Gasing embodies traditional Malay woodworking craftsmanship, physics, and community camaraderie. Crafting a balanced gasing requires selecting seasoned timber, shaping it symmetrically on a lathe, and tuning its weight distribution. In endurance competitions, a well-crafted gasing can spin for over an hour. Today, it remains a celebrated traditional sport and symbol of Malaysian heritage.",
+    "culturalSignificance": "Gasing embodies traditional Malay woodworking craftsmanship, physics, and community camaraderie. Crafting a balanced gasing requires selecting seasoned timber, shaping it symmetrically on a lathe, and tuning its weight distribution. Classified under traditional games (permainan tradisi) by Jabatan Warisan Negara, it remains a celebrated symbol of Malaysian heritage.",
     "source": "Jabatan Warisan Negara (Department of National Heritage, Malaysia) & Muzium Negara",
+    "referenceUrl": "https://www.heritage.gov.my/",
+    "references": [
+      {
+        "title": "Jabatan Warisan Negara — Permainan Tradisi",
+        "url": "https://www.heritage.gov.my/"
+      },
+      {
+        "title": "Muzium Negara (National Museum of Malaysia)",
+        "url": "https://www.muziumnegara.gov.my/"
+      }
+    ],
     "experience": "gasing_spin",
     "aiReconstruction": true
   },
@@ -29,10 +51,67 @@
     "category": "Traditional Crafts & Folk Arts",
     "model": "/models/wau.glb",
     "description": "An iconic traditional Malaysian moon-kite named for its crescent-shaped lower tail (bulan), constructed from split bamboo frames covered with brightly colored, intricately cut paper (sobek) featuring floral motifs.",
-    "history": "Wau Bulan originated in the east coast states of Peninsular Malaysia, notably Kelantan and Terengganu. Traditionally flown by farmers in open paddy fields after the harvest to celebrate a good yield and enjoy the seasonal monsoon winds, the kite often includes a vibrating bow (busur) attached to its neck that produces a distinctive humming sound in flight.",
-    "culturalSignificance": "Wau Bulan is one of Malaysia's most recognizable national cultural symbols—its silhouette inspired the emblem of Malaysia Airlines and appears on Malaysian currency. The intricate paper-cutting art (sobekan) reflects traditional Malay aesthetics inspired by nature (awan larat). Annual international kite festivals, such as Festival Layang-Layang Sedunia in Pasir Gudang, continue to preserve and showcase this living craft.",
-    "source": "Jabatan Warisan Negara (Department of National Heritage, Malaysia) & Kraftangan Malaysia",
+    "history": "Wau Bulan originated in the east coast states of Peninsular Malaysia, notably Kelantan and Terengganu. Traditionally flown by farmers in open paddy fields after the harvest to celebrate a good yield and enjoy the seasonal monsoon winds, the kite often includes a vibrating bow (busur or dengung) attached to its neck that produces a distinctive humming sound in flight.",
+    "culturalSignificance": "Wau Bulan is one of Malaysia's most recognizable national cultural symbols—its silhouette inspired the emblem of Malaysia Airlines and has been featured on Malaysian currency. The intricate paper-cutting art (sobekan) reflects traditional Malay aesthetics inspired by nature (awan larat). Kraftangan Malaysia actively preserves this living craft.",
+    "source": "Kraftangan Malaysia (Malaysian Handicraft Development Corporation) & Jabatan Warisan Negara",
+    "referenceUrl": "https://www.kraftangan.gov.my/",
+    "references": [
+      {
+        "title": "Kraftangan Malaysia (Malaysian Handicraft Development Corporation)",
+        "url": "https://www.kraftangan.gov.my/"
+      },
+      {
+        "title": "Jabatan Warisan Negara (Department of National Heritage, Malaysia)",
+        "url": "https://www.heritage.gov.my/"
+      }
+    ],
     "experience": "wau_flight",
+    "aiReconstruction": true
+  },
+  {
+    "id": "songket",
+    "name": "Songket",
+    "category": "Traditional Textiles & Weaving",
+    "model": "/models/songket.glb",
+    "description": "A traditional Malaysian handwoven fabric crafted primarily by women in the Malay Peninsula and Sarawak, using a supplementary weft technique that inserts gold or silver threads between base warp and weft threads.",
+    "history": "Songket weaving has historical roots dating back centuries in the Malay Archipelago, flourishing in royal courts such as Kelantan, Terengganu, Pahang, and Sarawak. Woven on a traditional two-pedal floor loom (kek), the intricate patterns are passed down from mother to daughter across generations. In 2021, Songket was inscribed on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity.",
+    "culturalSignificance": "Historically associated with royalty, nobility, and high status, Songket is worn during important ceremonies, weddings, royal installations, and formal state functions (such as traditional attire and the tengkolok headgear). It represents both artistic mastery and living community heritage.",
+    "source": "UNESCO Intangible Cultural Heritage & Kraftangan Malaysia",
+    "referenceUrl": "https://ich.unesco.org/en/RL/songket-01505",
+    "references": [
+      {
+        "title": "UNESCO Intangible Cultural Heritage — Songket (Malaysia, 2021)",
+        "url": "https://ich.unesco.org/en/RL/songket-01505"
+      },
+      {
+        "title": "Kraftangan Malaysia — Traditional Textiles",
+        "url": "https://www.kraftangan.gov.my/"
+      }
+    ],
+    "experience": "inspect",
+    "aiReconstruction": true
+  },
+  {
+    "id": "keris",
+    "name": "Keris",
+    "category": "Royal Regalia & Traditional Weaponry",
+    "model": "/models/keris.glb",
+    "description": "A traditional asymmetrical Malay dagger renowned for its distinctive wavy or straight blade forged through pattern-welded metalwork (pamor), paired with an intricately carved hilt and sheath.",
+    "history": "The Keris has been a central cultural and ceremonial object in the Malay world for centuries. Notable historical examples, such as the Keris Riau-Lingga displayed in Muzium Negara's Gallery B (Malay Kingdoms), showcase fine ivory hilts, gold gilding, and silver-carved sheaths. Under Malaysia's National Heritage Act 2005, royal regalia such as the Keris Panjang DiRaja and Keris Pendek DiRaja are gazetted as Tangible National Heritage Objects.",
+    "culturalSignificance": "Beyond its historical role as a weapon, the Keris is a profound symbol of Malay sovereignty, leadership, and royal authority. It features prominently in state ceremonies, traditional performing arts such as Mak Yong, and museum collections preserving the craftsmanship of Malay pandai besi (master blacksmiths).",
+    "source": "Muzium Negara (National Museum of Malaysia) & Jabatan Warisan Negara",
+    "referenceUrl": "https://www.muziumnegara.gov.my/",
+    "references": [
+      {
+        "title": "Muzium Negara — Gallery B: Malay Kingdoms",
+        "url": "https://www.muziumnegara.gov.my/"
+      },
+      {
+        "title": "Jabatan Warisan Negara — Warisan Kebangsaan",
+        "url": "https://www.heritage.gov.my/"
+      }
+    ],
+    "experience": "inspect",
     "aiReconstruction": true
   }
 ]
