@@ -1,0 +1,38 @@
+[
+  {
+    "id": "wayang",
+    "name": "Wayang Kulit",
+    "category": "Traditional Performing Arts",
+    "model": "/models/wayang.glb",
+    "description": "Traditional Malaysian shadow puppetry performed using intricately carved leather puppets (typically buffalo or goat hide) illuminated by an oil lamp or light source behind a translucent white cotton screen (kelir).",
+    "history": "Wayang Kulit has been practiced in the Malay Peninsula—particularly in Kelantan, Terengganu, and Kedah—for centuries. It evolved through regional cultural exchanges across Southeast Asia, blending Hindu-Buddhist epics such as the Ramayana (locally adapted as Hikayat Seri Rama) with local Malay folklore, humor, and Islamic values. In Kelantan, Wayang Kulit Siam is the most prominent living tradition, led by a master puppeteer known as the Tok Dalang.",
+    "culturalSignificance": "Wayang Kulit serves not only as community entertainment during harvests, weddings, and royal ceremonies, but also as a medium for moral storytelling, spiritual reflection, and social commentary. The Tok Dalang voices all characters, directs the traditional gamelan-style ensemble (including gendang, serunai, and gong), and manipulates the puppets simultaneously. It is recognized as a key intangible cultural heritage of Malaysia.",
+    "source": "Jabatan Warisan Negara (Department of National Heritage, Malaysia) & UNESCO Intangible Cultural Heritage",
+    "experience": "shadow_play",
+    "aiReconstruction": true
+  },
+  {
+    "id": "gasing",
+    "name": "Gasing",
+    "category": "Traditional Games & Craftsmanship",
+    "model": "/models/gasing.glb",
+    "description": "A traditional Malaysian spinning top handcrafted from dense hardwoods (such as keranji, merbau, or leban) and sometimes reinforced with lead or iron rims, wound with a strong cord and launched with a skillful throw.",
+    "history": "Gasing has been played across the Malay world for generations, especially in rural villages on the east coast of Peninsular Malaysia (Kelantan and Terengganu) as well as Melaka and Sarawak. Historically, villagers played Gasing after the rice harvest season. Competitions evolved into two main forms: Gasing Pangkah (top-striking, where players aim to knock out or stop an opponent's top) and Gasing Uri (endurance spinning, where the longest-spinning top wins).",
+    "culturalSignificance": "Gasing embodies traditional Malay woodworking craftsmanship, physics, and community camaraderie. Crafting a balanced gasing requires selecting seasoned timber, shaping it symmetrically on a lathe, and tuning its weight distribution. In endurance competitions, a well-crafted gasing can spin for over an hour. Today, it remains a celebrated traditional sport and symbol of Malaysian heritage.",
+    "source": "Jabatan Warisan Negara (Department of National Heritage, Malaysia) & Muzium Negara",
+    "experience": "gasing_spin",
+    "aiReconstruction": true
+  },
+  {
+    "id": "wau",
+    "name": "Wau Bulan",
+    "category": "Traditional Crafts & Folk Arts",
+    "model": "/models/wau.glb",
+    "description": "An iconic traditional Malaysian moon-kite named for its crescent-shaped lower tail (bulan), constructed from split bamboo frames covered with brightly colored, intricately cut paper (sobek) featuring floral motifs.",
+    "history": "Wau Bulan originated in the east coast states of Peninsular Malaysia, notably Kelantan and Terengganu. Traditionally flown by farmers in open paddy fields after the harvest to celebrate a good yield and enjoy the seasonal monsoon winds, the kite often includes a vibrating bow (busur) attached to its neck that produces a distinctive humming sound in flight.",
+    "culturalSignificance": "Wau Bulan is one of Malaysia's most recognizable national cultural symbols—its silhouette inspired the emblem of Malaysia Airlines and appears on Malaysian currency. The intricate paper-cutting art (sobekan) reflects traditional Malay aesthetics inspired by nature (awan larat). Annual international kite festivals, such as Festival Layang-Layang Sedunia in Pasir Gudang, continue to preserve and showcase this living craft.",
+    "source": "Jabatan Warisan Negara (Department of National Heritage, Malaysia) & Kraftangan Malaysia",
+    "experience": "wau_flight",
+    "aiReconstruction": true
+  }
+]
