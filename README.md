@@ -6,6 +6,42 @@
 
 ---
 
+## 本地 3D 展厅
+
+Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用端口，并在服务器就绪后打开默认浏览器。保持启动窗口运行即可继续参观。
+
+也可以在项目根目录运行 `npm --prefix frontend run dev`，打开 [HeritageVerse](http://127.0.0.1:4173)。需要 Node.js 18 或更新版本以及支持 WebGL 2 的浏览器。无需安装 npm 依赖。
+
+- 用 **WASD** 移动，按住 **Shift** 跑步，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
+- 玩家从地面原点 `(0, 0, 0)` 出发。沿台阶上去，从正面左侧的 **Pintu Utama** 按 **E** 开门。中间是展示用售票窗口，右侧封闭。
+- 一楼左侧是 **Gallery B**，右侧是 **Gallery A**。两间展厅都设有前入口和后出口。Gallery B 从大厅前门按 **E** 进入，在展厅内按 **E** 打开后门并返回大厅。Gallery A 暂未开放。
+- Gallery B 的胡桃木地板展室内有 Wau Bulan（月亮风筝）与 Gasing（马来陀螺）。走近展台按 **E** 阅读展签。大厅后部的双跑楼梯连接二楼平台，二楼的 **Gallery C** 和 **Gallery D** 暂未开放，楼梯口有 **Coming soon** 围挡。
+
+### 3D 场景模块与接口
+
+场景坐标以玩家起点为原点，`+Z` 是入馆方向，`+X` 是进门后的右侧，`Y` 是高度。当前大厅宽 35.1、深 45，Gallery 宽 40、深 35.89，整体建筑高度倍率为 1.5625。
+
+### 调整场景尺寸
+
+在 [`frontend/scene-config.json`](frontend/scene-config.json) 修改 `lobby.width`、`lobby.depth`、`gallery.width` 和 `gallery.depth`，单位为场景单位。当前值分别为 35.1、45、40 和 35.89。`building.heightScale` 为 1.5625，相当于原建筑高度连续放大两次 1.25 倍。保存 JSON 后刷新浏览器即可观察新尺寸；服务器持续运行时无需重新启动。后续调整内装、门位或比例时，以这份 JSON 为准。
+
+| 模块 | 接口与职责 |
+|---|---|
+| `frontend/src/layout.js` | `entrance`、`lobby`、`galleries` 和 `lobbyStairs` 定义楼层、尺寸、展厅位置、开放状态及出入口。`galleryAt(x, z)` 查询开放的一楼展厅，`nearbyPortal(x, z)` 返回交互范围内的 `{ gallery, portal }`，`groundHeight(z)` 返回玩家可达楼面的高度。 |
+| `frontend/src/exterior.js` / `lobby.js` / `gallery.js` | `buildExterior(scene, renderer, textures)`、`buildLobby(scene, renderer, textures)` 和 `buildGallery(scene, renderer, textures, gallery)` 分别生成正门与台阶、大厅、展室门框与内部。 |
+| `frontend/src/stairs.js` | `buildStairs(scene, renderer)` 生成共用起步平台、两侧踏步、斜扶手和封闭围挡。最高一级与 `lobby.upperRise` 对齐，入口碰撞由围挡和楼梯基座登记。 |
+| `frontend/src/geometry.js` | `createSceneBuilder(renderer)` 提供 `block(...)`、`wall(...)`、`solid(...)`、`gable(...)`、`slopedBeam(...)` 与 `surface(...)`。`wall` 同时绘制并登记碰撞；`solid` 只登记地面碰撞。`finish()` 返回 `base`、`surfaces` 与 `walls`。 |
+| `frontend/src/materials.js` | `createMaterials(renderer)` 创建可重复的大厅地砖和胡桃木贴图，以及窗格和雕花材质。`floor(...)`、`texturedPanel(...)` 和 `sign(...)` 将材质与招牌放进场景。 |
+| `frontend/src/doors.js` | `gates` 由入口和展厅配置生成。`buildDoor(...)` 生成门扇，`drawDoor(renderer, door, progress)` 绘制开门动画，`doorBlocks(gate, x, z, progress)` 判断通行。启用的门达到开启阈值后才可通过。 |
+| `frontend/src/level.js` / `museum.js` | `createLevel(renderer)` 组装场景，`passable(x, z, walls, doorStates)` 检查边界与碰撞。`doorStates` 是以门 ID 为键、开启进度为值的 `Map`。浏览器入口 `museum.js` 管理玩家、门状态、HUD 和展签。 |
+| `frontend/src/gl.js` / `exhibit-mesh.js` | `createRenderer(canvas)` 提供 WebGL 2 网格、纹理和绘制接口。`fetchExhibit(id, renderer)` 从 `GET /exhibits/:id` 加载展品。`prepareExhibit(buffer)` 将原始 GLB 转为轻量网格，服务端在本次运行期间缓存。 |
+
+调整门位或展品时，先改 `layout.js` 的展厅配置。要新增模型，在 `frontend/server.js` 的 `models` 注册 `/exhibits/<id>` 到对应 GLB，再在展厅的 `exhibits` 填入相同 `id`、相对门中心的 `offsetZ`、模型 `size` 和展签文字。新增浏览器模块时，把文件路由加入同一服务器的 `files` 清单。
+
+下文是比赛项目的整体方案。
+
+---
+
 ## 1. Project Overview 项目概述
 
 | 项目 | 内容 |
@@ -893,5 +929,3 @@ Future Business Model：
 优先完成 Wayang Kulit 的完整交互闭环，再考虑增加其他展品。
 
 **Build Small. Think Big. Deliver a Working Demo.**
-
-https://chatgpt.com/s/cx_6b143a842b08819196674b93811ae6d4

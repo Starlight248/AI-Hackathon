@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #fff0d5;
+  background: #161e1d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; overflow: hidden; }
+button { cursor: pointer; font: inherit; }
+:focus-visible { outline: 2px solid #ffcf89; outline-offset: 3px; }
+#museum { position: relative; width: 100vw; height: 100vh; height: 100dvh; isolation: isolate; overflow: hidden; }
+#scene { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#scene:active { cursor: grabbing; }
+.hud {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: clamp(14px, 3vw, 34px);
+  background: linear-gradient(#111713e6, transparent);
+  min-height: 112px;
+  pointer-events: none;
+}
+.identity h1 { margin: 0; font: bold clamp(1.25rem, 3.6vw, 2rem) Georgia, serif; }
+.identity h1 span, .subtitle { color: #e1b078; }
+.identity p { margin: 5px 0 0; font-size: .875rem; color: #e9d3b4; }
+.location, .hud-button, .notice, .controls { background: #121b17eb; border: 1px solid #927959; }
+.location { padding: 9px 14px; font-size: .875rem; white-space: nowrap; border-radius: 4px; }
+.hud-button { justify-self: end; pointer-events: auto; padding: 8px 13px; min-height: 40px; color: #fff0d5; border-radius: 4px; }
+.hud-button:hover { background: #3b3226; }
+.reticle { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border: 1px solid #fff6e4; border-radius: 50%; background: #231a1099; box-shadow: 0 1px 3px #0009; transform: translate(-50%, -50%); pointer-events: none; }
+.notice {
+  position: absolute;
+  bottom: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  min-width: min(285px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  padding: 11px 16px;
+  border-radius: 6px;
+}
+.notice p { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.action { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 7px 13px; color: #1a160e; background: #e4b278; border: 0; border-radius: 3px; font-weight: 650; }
+.action:hover { background: #ffd393; }
+kbd { display: inline-block; font: inherit; min-width: 21px; padding: 2px 4px; text-align: center; border: 1px solid currentColor; border-radius: 3px; }
+.controls { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; padding: 8px 13px; color: #eddbc0; border-radius: 5px; font-size: .875rem; }
+.desktop-tip { display: flex; align-items: center; gap: 6px; }
+.divider { height: 15px; width: 1px; margin: 0 6px; background: #927959; }
+.touch, .touch-tip { display: none; }
+dialog, .unavailable { width: min(460px, calc(100% - 32px)); padding: 26px; background: #19241f; border: 1px solid #bc9562; color: #fff0d5; border-radius: 6px; }
+dialog::backdrop { background: #080d0bd4; }
+dialog form { display: flex; justify-content: end; }
+dialog h2 { margin-block: 4px 12px; font: 2.5rem Georgia, serif; }
+dialog p { line-height: 1.75; }
+dialog .subtitle { margin-bottom: 2px; }
+.unavailable { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
+.unavailable p { line-height: 1.75; }
+@media (max-width: 660px) {
+  .hud { grid-template-columns: 1fr auto; }
+  .hud .location { grid-row: 2; justify-self: start; }
+  .controls { max-width: calc(100% - 24px); }
+  .desktop-tip { white-space: normal; flex-wrap: wrap; justify-content: center; }
+}
+@media (pointer: coarse) {
+  .desktop-tip { display: none; }
+  .touch-tip { display: inline; }
+  .touch { display: grid; position: absolute; bottom: 69px; left: 18px; grid-template-columns: repeat(3, 44px); gap: 4px; touch-action: none; }
+  .touch button { min-height: 44px; border: 1px solid #927959; border-radius: 4px; background: #121b17cf; color: #ffe4b6; touch-action: none; }
+  .touch button:active { background: #54402d; }
+  .touch button:first-child { grid-column: 2; }
+  .touch button:nth-child(2) { grid-column: 1; }
+  .notice { bottom: 180px; }
+}

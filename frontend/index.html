@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="步行探索第一间 HeritageVerse 3D 展室。">
+  <title>HeritageVerse · 3D 博物馆</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/src/museum.js"></script>
+</head>
+<body>
+  <main id="museum">
+    <canvas id="scene" tabindex="0" aria-label="Muzium Negara 第一人称 3D 博物馆。WASD 移动，方向键转动视角，E 互动。"></canvas>
+    <header class="hud">
+      <div class="identity">
+        <h1>Heritage<span>Verse</span></h1>
+        <p>马来西亚文化数字博物馆</p>
+      </div>
+      <div id="location" class="location">博物馆正门</div>
+      <button id="reset" type="button" class="hud-button">返回入口</button>
+    </header>
+    <span class="reticle" aria-hidden="true"></span>
+    <section id="notice" class="notice" aria-label="当前操作">
+      <p id="message" role="status">上台阶后向左走，左侧是可进入的正门。</p>
+      <button id="interact" class="action" type="button" hidden><kbd>E</kbd><span id="action-label">打开大门</span></button>
+    </section>
+    <nav class="touch" aria-label="移动控制">
+      <button data-move="KeyW" type="button" aria-label="前进">▲</button>
+      <button data-move="KeyA" type="button" aria-label="左移">◀</button>
+      <button data-move="KeyS" type="button" aria-label="后退">▼</button>
+      <button data-move="KeyD" type="button" aria-label="右移">▶</button>
+    </nav>
+    <footer class="controls">
+      <span class="desktop-tip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <span class="divider"></span> 按住 <kbd>Shift</kbd> 跑步 <span class="divider"></span> 鼠标拖动或方向键转视角 <span class="divider"></span> <kbd>E</kbd> 互动</span>
+      <span class="touch-tip">拖动画面转视角</span>
+    </footer>
+    <dialog id="exhibit">
+      <form method="dialog"><button type="submit" class="hud-button">关闭展签</button></form>
+      <p id="exhibit-subtitle" class="subtitle"></p>
+      <h2 id="exhibit-title"></h2>
+      <p id="exhibit-text"></p>
+    </dialog>
+    <section id="unavailable" class="unavailable" hidden>
+      <h2>无法进入 3D 场景</h2>
+      <p>此展厅需要支持 WebGL 2 的浏览器。请开启浏览器图形加速后重新载入。</p>
+      <button id="reload" type="button" class="hud-button">重新载入</button>
+    </section>
+  </main>
+</body>
+</html>

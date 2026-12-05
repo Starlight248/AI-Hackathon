@@ -1,0 +1,13 @@
+{
+  "building": {
+    "heightScale": 1.5625
+  },
+  "lobby": {
+    "width": 35.1,
+    "depth": 45
+  },
+  "gallery": {
+    "width": 40,
+    "depth": 35.89
+  }
+}
