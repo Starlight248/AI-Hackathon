@@ -14,8 +14,8 @@ Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用�
 
 - 用 **WASD** 移动，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
 - 玩家从地面原点 `(0, 0, 0)` 出发。沿台阶上去，从正面左侧的 **Pintu Utama** 按 **E** 开门。中间是展示用售票窗口，右侧封闭。
-- 进入大厅后，左侧从近到远是 **Gallery A、Gallery B**，右侧是 **Gallery C、Gallery D**。走到 Gallery B 门前按 **E** 打开雕花木门。其余三扇门标有 **Coming soon**。
-- Gallery B 的胡桃木地板展室内有 Wau Bulan（月亮风筝）与 Gasing（马来陀螺）。走近展台按 **E** 阅读展签。大厅二楼栏杆和后方楼梯属于场景布置，当前参观动线在一楼。
+- 一楼左侧是 **Gallery B**，右侧是 **Gallery A**。两间展厅都设有前入口和后出口。Gallery B 从大厅前门按 **E** 进入，在展厅内按 **E** 打开后门并返回大厅。Gallery A 暂未开放。
+- Gallery B 的胡桃木地板展室内有 Wau Bulan（月亮风筝）与 Gasing（马来陀螺）。走近展台按 **E** 阅读展签。大厅后部的双跑楼梯连接二楼平台，二楼的 **Gallery C** 和 **Gallery D** 暂未开放，楼梯口有 **Coming soon** 围挡。
 
 ### 3D 场景模块与接口
 
@@ -23,9 +23,10 @@ Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用�
 
 | 模块 | 接口与职责 |
 |---|---|
-| `frontend/src/layout.js` | `entrance`、`lobby`、`galleryDimensions` 和 `galleries` 定义位置、大小和开放状态。`galleryAt(x, z)` 查询开放展室，`nearbyGallery(x, z)` 查询交互范围内的门，`groundHeight(z)` 返回当前楼面高度。 |
+| `frontend/src/layout.js` | `entrance`、`lobby`、`galleries` 和 `lobbyStairs` 定义楼层、尺寸、展厅位置、开放状态及出入口。`galleryAt(x, z)` 查询开放的一楼展厅，`nearbyPortal(x, z)` 返回交互范围内的 `{ gallery, portal }`，`groundHeight(z)` 返回玩家可达楼面的高度。 |
 | `frontend/src/exterior.js` / `lobby.js` / `gallery.js` | `buildExterior(scene, renderer, textures)`、`buildLobby(scene, renderer, textures)` 和 `buildGallery(scene, renderer, textures, gallery)` 分别生成正门与台阶、大厅、展室门框与内部。 |
-| `frontend/src/geometry.js` | `createSceneBuilder(renderer)` 提供 `block(...)`、`wall(...)`、`gable(...)`、`surface(vertices, texture, material)`。`wall` 同时登记地面碰撞；`finish()` 返回供渲染的 `base`、`surfaces` 与 `walls`。 |
+| `frontend/src/stairs.js` | `buildStairs(scene, renderer)` 生成共用起步平台、两侧踏步、斜扶手和封闭围挡。最高一级与 `lobby.upperRise` 对齐，入口碰撞由围挡和楼梯基座登记。 |
+| `frontend/src/geometry.js` | `createSceneBuilder(renderer)` 提供 `block(...)`、`wall(...)`、`solid(...)`、`gable(...)`、`slopedBeam(...)` 与 `surface(...)`。`wall` 同时绘制并登记碰撞；`solid` 只登记地面碰撞。`finish()` 返回 `base`、`surfaces` 与 `walls`。 |
 | `frontend/src/materials.js` | `createMaterials(renderer)` 创建可重复的大厅地砖和胡桃木贴图，以及窗格和雕花材质。`floor(...)`、`texturedPanel(...)` 和 `sign(...)` 将材质与招牌放进场景。 |
 | `frontend/src/doors.js` | `gates` 由入口和展厅配置生成。`buildDoor(...)` 生成门扇，`drawDoor(renderer, door, progress)` 绘制开门动画，`doorBlocks(gate, x, z, progress)` 判断通行。启用的门达到开启阈值后才可通过。 |
 | `frontend/src/level.js` / `museum.js` | `createLevel(renderer)` 组装场景，`passable(x, z, walls, doorStates)` 检查边界与碰撞。`doorStates` 是以门 ID 为键、开启进度为值的 `Map`。浏览器入口 `museum.js` 管理玩家、门状态、HUD 和展签。 |

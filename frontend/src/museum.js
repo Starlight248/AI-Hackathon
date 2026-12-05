@@ -1,6 +1,6 @@
 import { createRenderer, fetchExhibit } from './gl.js';
 import { doorClearance, drawDoor } from './doors.js';
-import { entrance, exhibits, galleryAt, groundHeight, nearbyGallery, openGallery } from './layout.js';
+import { entrance, exhibits, galleryAt, groundHeight, nearbyPortal, openGallery, stairBarrierZ } from './layout.js';
 import { createLevel, passable } from './level.js';
 import { material } from './materials.js';
 
@@ -74,6 +74,24 @@ function prompt(text, label, callback) {
   actionLabel.textContent = label || '';
 }
 
+function galleryPortalPrompt({ gallery, portal }, inside) {
+  const exit = portal.role === 'exit';
+  const label = gallery.name + (exit ? ' · 后出口' : ' · 前入口');
+  if (!gallery.open) {
+    prompt(label + ' · Coming soon');
+    return;
+  }
+  if ((doorStates.get(portal.id) ?? 0) >= doorClearance) {
+    prompt(label + '已打开。');
+  } else if (opening.has(portal.id)) {
+    prompt(label + '正在打开。');
+  } else if (exit === inside) {
+    prompt(label, exit ? '打开出口门' : '打开入口门', () => opening.add(portal.id));
+  } else {
+    prompt(exit ? '这是后出口。请从大厅前方的 ' + gallery.name + ' 入口进入。' : '这是前入口。后出口在展厅另一端。');
+  }
+}
+
 function updateHud(modelErrors) {
   if (eye.z < entrance.z) {
     place.textContent = '博物馆正门';
@@ -95,28 +113,30 @@ function updateHud(modelErrors) {
     return;
   }
   const currentGallery = galleryAt(eye.x, eye.z);
+  const doorway = nearbyPortal(eye.x, eye.z);
   if (currentGallery) {
     place.textContent = currentGallery.name + ' · ' + currentGallery.title;
+    if (doorway?.gallery === currentGallery) {
+      galleryPortalPrompt(doorway, true);
+      return;
+    }
     const nearby = currentGallery.exhibits.find(exhibit => Math.hypot(exhibit.x-eye.x, exhibit.z-eye.z) < 2.25);
     if (nearby) {
       prompt(nearby.title + ' · ' + nearby.subtitle, '阅读展签', () => readExhibit(nearby));
     } else {
       const hasModelError = currentGallery.exhibits.some(exhibit => modelErrors.has(exhibit.id));
-      prompt(hasModelError ? '部分展品模型加载失败，仍可走近阅读展签。' : '走近展台，按 E 阅读展签。');
+      prompt(hasModelError ? '部分展品模型加载失败，仍可走近阅读展签。' : '走近展台按 E 阅读展签，沿展厅后方出口返回大厅。');
     }
     return;
   }
-  place.textContent = 'Muzium Negara · 大厅';
-  const nearby = nearbyGallery(eye.x, eye.z);
-  if (nearby && !nearby.open) {
-    prompt(nearby.name + ' · Coming soon');
-  } else if (nearby && !doorStates.has(nearby.id) && !opening.has(nearby.id)) {
-    prompt(nearby.name + ' · ' + nearby.title, '打开雕花木门', () => opening.add(nearby.id));
-  } else if (nearby) {
-    prompt((doorStates.get(nearby.id) ?? 0) < doorClearance ? nearby.name + ' 的门正在打开。' : nearby.name + ' 已开门，可以进入。');
+  place.textContent = 'Muzium Negara · 一楼大厅';
+  if (doorway) {
+    galleryPortalPrompt(doorway, false);
+  } else if (eye.z > stairBarrierZ - 4.4) {
+    prompt('二楼 · Gallery C、Gallery D · Coming soon');
   } else if (openGallery) {
     const side = openGallery.side < 0 ? '左' : '右';
-    prompt(openGallery.name + ' 已开放，门在大厅' + side + '侧。');
+    prompt(openGallery.name + ' 已开放，前入口在大厅' + side + '侧。');
   } else {
     prompt('展室暂未开放。');
   }

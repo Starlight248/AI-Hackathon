@@ -3,16 +3,19 @@ import { entrance, galleries, galleryDimensions, lobby } from './layout.js';
 import { material } from './materials.js';
 
 export const gates = [
-  { id: 'entrance', x: entrance.bays[0].x, z: entrance.z, yaw: 0, halfWidth: entrance.halfDoor, height: 3.3, enabled: true },
-  ...galleries.map(gallery => ({
-    id: gallery.id, x: gallery.side*lobby.halfWidth, z: gallery.z, yaw: gallery.side*Math.PI/2,
+  { id: 'entrance', x: entrance.bays[0].x, z: entrance.z, floor: entrance.floor, level: 1,
+    yaw: 0, halfWidth: entrance.halfDoor, height: 3.3, swing: 1, enabled: true },
+  ...galleries.flatMap(gallery => gallery.portals.map(portal => ({
+    id: portal.id, x: gallery.side*lobby.halfWidth, z: portal.z, floor: gallery.floor, level: gallery.level,
+    yaw: gallery.side*Math.PI/2, swing: portal.role === 'exit' ? -1 : 1,
     halfWidth: galleryDimensions.halfDoor, height: 3.25, enabled: gallery.open,
-  })),
+  }))),
 ];
 
 export const doorClearance = .88;
 const radius = .24;
 export function doorBlocks(gate, x, z, progress) {
+  if (gate.level !== 1) return false;
   if (gate.enabled && progress >= doorClearance) return false;
   const dx = x - gate.x, dz = z - gate.z;
   const cross = gate.yaw === 0 ? dx : dz;
@@ -36,7 +39,7 @@ export function buildDoor(scene, gate, textures) {
     const hinge = side * gate.halfWidth;
     return {
       side,
-      position: [gate.x + Math.cos(gate.yaw)*hinge, entrance.floor, gate.z - Math.sin(gate.yaw)*hinge],
+      position: [gate.x + Math.cos(gate.yaw)*hinge, gate.floor, gate.z - Math.sin(gate.yaw)*hinge],
       shape: scene.mesh(leaf), inlay: scene.mesh(inlay),
     };
   });
@@ -47,7 +50,7 @@ export function buildDoor(scene, gate, textures) {
 export function drawDoor(renderer, door, progress) {
   const eased = progress*progress*(3-2*progress);
   for (const leaf of door.leaves) {
-    const angle = door.yaw + leaf.side*eased*Math.PI/2;
+    const angle = door.yaw + door.swing*leaf.side*eased*Math.PI/2;
     renderer.draw(leaf.shape,leaf.position,angle);
     renderer.draw(leaf.inlay,leaf.position,angle,1,door.texture,material.finish);
   }

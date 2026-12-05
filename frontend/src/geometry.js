@@ -41,6 +41,21 @@ export function gable(out, x, bottom, peak, z, width, depth, color) {
   quad(out,d,a,b,e,[0,-1,0],color);
 }
 
+export function slopedBeam(out, [x1,y1,z], [x2,y2], thickness, depth, color) {
+  const dx=x2-x1, dy=y2-y1, length=Math.hypot(dx,dy);
+  const normal=[-dy/length,dx/length,0];
+  const tx=normal[0]*thickness/2, ty=normal[1]*thickness/2;
+  const front=z-depth/2, back=z+depth/2;
+  const a=[x1-tx,y1-ty,front], b=[x2-tx,y2-ty,front], c=[x2+tx,y2+ty,front], d=[x1+tx,y1+ty,front];
+  const e=[a[0],a[1],back], f=[b[0],b[1],back], g=[c[0],c[1],back], h=[d[0],d[1],back];
+  quad(out,a,b,c,d,[0,0,-1],color);
+  quad(out,f,e,h,g,[0,0,1],color);
+  quad(out,d,c,g,h,normal,color);
+  quad(out,e,f,b,a,normal.map(value=>-value),color);
+  quad(out,e,a,d,h,[-dx/length,-dy/length,0],color);
+  quad(out,b,f,g,c,[dx/length,dy/length,0],color);
+}
+
 export function panel(out, [x,y,z], width, height, facing = 0) {
   const w=width/2, h=height/2;
   const points = facing === 0
@@ -55,15 +70,17 @@ export function createSceneBuilder(renderer) {
   const walls = [];
   const mesh = data => renderer.mesh(new Float32Array(data));
   const block = (...args) => box(vertices, ...args);
+  const solid = (x,z,width,depth) => walls.push({ x,z,width,depth });
   function wall(x, y, z, width, height, depth, color) {
     block(x,y,z,width,height,depth,color);
-    walls.push({ x,z,width,depth });
+    solid(x,z,width,depth);
   }
   function surface(data, texture, material) {
     surfaces.push({ shape: mesh(data), texture, material });
   }
-  return { block, wall, mesh, surface, walls,
+  return { block, wall, solid, mesh, surface, walls,
     gable: (...args) => gable(vertices, ...args),
+    slopedBeam: (...args) => slopedBeam(vertices, ...args),
     finish: () => ({ base: mesh(vertices), surfaces, walls }),
   };
 }

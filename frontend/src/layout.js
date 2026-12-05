@@ -7,18 +7,19 @@ export const entrance = {
     { id: 'closed', x: 4.6, title: 'Ditutup', subtitle: 'Closed' },
   ],
 };
-export const lobby = { halfWidth: 9, height: 10.2, start: entrance.z };
+export const lobby = { halfWidth: 9, height: 10.2, start: entrance.z, upperRise: 4.95, upperWalkway: 2 };
 lobby.end = lobby.start + (6.7 * 24.8 * areaMultiplier) / (2 * lobby.halfWidth);
+const galleryCenter = (lobby.start + lobby.end) / 2;
 const roomWidth = 19;
 export const galleryDimensions = {
   width: roomWidth, halfDepth: (10.45 * 7.25 * areaMultiplier) / roomWidth / 2,
-  halfDoor: 1.6, height: 5.5,
+  halfDoor: 1.6,
 };
 
 const galleryPlans = [
-  { id: 'A', side: -1, z: 24, open: false },
+  { id: 'A', side: 1, level: 1, open: false },
   {
-    id: 'B', side: -1, z: 43, open: true, title: '风筝与陀螺', signTitle: 'Kite & Spinning Top',
+    id: 'B', side: -1, level: 1, open: true, title: '风筝与陀螺', signTitle: 'Kite & Spinning Top',
     exhibits: [
       {
         id: 'wau', offsetZ: -3.1, size: 2.3, title: 'Wau Bulan', subtitle: '月亮风筝',
@@ -30,37 +31,54 @@ const galleryPlans = [
       },
     ],
   },
-  { id: 'C', side: 1, z: 24, open: false },
-  { id: 'D', side: 1, z: 43, open: false },
+  { id: 'C', side: -1, level: 2, open: false },
+  { id: 'D', side: 1, level: 2, open: false },
 ];
 
 export const galleries = galleryPlans.map(plan => ({
   ...plan,
   name: 'Gallery ' + plan.id,
-  near: plan.z - galleryDimensions.halfDepth,
-  far: plan.z + galleryDimensions.halfDepth,
+  z: galleryCenter,
+  floor: entrance.floor + (plan.level - 1) * lobby.upperRise,
+  near: galleryCenter - galleryDimensions.halfDepth,
+  far: galleryCenter + galleryDimensions.halfDepth,
+  portals: [
+    { id: plan.id + '-entrance', role: 'entrance', z: galleryCenter - 5.65 },
+    { id: plan.id + '-exit', role: 'exit', z: galleryCenter + 5.65 },
+  ],
   exhibits: (plan.exhibits ?? []).map(exhibit => ({
     ...exhibit,
     x: plan.side * (lobby.halfWidth + 11.2),
-    z: plan.z + exhibit.offsetZ,
+    z: galleryCenter + exhibit.offsetZ,
     height: entrance.floor + 1.06,
     rotation: -plan.side * Math.PI / 2,
   })),
 }));
 
 export const exhibits = galleries.filter(gallery => gallery.open).flatMap(gallery => gallery.exhibits);
-export const openGallery = galleries.find(gallery => gallery.open);
+const groundGalleries = galleries.filter(gallery => gallery.level === 1);
+export const openGallery = groundGalleries.find(gallery => gallery.open);
 
 export function galleryAt(x, z) {
-  return galleries.find(gallery => gallery.open &&
+  return groundGalleries.find(gallery => gallery.open &&
     x * gallery.side > lobby.halfWidth && Math.abs(x) < lobby.halfWidth + galleryDimensions.width &&
     z > gallery.near && z < gallery.far);
 }
 
-export function nearbyGallery(x, z) {
-  return galleries.find(gallery => Math.abs(lobby.halfWidth - x * gallery.side) < 2.4 &&
-    Math.abs(z - gallery.z) < galleryDimensions.halfDoor + .6);
+export function nearbyPortal(x, z) {
+  for (const gallery of groundGalleries) {
+    if (Math.abs(lobby.halfWidth - x * gallery.side) >= 2.4) continue;
+    const portal = gallery.portals.find(door => Math.abs(z - door.z) < galleryDimensions.halfDoor + .6);
+    if (portal) return { gallery, portal };
+  }
 }
+
+export const lobbyStairs = {
+  z: lobby.end - 3.32, width: 2.46, landingHalfWidth: .8, landingRise: .75,
+  sideRisers: 23, frontRisers: 5, frontTread: .31,
+};
+export const landingEdge = lobby.halfWidth - lobby.upperWalkway;
+export const stairBarrierZ = lobbyStairs.z - lobbyStairs.width/2 - lobbyStairs.frontRisers*lobbyStairs.frontTread - .34;
 
 export const steps = { start: 6, run: .7, rise: .14, count: 12, halfWidth: 9.4 };
 export function groundHeight(z) {

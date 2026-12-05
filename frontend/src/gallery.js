@@ -1,29 +1,43 @@
-import { entrance, galleryDimensions, lobby } from './layout.js';
+import { galleryDimensions, lobby } from './layout.js';
 import { palette as c } from './geometry.js';
 import { floor, lettering, sign, texturedPanel } from './materials.js';
 
 export function buildGallery(scene, renderer, textures, gallery) {
   const { block, wall } = scene;
-  const { side, z, near, far, open, name, signTitle, exhibits } = gallery;
-  const y=entrance.floor, { width, halfDoor, height }=galleryDimensions;
+  const { side, z, near, far, open, name, signTitle, exhibits, portals, floor: y, level } = gallery;
+  const { width, halfDoor }=galleryDimensions;
+  const height = level === 1 ? lobby.upperRise - .23 : lobby.height - lobby.upperRise - .16;
   const inner=side*lobby.halfWidth, outside=side*(lobby.halfWidth+width), center=(inner+outside)/2;
   const depth=far-near;
   const front = distance => inner-side*distance;
 
-  for (const border of [-1,1]) {
-    block(front(.18),y+1.65,z+border*(halfDoor+.13),.48,3.42,.33,c.timber);
-    block(front(.32),y+1.65,z+border*(halfDoor+.13),.19,3.03,.21,c.brass);
+  for (const portal of portals) {
+    const doorZ = portal.z;
+    const route = portal.role === 'entrance' ? 'Entrance' : 'Exit';
+    for (const border of [-1,1]) {
+      block(front(.18),y+1.65,doorZ+border*(halfDoor+.13),.48,3.42,.33,c.timber);
+      block(front(.32),y+1.65,doorZ+border*(halfDoor+.13),.19,3.03,.21,c.brass);
+    }
+    block(front(.17),y+3.67,doorZ,.58,.8,halfDoor*2+.74,c.walnut);
+    texturedPanel(scene,[front(.47),y+3.65,doorZ],halfDoor*2+.47,.69,textures.carving,side);
+    sign(scene,renderer,[front(.49),y+4.30,doorZ],3.12,.43,[
+      lettering.large(name + ' · ' + route,54),lettering.small(open ? 'Level ' + level : 'Coming soon',30),
+    ],side);
+    if (open) {
+      sign(scene,renderer,[front(-.18),y+3.61,doorZ],2.21,.44,[
+        lettering.large(portal.role === 'exit' ? 'Exit to Lobby' : 'Gallery Entrance',62),
+      ],-side);
+    }
+    block(inner,y+.025,doorZ,.80,.05,halfDoor*2,c.brass);
   }
-  block(front(.17),y+3.67,z,.58,.8,halfDoor*2+.74,c.walnut);
-  texturedPanel(scene,[front(.47),y+3.65,z],halfDoor*2+.47,.69,textures.carving,side);
-  sign(scene,renderer,[front(.49),y+4.30,z],2.30,.43,[
-    lettering.large(name,61),lettering.small(open?'Open':'Coming soon',35),
-  ],side);
-  block(inner,y+.025,z,.80,.05,halfDoor*2,c.brass);
-
-  if (!open) return;
-  floor(scene,{x:center,y,z,width,depth},textures.walnut,2.4);
   block(center,y+height,z,width,.22,depth,c.shadow);
+  if (!open) {
+    block(center,y-.10,z,width,.20,depth,c.limestone);
+    for (const edge of [near,far]) block(center,y+height/2,edge,width,height,.26,c.dark);
+    block(outside,y+height/2,z,.32,height,depth,c.dark);
+    return;
+  }
+  floor(scene,{x:center,y,z,width,depth},textures.walnut,2.4);
   for(const edge of [near,far]) {
     wall(center,y+height/2,edge,width,height,.26,c.dark);
     const toward=edge<z ? .15 : -.15;
@@ -31,7 +45,7 @@ export function buildGallery(scene, renderer, textures, gallery) {
     block(center,y+1.46,edge+toward,width,.085,.09,c.brass);
     for(let distance=2;distance<width;distance+=3.75) {
       const x=inner+side*distance;
-      block(x,y+2.85,edge+toward,.15,5.55,.13,c.walnut);
+      block(x,y+height/2,edge+toward,.15,height,.13,c.walnut);
       if(distance<12) block(x,y+3.45,edge+toward*1.4,.70,.18,.19,c.glow);
     }
   }
