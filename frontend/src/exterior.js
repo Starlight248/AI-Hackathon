@@ -46,10 +46,11 @@ export function buildExterior(scene, renderer, textures) {
     if(id!=='entrance') {
       block(x,floor+1.56,z-.30,halfDoor*2,3.12,.13,c.shadow);
       if(id==='tickets') {
-        wall(x,floor+.51,z-.45,3.32,1.02,.43,c.timber);
-        block(x,floor+1.03,z-.51,3.60,.13,.49,c.brass);
-        block(x,floor+2.02,z-.405,3.03,1.74,.04,c.glass);
-        block(x,floor+2.02,z-.446,.065,1.73,.055,c.roof);
+        wall(x,floor+.34,z-.45,3.32,.68,.43,c.timber);
+        block(x,floor+.74,z-.51,3.60,.12,.49,c.brass);
+        block(x,floor+1.76,z-.405,3.03,1.95,.04,c.glass);
+        block(x,floor+1.76,z-.446,.065,1.95,.055,c.roof);
+        block(x,floor+1.76,z-.45,3.03,.055,.06,c.roof);
       }
     }
     for (const side of [-1,1]) block(x+side*(halfDoor+.20),floor+3.9,z-.47,.33,7.85,.46,c.ivory);

@@ -11,7 +11,7 @@ const place = byId('location');
 const action = byId('interact');
 const actionLabel = byId('action-label');
 const exhibitDialog = byId('exhibit');
-const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
+const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
 const spawn = { x: 0, z: 0, yaw: 0, pitch: .18 };
 const eye = { ...spawn };
 const keys = new Set();
@@ -56,7 +56,8 @@ function controls(frameTime, walls) {
   const forward = Number(pressed('KeyW')) - Number(pressed('KeyS'));
   const strafe = Number(pressed('KeyD')) - Number(pressed('KeyA'));
   if (!forward && !strafe) return;
-  const stride = frameTime * 4.6 / Math.hypot(forward, strafe);
+  const running = pressed('ShiftLeft') || pressed('ShiftRight');
+  const stride = frameTime * (running ? 8.3 : 4.6) / Math.hypot(forward, strafe);
   const sx = Math.sin(eye.yaw), cz = Math.cos(eye.yaw);
   const x = eye.x + stride*(sx*forward + cz*strafe);
   const z = eye.z + stride*(cz*forward - sx*strafe);

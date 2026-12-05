@@ -24,11 +24,11 @@ const galleryPlans = [
     id: 'B', side: -1, level: 1, open: true, title: '风筝与陀螺', signTitle: 'Kite & Spinning Top',
     exhibits: [
       {
-        id: 'wau', offsetZ: -3.1, size: 2.3, title: 'Wau Bulan', subtitle: '月亮风筝',
+        id: 'wau', widthFraction: .28, offsetZ: -4.4, size: 2.3, title: 'Wau Bulan', subtitle: '月亮风筝',
         text: '月亮风筝得名于下缘的新月形尾翼。看看竹骨撑起的翼面，以及两侧互相呼应的剪纸纹样。',
       },
       {
-        id: 'gasing', offsetZ: 3.1, size: 2.1, title: 'Gasing', subtitle: '马来陀螺',
+        id: 'gasing', widthFraction: .68, offsetZ: 4.4, size: 2.1, title: 'Gasing', subtitle: '马来陀螺',
         text: '玩家把绳索缠在陀螺上，抛出时拉开，让陀螺持续旋转。展台上的模型也保留了发射用的绳索。',
       },
     ],
@@ -50,7 +50,7 @@ export const galleries = galleryPlans.map(plan => ({
   ],
   exhibits: (plan.exhibits ?? []).map(exhibit => ({
     ...exhibit,
-    x: plan.side * (lobby.halfWidth + galleryDimensions.width / 2),
+    x: plan.side * (lobby.halfWidth + galleryDimensions.width * exhibit.widthFraction),
     z: galleryCenter + exhibit.offsetZ,
     height: entrance.floor + 1.06,
     rotation: -plan.side * Math.PI / 2,

@@ -12,18 +12,18 @@ Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用�
 
 也可以在项目根目录运行 `npm --prefix frontend run dev`，打开 [HeritageVerse](http://127.0.0.1:4173)。需要 Node.js 18 或更新版本以及支持 WebGL 2 的浏览器。无需安装 npm 依赖。
 
-- 用 **WASD** 移动，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
+- 用 **WASD** 移动，按住 **Shift** 跑步，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
 - 玩家从地面原点 `(0, 0, 0)` 出发。沿台阶上去，从正面左侧的 **Pintu Utama** 按 **E** 开门。中间是展示用售票窗口，右侧封闭。
 - 一楼左侧是 **Gallery B**，右侧是 **Gallery A**。两间展厅都设有前入口和后出口。Gallery B 从大厅前门按 **E** 进入，在展厅内按 **E** 打开后门并返回大厅。Gallery A 暂未开放。
 - Gallery B 的胡桃木地板展室内有 Wau Bulan（月亮风筝）与 Gasing（马来陀螺）。走近展台按 **E** 阅读展签。大厅后部的双跑楼梯连接二楼平台，二楼的 **Gallery C** 和 **Gallery D** 暂未开放，楼梯口有 **Coming soon** 围挡。
 
 ### 3D 场景模块与接口
 
-场景坐标以玩家起点为原点，`+Z` 是入馆方向，`+X` 是进门后的右侧，`Y` 是高度。当前大厅宽 35.1、深 166.16，Gallery 宽 24.7、深 35.89，整体建筑高度倍率为 1.5625。
+场景坐标以玩家起点为原点，`+Z` 是入馆方向，`+X` 是进门后的右侧，`Y` 是高度。当前大厅宽 35.1、深 45，Gallery 宽 40、深 35.89，整体建筑高度倍率为 1.5625。
 
 ### 调整场景尺寸
 
-在 [`frontend/scene-config.json`](frontend/scene-config.json) 修改 `lobby.width`、`lobby.depth`、`gallery.width` 和 `gallery.depth`，单位为场景单位。当前值分别为 35.1、166.16、24.7 和 35.89，分别相当于上一版大厅与展厅宽度乘 1.3、深度乘 2。`building.heightScale` 为 1.5625，相当于原建筑高度连续放大两次 1.25 倍。保存 JSON 后刷新浏览器即可观察新尺寸；服务器持续运行时无需重新启动。后续调整内装、门位或比例时，以这份 JSON 为准。
+在 [`frontend/scene-config.json`](frontend/scene-config.json) 修改 `lobby.width`、`lobby.depth`、`gallery.width` 和 `gallery.depth`，单位为场景单位。当前值分别为 35.1、45、40 和 35.89。`building.heightScale` 为 1.5625，相当于原建筑高度连续放大两次 1.25 倍。保存 JSON 后刷新浏览器即可观察新尺寸；服务器持续运行时无需重新启动。后续调整内装、门位或比例时，以这份 JSON 为准。
 
 | 模块 | 接口与职责 |
 |---|---|

@@ -38,6 +38,14 @@ export function buildGallery(scene, renderer, textures, gallery) {
     return;
   }
   floor(scene,{x:center,y,z,width,depth},textures.walnut,2.4);
+  // Furnish the larger plan along both long walls while leaving the route between doors clear.
+  for (const end of [-1,1]) {
+    const benchZ=z+end*depth*.36;
+    const benchX=inner+side*width*.55;
+    wall(benchX,y+.22,benchZ,2.65,.44,.78,c.walnut);
+    block(benchX,y+.47,benchZ,2.86,.12,.94,c.timber);
+    block(benchX,y+.55,benchZ,2.54,.04,.82,c.brass);
+  }
   for(const edge of [near,far]) {
     wall(center,y+height/2,edge,width,height,.26,c.dark);
     const toward=edge<z ? .15 : -.15;
@@ -55,7 +63,7 @@ export function buildGallery(scene, renderer, textures, gallery) {
     lettering.small(name,53),lettering.large(signTitle,78),
     lettering.small(exhibits.map(exhibit=>exhibit.title.toUpperCase()).join('   /   '),33),
   ],side);
-  for(const offset of [-6,-2.5,2.5,6]) {
+  for(const offset of [-depth*.32,-depth*.12,depth*.12,depth*.32]) {
     block(center,y+height-.23,z+offset,width,.15,.20,c.walnut);
     for(const fraction of [.25,.5,.75]) {
       const distance=width*fraction;
