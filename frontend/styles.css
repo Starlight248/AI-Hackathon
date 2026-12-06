@@ -84,9 +84,6 @@ dialog.has-preview { width: min(820px, calc(100% - 32px)); }
 #bird-chat-log article + article { margin-top: 13px; }
 #bird-chat-log article p { margin: 3px 0; line-height: 1.45; overflow-wrap: anywhere; }
 #bird-chat-input { flex: 1; min-width: 0; min-height: 40px; border-radius: 4px; border: 1px solid #927959; background: #111914; color: inherit; font: inherit; padding: 5px 7px; }
-.museum-welcome { min-height: 100dvh; display: grid; align-items: end; background: linear-gradient(0deg, #0d1412e6, transparent 75%), url('/assets/muzium-negara-entrance.webp') center/cover; }
-.museum-welcome main { margin: clamp(24px, 8vw, 100px); }
-.museum-welcome h1 { font: clamp(2.2rem, 7vw, 5rem) Georgia, serif; }
 .unavailable { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
 .unavailable p { line-height: 1.75; }
 @media (max-width: 660px) {

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore HeritageVerse and its interactive Malaysian museum exhibits.">
+  <title>HeritageVerse · National Museum</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #fff0d5; background: #141f19; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    .hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 64vh; }
+    .hero img, .hero::after { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    .hero img { object-fit: cover; object-position: center; }
+    .hero::after { content: ''; background: linear-gradient(0deg, #141f19, #141f1940 72%); }
+    .wrap { width: min(940px, calc(100% - 40px)); margin-inline: auto; }
+    .hero .wrap { padding-block: 52px 18px; }
+    h1 { margin: 0 0 12px; font: 400 clamp(3rem, 10vw, 6rem)/1 Georgia, serif; }
+    h2 { margin: 0 0 12px; font: 400 1.7rem Georgia, serif; }
+    p { margin: 0 0 20px; line-height: 1.55; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid #ffd192; outline-offset: 4px; }
+    .visit, .activities a { display: inline-block; border-radius: 4px; padding: 10px 14px; text-decoration: none; }
+    .visit { color: #181d19; background: #e0bb83; font-weight: 700; }
+    .activities { padding-block: 18px 36px; }
+    .activities ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .activities a { border: 1px solid #987c59; }
+    .activities a:hover { background: #2d392f; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img src="./heritageverse-source/HeritageVerse/frontend/public/assets/muzium-negara-entrance.webp" alt="The entrance to Malaysia’s National Museum">
+      <div class="wrap">
+        <h1>HeritageVerse</h1>
+        <p>Explore Malaysia’s National Museum and its interactive exhibits.</p>
+        <a class="visit" id="visit" href="./lobby" hidden>Enter the 3D Museum</a>
+        <p id="local-visit">To visit the 3D museum with the Bird Guide, start <code>Start-HeritageVerse.bat</code> from the project folder.</p>
+      </div>
+    </header>
+    <section class="activities wrap" aria-labelledby="activities-title">
+      <h2>Interactive Exhibits</h2>
+      <ul>
+        <li><a href="./HeritageVerse-3-Exhibits/heritageverse-makara.html">Makara</a></li>
+        <li><a href="./HeritageVerse-3-Exhibits/heritageverse-turiang.html">Turiang Shipwreck</a></li>
+        <li><a href="./HeritageVerse-3-Exhibits/heritageverse-shadow-play.html">Kelantan Shadow Puppetry</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    try {
+      if (!localStorage.getItem('heritageverse-language')) localStorage.setItem('heritageverse-language', 'en');
+    } catch {}
+    if (location.protocol !== 'file:') {
+      fetch('./lobby', { method: 'HEAD' }).then(response => {
+        if (!response.ok) return;
+        document.getElementById('visit').hidden = false;
+        document.getElementById('local-visit').hidden = true;
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

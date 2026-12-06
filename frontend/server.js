@@ -8,15 +8,18 @@ import { answerMuseumGuide } from './museum-guide.js';
 
 const sourceFrontend = new URL('../heritageverse-source/HeritageVerse/frontend/', import.meta.url);
 const sourceBuild = new URL('dist/', sourceFrontend);
+const homePage = new URL('../index.html', import.meta.url);
+const homePhoto = '/heritageverse-source/HeritageVerse/frontend/public/assets/muzium-negara-entrance.webp';
 
 const models = new Map([
   ['/exhibits/wau', new URL('../Asset/Wau.glb', import.meta.url)],
   ['/exhibits/bird-guide', new URL('../Bird/assets/bird.glb', import.meta.url)],
   ...galleryExhibits.map(({ id, filename, assetPath }) => ['/exhibits/' + id, new URL(assetPath ?? '../Asset/' + filename, import.meta.url)]),
 ]);
-const activities = new Map(Object.values(exhibitActivities).map(({ page }) => [
-  '/activities/' + page, new URL('../HeritageVerse-3-Exhibits/' + page, import.meta.url),
-]));
+const activities = new Map(Object.values(exhibitActivities).flatMap(({ page }) => {
+  const file = new URL('../HeritageVerse-3-Exhibits/' + page, import.meta.url);
+  return [['/activities/' + page, file], ['/HeritageVerse-3-Exhibits/' + page, file]];
+}));
 const files = new Set([
   '/index.html', '/styles.css', '/scene-config.json', '/src/museum.js', '/src/layout.js', '/src/level.js', '/src/gl.js',
   '/src/geometry.js', '/src/materials.js', '/src/doors.js', '/src/exterior.js', '/src/lobby.js', '/src/gallery.js', '/src/stairs.js',
@@ -91,7 +94,7 @@ async function sourceFile(path) {
       return await readFile(new URL('index.html', sourceBuild));
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
-      return readFile(new URL('welcome.html', import.meta.url));
+      return readFile(homePage);
     }
   }
   try {
@@ -117,16 +120,18 @@ const server = createServer(async (request, response) => {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
-  const source = pathname === '/' || /^\/assets\/[\w.-]+$/.test(pathname);
+  const source = pathname === '/' || pathname === homePhoto || /^\/assets\/[\w.-]+$/.test(pathname);
+  const home = pathname === '/index.html';
   const path = ['/lobby', '/museum'].includes(pathname) ? '/index.html' : pathname;
   const model = models.has(path);
   const activity = activities.get(path);
-  if (!source && !model && !activity && !files.has(path)) {
+  if (!source && !home && !model && !activity && !files.has(path)) {
     response.writeHead(404).end();
     return;
   }
   try {
-    const data = source ? await sourceFile(path) : model ? await exhibit(path) : await readFile(activity ?? new URL('.' + path, import.meta.url));
+    const data = source ? await sourceFile(path === homePhoto ? '/assets/muzium-negara-entrance.webp' : path) :
+      model ? await exhibit(path) : await readFile(home ? homePage : activity ?? new URL('.' + path, import.meta.url));
     response.writeHead(200, {
       'Content-Type': model ? 'application/octet-stream' : mime[path === '/' ? '.html' : extname(path)] ?? 'application/octet-stream',
       'Content-Length': data.length,
