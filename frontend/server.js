@@ -3,8 +3,9 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
 import { prepareExhibit } from './src/exhibit-mesh.js';
-import { exhibitActivities, galleryExhibits } from './src/gallery-exhibits.js';
+import { exhibitActivities } from './src/gallery-exhibits.js';
 import { answerMuseumGuide } from './museum-guide.js';
+import { museumFiles, museumModels } from './museum-files.js';
 
 const sourceFrontend = new URL('../heritageverse-source/HeritageVerse/frontend/', import.meta.url);
 const sourceBuild = new URL('dist/', sourceFrontend);
@@ -13,19 +14,13 @@ const homePhoto = '/heritageverse-source/HeritageVerse/frontend/public/assets/mu
 
 const models = new Map([
   ['/exhibits/wau', new URL('../Asset/Wau.glb', import.meta.url)],
-  ['/exhibits/bird-guide', new URL('../Bird/assets/bird.glb', import.meta.url)],
-  ...galleryExhibits.map(({ id, filename, assetPath }) => ['/exhibits/' + id, new URL(assetPath ?? '../Asset/' + filename, import.meta.url)]),
+  ...Array.from(museumModels, ([id, file]) => ['/exhibits/' + id, file]),
 ]);
 const activities = new Map(Object.values(exhibitActivities).flatMap(({ page }) => {
   const file = new URL('../HeritageVerse-3-Exhibits/' + page, import.meta.url);
   return [['/activities/' + page, file], ['/HeritageVerse-3-Exhibits/' + page, file]];
 }));
-const files = new Set([
-  '/index.html', '/styles.css', '/scene-config.json', '/src/museum.js', '/src/layout.js', '/src/level.js', '/src/gl.js',
-  '/src/geometry.js', '/src/materials.js', '/src/doors.js', '/src/exterior.js', '/src/lobby.js', '/src/gallery.js', '/src/stairs.js',
-  '/src/coordinates.js', '/src/pedestals.js', '/src/gallery-exhibits.js', '/src/exhibit-preview.js',
-  '/src/bird-follower.js', '/src/bird-chat.js', '/src/hang-tuah.js',
-]);
+const files = new Set(museumFiles.map(path => '/' + path));
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',

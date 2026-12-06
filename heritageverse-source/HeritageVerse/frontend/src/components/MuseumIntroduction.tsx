@@ -122,14 +122,15 @@ export default function MuseumIntroduction({ active, playingVisit, onBack, onVis
     <div className="museum-introduction-copy">
       <h1 id="museum-introduction-title" ref={title} tabIndex={-1} lang="ms">Muzium Negara</h1>
       <p aria-live="polite">{text.description}</p>
-      {pages ? <nav className="museum-introduction-activities" aria-label={text.activities}>
+      <button className="museum-introduction-visit" type="button" onClick={event => onVisit(event.currentTarget)}>
+        <DoorOpen size={21} aria-hidden="true" />
+        {text.visit}
+      </button>
+      {pages && <nav className="museum-introduction-activities" aria-label={text.activities}>
         {activities.map(({ file, label }) => <a key={file} href={`${import.meta.env.BASE_URL}HeritageVerse-3-Exhibits/${file}`} onClick={setActivityLanguage}>
           {label[language]}
         </a>)}
-      </nav> : <button className="museum-introduction-visit" type="button" onClick={event => onVisit(event.currentTarget)}>
-        <DoorOpen size={21} aria-hidden="true" />
-        {text.visit}
-      </button>}
+      </nav>}
     </div>
     <button className="museum-introduction-icon museum-introduction-back" type="button" aria-label={text.back}
       title={text.back} onClick={onBack}><ArrowLeft size={22} aria-hidden="true" /></button>

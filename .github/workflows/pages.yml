@@ -26,6 +26,12 @@ jobs:
             heritageverse-source/HeritageVerse/frontend
             heritageverse-source/HeritageVerse/backend/knowledge
             HeritageVerse-3-Exhibits
+            frontend
+            Asset
+            Bird/assets
+            Bird/vendor/three/addons/libs/draco/gltf
+      - name: Download the Celepa model from Git LFS
+        run: git lfs pull --include="Asset/Celepa.glb" --exclude=""
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -36,6 +42,8 @@ jobs:
           npm run build:pages
       - name: Include the three exhibit activities
         run: cp -R HeritageVerse-3-Exhibits heritageverse-source/HeritageVerse/frontend/dist/pages/
+      - name: Package the static 3D museum
+        run: node frontend/build-pages-museum.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

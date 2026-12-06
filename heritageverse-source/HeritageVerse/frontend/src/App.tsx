@@ -164,7 +164,8 @@ export default function App() {
         setPlayingVisit(true);
       }} />
       {playingVisit && <MuseumVisitTransition onComplete={() => {
-        const visitUrl = import.meta.env.VITE_MUSEUM_LOBBY_URL ?? (import.meta.env.DEV ? 'http://127.0.0.1:4173/museum' : '/museum');
+        const visitUrl = import.meta.env.MODE === 'pages' ? `${import.meta.env.BASE_URL}museum/` :
+          import.meta.env.VITE_MUSEUM_LOBBY_URL ?? (import.meta.env.DEV ? 'http://127.0.0.1:4173/museum' : '/museum');
         window.location.assign(visitUrl);
       }} onFinished={() => {
         setPlayingVisit(false);

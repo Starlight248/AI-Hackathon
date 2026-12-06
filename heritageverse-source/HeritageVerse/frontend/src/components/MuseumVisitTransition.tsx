@@ -37,6 +37,6 @@ export default function MuseumVisitTransition({ onComplete, onFinished }: Props)
       if (event.animationName === 'visit-cover') setPhase('covered');
       else if (event.animationName === 'visit-reveal') onFinished();
     }}>
-    <img src="/assets/muzium-negara-entrance.webp" alt="" draggable={false} />
+    <img src={`${import.meta.env.BASE_URL}assets/muzium-negara-entrance.webp`} alt="" draggable={false} />
   </div>;
 }

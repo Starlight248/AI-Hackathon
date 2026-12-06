@@ -171,7 +171,7 @@ export function createRenderer(canvas, background = [.43, .59, .68, 1]) {
 }
 
 export async function fetchExhibit(id, renderer) {
-  const response = await fetch('/exhibits/' + id);
+  const response = await fetch(new URL('../exhibits/' + id, import.meta.url));
   if (!response.ok) throw new Error('Model request failed');
   const data = await response.arrayBuffer();
   const header = new DataView(data);

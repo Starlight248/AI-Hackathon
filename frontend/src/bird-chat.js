@@ -17,8 +17,30 @@ export function appendSourceLinks(container, sources) {
 }
 
 export function attachBirdChat({ panel, toggle, close, log, form, input, send, getExhibit, onFocus }) {
+  let staticGuide;
   let previousTopic;
   let pending = false;
+
+  async function askGuide(question) {
+    if (document.documentElement.dataset.hosting === 'static') {
+      staticGuide ??= Promise.all([
+        import('./guide-knowledge.js'),
+        fetch(new URL('../knowledge.json', import.meta.url)).then(response => {
+          if (!response.ok) throw new Error('Guide knowledge is unavailable');
+          return response.json();
+        }),
+      ]).then(([{ createMuseumGuide }, knowledge]) => createMuseumGuide(knowledge)).catch(error => {
+        staticGuide = undefined;
+        throw error;
+      });
+      return (await staticGuide)(question);
+    }
+    const response = await fetch('/api/guide', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(question),
+    });
+    if (!response.ok) throw new Error('Guide request failed');
+    return response.json();
+  }
 
   function setOpen(open, focus = false) {
     panel.hidden = !open;
@@ -60,12 +82,7 @@ export function attachBirdChat({ panel, toggle, close, log, form, input, send, g
     addMessage('You', question);
     const { entry, message } = addMessage('Bird Guide', 'Looking that up…');
     try {
-      const response = await fetch('/api/guide', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, exhibitId, previousTopic }),
-      });
-      if (!response.ok) throw new Error('Guide request failed');
-      const answer = await response.json();
+      const answer = await askGuide({ question, exhibitId, previousTopic });
       previousTopic = answer.topicId ?? previousTopic;
       message.textContent = answer.answer;
       appendSourceLinks(entry, answer.sources);
