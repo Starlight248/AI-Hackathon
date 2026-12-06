@@ -1,0 +1,2149 @@
+{
+  "schemaVersion": "1.0.0",
+  "museumId": "muzium-negara",
+  "locales": [
+    "ms",
+    "en",
+    "zh"
+  ],
+  "sources": {
+    "museum_history": {
+      "type": "museum",
+      "title": "Muzium Negara — History of the National Museum",
+      "url": "https://www.muziumnegara.gov.my/index.php/en/history-national-museum"
+    },
+    "museum_building": {
+      "type": "museum",
+      "title": "Muzium Negara — The National Museum",
+      "url": "https://www.muziumnegara.gov.my/index.php/en/about-national-museum"
+    },
+    "gallery_overview": {
+      "type": "museum",
+      "title": "Muzium Negara — National Museum Gallery",
+      "url": "https://www.muziumnegara.gov.my/en/national-museum-gallery"
+    },
+    "gallery_b": {
+      "type": "museum",
+      "title": "Muzium Negara — Gallery B: Malay Kingdoms",
+      "url": "https://www.muziumnegara.gov.my/en/gallery-b-malay-kingdoms"
+    },
+    "directory": {
+      "type": "museum",
+      "title": "Muzium Negara — Museum Directory and floor plans",
+      "url": "https://www.muziumnegara.gov.my/sites/default/files/2024-01/Direktori%20Muzium.pdf#page=1"
+    },
+    "visitor_info": {
+      "type": "museum",
+      "title": "Muzium Negara — Visiting Info",
+      "url": "https://www.muziumnegara.gov.my/en/visiting-info"
+    },
+    "heritage_avalokiteshvara": {
+      "type": "museum",
+      "title": "Muzium Negara — Gallery overview and the Avalokiteshvara heritage designation",
+      "url": "https://www.muziumnegara.gov.my/en/node/103"
+    },
+    "avalokiteshvara": {
+      "type": "museum",
+      "title": "Muzium Negara — Avalokiteshvara",
+      "url": "https://www.muziumnegara.gov.my/ms/avalokiteshvara"
+    },
+    "bodhisattva_background": {
+      "type": "museum",
+      "title": "Asian Art Museum — Avalokiteshvara and the bodhisattva of compassion",
+      "url": "https://searchcollection.asianart.org/objects/11215/the-bodhisattva-avalokiteshvara"
+    },
+    "celepa": {
+      "type": "museum",
+      "title": "Muzium Negara — Celepa",
+      "url": "https://www.muziumnegara.gov.my/en/celepa"
+    },
+    "celepa_malay": {
+      "type": "museum",
+      "title": "Muzium Negara — Celepa (Bahasa Melayu)",
+      "url": "https://www.muziumnegara.gov.my/ms/celepa"
+    },
+    "dokoh": {
+      "type": "museum",
+      "title": "Muzium Negara — Dokoh Buah Sukun",
+      "url": "https://www.muziumnegara.gov.my/ms/dokoh-buah-sukun"
+    },
+    "quran": {
+      "type": "museum",
+      "title": "Muzium Negara — Al-Quran Seratus Tahun",
+      "url": "https://www.muziumnegara.gov.my/ms/al-quran-seratus-tahun"
+    },
+    "rehal": {
+      "type": "university",
+      "title": "University of Malaya Museum of Asian Art — Rehal",
+      "url": "https://museum.um.edu.my/rehal"
+    },
+    "prow": {
+      "type": "museum",
+      "title": "Muzium Negara — Kepala Perahu",
+      "url": "https://www.muziumnegara.gov.my/ms/kepala-perahu"
+    },
+    "keris": {
+      "type": "museum",
+      "title": "Muzium Negara — Keris Riau-Lingga",
+      "url": "https://www.muziumnegara.gov.my/ms/keris-riau-lingga"
+    },
+    "pendant": {
+      "type": "museum",
+      "title": "Muzium Negara — Loket Tengku Ampuan Mariam",
+      "url": "https://www.muziumnegara.gov.my/ms/loket-tengku-ampuan-mariam"
+    },
+    "makara": {
+      "type": "museum",
+      "title": "Muzium Negara — Makara",
+      "url": "https://www.muziumnegara.gov.my/ms/makara"
+    },
+    "pending": {
+      "type": "museum",
+      "title": "Muzium Negara — Pending",
+      "url": "https://www.muziumnegara.gov.my/ms/pending"
+    },
+    "throne_photo": {
+      "type": "public_photo",
+      "title": "Wikimedia Commons — photographed Perak royal throne display (replica)",
+      "url": "https://commons.wikimedia.org/wiki/File:Muzium_Negara_KL69.JPG"
+    },
+    "thai_display": {
+      "type": "museum_volunteers",
+      "title": "Museum Volunteers, JMM — Ceramics on Display at Muzium Negara, photo 5",
+      "url": "https://museumvolunteersjmm.com/2026/08/09/ceramics-on-display-at-muzium-negara/"
+    },
+    "wreck_cargo": {
+      "type": "museum",
+      "title": "Victoria and Albert Museum — Shipwrecked Ceramics, Turiang section",
+      "url": "https://www.vam.ac.uk/articles/shipwrecked-ceramics"
+    },
+    "maritime_archive": {
+      "type": "public_heritage_agency",
+      "title": "Cultural Heritage Agency of the Netherlands — Turiang Wreck",
+      "url": "https://mass.cultureelerfgoed.nl/turiang-wreck"
+    },
+    "project_assets": {
+      "type": "project",
+      "title": "HeritageVerse — team-provided exhibit filenames and demo model observations",
+      "url": null
+    },
+    "project_experiences": {
+      "type": "project",
+      "title": "HeritageVerse — Makara and Turiang prototypes and agreed 15-exhibit scope",
+      "url": null
+    }
+  },
+  "guide": {
+    "phases": [
+      "map",
+      "lobby",
+      "hall",
+      "exhibit",
+      "experience",
+      "exit"
+    ],
+    "modes": {
+      "guided": {
+        "autoIntro": true,
+        "waypointSource": "application"
+      },
+      "free": {
+        "autoIntro": false,
+        "answerOnRequest": true
+      }
+    },
+    "cues": {
+      "map": {
+        "ms": "Pilih Muzium Negara pada peta untuk memulakan lawatan.",
+        "en": "Select Muzium Negara on the map to start your visit.",
+        "zh": "在地图上选择 Muzium Negara，开始参观。"
+      },
+      "lobby": {
+        "ms": "Selamat datang ke Muzium Negara. Pilih lawatan berpandu atau teroka sendiri. Anda boleh bertanya kepada saya dalam kedua-dua mod.",
+        "en": "Welcome to Muzium Negara. Choose a guided visit or explore on your own. You can ask me questions in either mode.",
+        "zh": "欢迎来到马来西亚国家博物馆。你可以选择 AI 导览或自由探索，两种模式都能随时向我提问。"
+      },
+      "hall": {
+        "ms": "Ini Galeri B, Kerajaan-Kerajaan Melayu. Pilih artifak untuk melihat model 3D dan bertanya tentangnya.",
+        "en": "This is Gallery B, the Malay Kingdoms. Select an exhibit to inspect its 3D model and ask about it.",
+        "zh": "这里是 B 展厅「马来诸王国」。点选展品就能查看 3D 模型，也可以问我它的历史。"
+      },
+      "exhibit": {
+        "ms": "Perhatikan bentuk dan butirannya. Anda boleh bertanya kepada saya tentang artifak yang sedang dipilih.",
+        "en": "Look at the shape and details. You can ask me about the exhibit you have selected.",
+        "zh": "先看看它的形状与细节。你可以直接问我当前展品。"
+      },
+      "experience": {
+        "ms": "Anda boleh meneroka pengalaman ini dan kembali ke artifak apabila selesai.",
+        "en": "Explore the experience and return to this exhibit when you finish.",
+        "zh": "你可以先体验互动，完成后回到这件展品。"
+      },
+      "exit": {
+        "ms": "Terima kasih kerana melawat. Anda boleh melihat semula pilihan anda atau bertanya soalan terakhir.",
+        "en": "Thanks for visiting. You can revisit an exhibit or ask one last question.",
+        "zh": "感谢参观。你可以回看展品，或者再问我一个问题。"
+      },
+      "insufficient": {
+        "ms": "Maklumat ini belum dapat disahkan dalam rujukan lawatan. Saya boleh terangkan perkara yang diketahui.",
+        "en": "The available tour references do not verify that detail. I can explain what is documented.",
+        "zh": "现有导览资料还不能核实这个细节。我可以告诉你目前有来源支持的部分。"
+      },
+      "ambiguous": {
+        "ms": "Artifak yang mana? Pilih pada ruang pameran atau nyatakan namanya.",
+        "en": "Which exhibit do you mean? Select it in the hall or give me its name.",
+        "zh": "你指的是哪件展品？可以在展厅点选它，或直接告诉我名字。"
+      }
+    },
+    "suggestedGuideGroups": [
+      {
+        "id": "belief",
+        "exhibitIds": [
+          "avalokiteshvara",
+          "makara",
+          "quran-seratus-tahun"
+        ]
+      },
+      {
+        "id": "court",
+        "exhibitIds": [
+          "perak-royal-throne",
+          "celepa",
+          "dokoh-buah-sukun",
+          "loket-tengku-ampuan-mariam",
+          "pending",
+          "keris-riau-lingga"
+        ]
+      },
+      {
+        "id": "maritime",
+        "exhibitIds": [
+          "kepala-perahu",
+          "turiang-5",
+          "turiang-6",
+          "turiang-7",
+          "turiang-8",
+          "turiang-9"
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "muzium-negara",
+      "kind": "museum",
+      "name": {
+        "ms": "Muzium Negara",
+        "en": "National Museum of Malaysia",
+        "zh": "马来西亚国家博物馆"
+      },
+      "aliases": [
+        "National Museum",
+        "Muzium Negara KL",
+        "museum history",
+        "sejarah muzium",
+        "Ho Kok Hoe",
+        "Selangor Museum",
+        "国家博物馆",
+        "开馆",
+        "创立",
+        "何国球"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "museum",
+        "sourceIds": [
+          "museum_history",
+          "museum_building"
+        ],
+        "text": {
+          "ms": "Muzium Negara ialah muzium kebangsaan Malaysia di Jalan Damansara, Kuala Lumpur.",
+          "en": "The National Museum of Malaysia is on Jalan Damansara in Kuala Lumpur.",
+          "zh": "马来西亚国家博物馆位于吉隆坡 Jalan Damansara。"
+        }
+      },
+      "facts": [
+        {
+          "key": "opening",
+          "scope": "museum",
+          "sourceIds": [
+            "museum_history"
+          ],
+          "text": {
+            "ms": "Muzium dirasmikan pada 31 Ogos 1963 oleh Yang di-Pertuan Agong ketiga, Tuanku Syed Putra.",
+            "en": "It opened on 31 August 1963. The opening was officiated by the third Yang di-Pertuan Agong, Tuanku Syed Putra.",
+            "zh": "博物馆于 1963 年 8 月 31 日开馆，由第三任最高元首端姑赛布特拉主持。"
+          }
+        },
+        {
+          "key": "old-site",
+          "scope": "museum",
+          "sourceIds": [
+            "museum_history"
+          ],
+          "text": {
+            "ms": "Muzium ini dibina di tapak Muzium Selangor yang sebahagiannya musnah dalam pengeboman pada 1945.",
+            "en": "It was built on the site of the Selangor Museum, which was partly destroyed in a bombing in 1945.",
+            "zh": "国家博物馆建于旧雪兰莪博物馆原址，旧馆在 1945 年的轰炸中部分被毁。"
+          }
+        },
+        {
+          "key": "building",
+          "scope": "museum",
+          "sourceIds": [
+            "museum_building"
+          ],
+          "text": {
+            "ms": "Arkitek Ho Kok Hoe mengambil ilham daripada seni bina istana Melayu. Dua mural mozek kaca menghiasi bahagian hadapan.",
+            "en": "Architect Ho Kok Hoe drew on Malay palace architecture. Two glass-mosaic murals decorate the front of the building.",
+            "zh": "建筑师 Ho Kok Hoe 从马来王宫建筑汲取灵感，建筑正面有两幅玻璃马赛克壁画。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Sumber rasmi memberikan tahun mula pembinaan yang berbeza. Gunakan tarikh perasmian yang disahkan apabila ditanya bila muzium dibuka.",
+        "en": "Official pages differ on the construction start year. Use the confirmed inauguration date to answer when the museum opened.",
+        "zh": "馆方不同页面对动工年份的写法不一致；问开馆时间时使用一致的 1963 年 8 月 31 日。"
+      },
+      "exampleQuestion": {
+        "ms": "Bilakah Muzium Negara dibuka?",
+        "en": "When did the National Museum open?",
+        "zh": "国家博物馆什么时候开馆？"
+      }
+    },
+    {
+      "id": "permanent-galleries",
+      "kind": "gallery",
+      "name": {
+        "ms": "Galeri tetap A hingga D",
+        "en": "Permanent galleries A to D",
+        "zh": "A 至 D 常设展厅"
+      },
+      "aliases": [
+        "gallery A",
+        "gallery B",
+        "gallery C",
+        "gallery D",
+        "Sejarah Awal",
+        "Era Kolonial",
+        "Malaysia Kini",
+        "Early History",
+        "Colonial Era",
+        "Malaysia Today",
+        "有什么展厅",
+        "A展厅",
+        "C展厅",
+        "D展厅",
+        "楼层"
+      ],
+      "summary": {
+        "key": "overview",
+        "scope": "gallery",
+        "sourceIds": [
+          "gallery_overview",
+          "directory"
+        ],
+        "text": {
+          "ms": "Empat galeri tetap mengikut tema: Sejarah Awal, Kerajaan-Kerajaan Melayu, Era Kolonial dan Malaysia Kini.",
+          "en": "The four permanent themes are Early History, the Malay Kingdoms, the Colonial Era and Malaysia Today.",
+          "zh": "四个常设展厅分别是早期历史、马来诸王国、殖民时期与今日马来西亚。"
+        }
+      },
+      "facts": [
+        {
+          "key": "gallery-a",
+          "scope": "gallery",
+          "sourceIds": [
+            "gallery_overview",
+            "directory"
+          ],
+          "text": {
+            "ms": "Galeri A di aras masuk merangkumi prasejarah, perdagangan awal dan Lembah Bujang. Antara tumpuannya ialah replika Orang Perak.",
+            "en": "Gallery A is on the entry level. It covers prehistory, early trade and Bujang Valley, and includes a Perak Man replica.",
+            "zh": "A 展厅在入口楼层，涵盖史前历史、早期贸易与布央谷，并展示霹雳人复制品。"
+          }
+        },
+        {
+          "key": "gallery-b",
+          "scope": "gallery",
+          "sourceIds": [
+            "directory",
+            "gallery_b"
+          ],
+          "text": {
+            "ms": "Galeri B juga di aras masuk, bersebelahan kawasan pusat dan mengisahkan kerajaan Melayu.",
+            "en": "Gallery B is also on the entry level and covers the Malay kingdoms.",
+            "zh": "B 展厅也在入口楼层，主题是马来诸王国。"
+          }
+        },
+        {
+          "key": "gallery-c",
+          "scope": "gallery",
+          "sourceIds": [
+            "gallery_overview",
+            "directory"
+          ],
+          "text": {
+            "ms": "Galeri C di aras atas membincangkan zaman kolonial, termasuk kuasa Portugis, Belanda, British dan Jepun di rantau ini.",
+            "en": "Gallery C is upstairs and covers the colonial period, including Portuguese, Dutch, British and Japanese involvement in the region.",
+            "zh": "C 展厅位于上一层，涉及葡萄牙、荷兰、英国与日本在本区域的殖民时期历史。"
+          }
+        },
+        {
+          "key": "gallery-d",
+          "scope": "gallery",
+          "sourceIds": [
+            "gallery_overview",
+            "directory"
+          ],
+          "text": {
+            "ms": "Galeri D di aras atas merangkumi jalan ke arah kemerdekaan dan pembentukan Malaysia.",
+            "en": "Gallery D is upstairs and covers the road to independence and the formation of Malaysia.",
+            "zh": "D 展厅位于上一层，介绍独立历程与马来西亚的成立。"
+          }
+        }
+      ],
+      "exampleQuestion": {
+        "ms": "Galeri mana di aras atas?",
+        "en": "Which galleries are upstairs?",
+        "zh": "哪些展厅在楼上？"
+      }
+    },
+    {
+      "id": "gallery-b",
+      "kind": "gallery",
+      "name": {
+        "ms": "Galeri B: Kerajaan-Kerajaan Melayu",
+        "en": "Gallery B: Malay Kingdoms",
+        "zh": "B 展厅：马来诸王国"
+      },
+      "aliases": [
+        "Galeri B",
+        "Malay Kingdoms",
+        "Melaka Sultanate",
+        "Kesultanan Melaka",
+        "Jumpaan Kapal Karam",
+        "B 展厅",
+        "马来诸王国",
+        "马六甲苏丹王朝",
+        "沉船展柜"
+      ],
+      "summary": {
+        "key": "overview",
+        "scope": "gallery",
+        "sourceIds": [
+          "gallery_b"
+        ],
+        "text": {
+          "ms": "Galeri B menunjukkan perkembangan kerajaan Melayu, dengan tumpuan kepada Kesultanan Melaka dan perdagangan antarabangsa.",
+          "en": "Gallery B traces the Malay kingdoms, with particular emphasis on the Melaka Sultanate and international trade.",
+          "zh": "B 展厅介绍马来诸王国的发展，重点包括马六甲苏丹王朝和国际贸易。"
+        }
+      },
+      "facts": [
+        {
+          "key": "geography",
+          "scope": "gallery",
+          "sourceIds": [
+            "gallery_b"
+          ],
+          "text": {
+            "ms": "Galeri memberi perhatian terutama kepada kerajaan di Semenanjung Tanah Melayu dan Borneo dalam konteks Nusantara.",
+            "en": "The gallery emphasizes kingdoms in the Malay Peninsula and Borneo within the wider archipelago.",
+            "zh": "展览以更广泛的马来群岛为背景，重点涉及马来半岛和婆罗洲的王国。"
+          }
+        },
+        {
+          "key": "wayfinding",
+          "scope": "gallery",
+          "sourceIds": [
+            "directory"
+          ],
+          "text": {
+            "ms": "Galeri B berada di sebelah kanan pada pelan aras masuk. Singgahsana Perak ialah hentian 13 dan Jumpaan Kapal Karam ialah bahagian 15 dalam direktori.",
+            "en": "On the published entry-level plan, Gallery B is on the right. The directory lists the Perak Royal Throne as stop 13 and Shipwreck Discoveries as section 15.",
+            "zh": "按馆方入口层平面图，B 展厅在右侧。导览目录中，霹雳王座是第 13 站，沉船发现是第 15 区。"
+          }
+        },
+        {
+          "key": "demo-scope",
+          "scope": "demo",
+          "sourceIds": [
+            "project_experiences"
+          ],
+          "text": {
+            "ms": "Dalam peta demo, hanya Muzium Negara boleh dipilih. Kandungan artifak demo tertumpu kepada Galeri B.",
+            "en": "Only Muzium Negara is selectable on the demo map. The demo’s object content focuses on Gallery B.",
+            "zh": "Demo 地图只开放 Muzium Negara，目前的展品内容聚焦 B 展厅。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Bezakan nombor hentian fizikal dalam direktori daripada ID dan nombor gambar model demo. Laluan digital sebenar perlu datang daripada aplikasi.",
+        "en": "Keep museum directory stops separate from demo IDs and photo numbers. Use the app's registered waypoints for directions through the digital hall.",
+        "zh": "馆方导览站号、照片号码和 Demo ID 各自独立。数字馆内的转向与路线以应用已配置的导航点为准。"
+      },
+      "exampleQuestion": {
+        "ms": "Apa yang terdapat di Galeri B?",
+        "en": "What is Gallery B about?",
+        "zh": "B 展厅展示什么？"
+      }
+    },
+    {
+      "id": "museum-visit",
+      "kind": "museum",
+      "name": {
+        "ms": "Maklumat melawat",
+        "en": "Museum visitor information",
+        "zh": "实地参观信息"
+      },
+      "aliases": [
+        "opening hours",
+        "last entry",
+        "waktu buka",
+        "alamat",
+        "tiket",
+        "location",
+        "开门",
+        "开放时间",
+        "几点关门",
+        "地址",
+        "怎么去"
+      ],
+      "summary": {
+        "key": "address",
+        "scope": "museum",
+        "sourceIds": [
+          "visitor_info"
+        ],
+        "text": {
+          "ms": "Muzium Negara terletak di Jalan Damansara, 50566 Kuala Lumpur.",
+          "en": "Muzium Negara is on Jalan Damansara, 50566 Kuala Lumpur.",
+          "zh": "马来西亚国家博物馆地址为 Jalan Damansara, 50566 Kuala Lumpur。"
+        }
+      },
+      "facts": [
+        {
+          "key": "hours",
+          "scope": "museum",
+          "sourceIds": [
+            "visitor_info"
+          ],
+          "text": {
+            "ms": "Halaman rasmi menyenaraikan 9 pagi hingga 5 petang, dengan kemasukan terakhir pada 4.30 petang. Semak halaman rasmi sebelum berkunjung.",
+            "en": "The official visitor page lists 9 am–5 pm, with entry ending at 4:30 pm. Check it before visiting for the latest arrangements.",
+            "zh": "馆方访客页列出的时间是上午 9 点至下午 5 点，下午 4:30 停止入场。实地出发前请查官网最新安排。"
+          }
+        },
+        {
+          "key": "facilities",
+          "scope": "museum",
+          "sourceIds": [
+            "directory"
+          ],
+          "text": {
+            "ms": "Pelan rasmi menandakan kaunter tiket dan kaunter maklumat berhampiran kawasan pintu masuk.",
+            "en": "The published floor plan marks ticketing and information counters near the entrance area.",
+            "zh": "官方平面图在入口区域标出了售票处与咨询台。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Waktu khas, harga semasa dan penutupan galeri boleh berubah. Arahkan pengguna ke maklumat rasmi apabila ditanya tentang tarikh tertentu.",
+        "en": "Special hours, ticket prices and gallery closures can change. Refer visitors to the official information for a specific date.",
+        "zh": "特别开放时间、当天票价及临时闭馆可能变动。问到具体日期时，提示查馆方网页。"
+      },
+      "exampleQuestion": {
+        "ms": "Pukul berapa kemasukan terakhir?",
+        "en": "What time is last admission?",
+        "zh": "几点停止入场？"
+      }
+    },
+    {
+      "id": "religion-and-art",
+      "kind": "topic",
+      "name": {
+        "ms": "Kepercayaan dan seni",
+        "en": "Belief and art",
+        "zh": "信仰与艺术"
+      },
+      "aliases": [
+        "Buddha",
+        "bodhisattva",
+        "Islam",
+        "Hindu-Buddha",
+        "religion",
+        "宗教",
+        "佛教",
+        "印度教",
+        "伊斯兰",
+        "寺庙",
+        "经书"
+      ],
+      "summary": {
+        "key": "overview",
+        "scope": "context",
+        "sourceIds": [
+          "gallery_b",
+          "avalokiteshvara",
+          "makara",
+          "quran"
+        ],
+        "text": {
+          "ms": "Galeri menunjukkan pelbagai tradisi kepercayaan. Patung Avalokiteshvara, Makara dan manuskrip Al-Quran ialah contoh yang berbeza.",
+          "en": "The gallery includes objects associated with different traditions of belief. Avalokiteshvara, Makara and the Qur’an manuscript are distinct examples.",
+          "zh": "展厅用不同器物呈现多种信仰传统。观音铜像、摩伽罗石雕与手抄《古兰经》分别提供不同的观察角度。"
+        }
+      },
+      "facts": []
+    },
+    {
+      "id": "royal-craft",
+      "kind": "topic",
+      "name": {
+        "ms": "Pertukangan dan istiadat diraja",
+        "en": "Court crafts and royal ceremony",
+        "zh": "王室工艺与礼仪"
+      },
+      "aliases": [
+        "regalia",
+        "istiadat",
+        "perhiasan diraja",
+        "royal jewelry",
+        "kerabat",
+        "kerajaan Melayu",
+        "王室用品",
+        "礼仪",
+        "王室首饰",
+        "宫廷工艺"
+      ],
+      "summary": {
+        "key": "overview",
+        "scope": "context",
+        "sourceIds": [
+          "pending",
+          "pendant",
+          "keris",
+          "directory",
+          "prow"
+        ],
+        "text": {
+          "ms": "Perhiasan diri, hadiah perkahwinan, hiasan perahu dan singgahsana menunjukkan kegunaan artifak yang berlainan dalam lingkungan diraja.",
+          "en": "Jewellery, a wedding gift, a boat ornament and a throne illustrate different roles of objects in royal life.",
+          "zh": "佩饰、婚礼赠礼、船头装饰与王座分别体现了王室生活中不同的器物用途。"
+        }
+      },
+      "facts": []
+    },
+    {
+      "id": "maritime-trade",
+      "kind": "topic",
+      "name": {
+        "ms": "Perdagangan maritim",
+        "en": "Maritime trade",
+        "zh": "海上贸易"
+      },
+      "aliases": [
+        "maritime trade",
+        "laluan perdagangan",
+        "perdagangan laut",
+        "port of Melaka",
+        "dagangan seramik",
+        "海贸",
+        "海上贸易",
+        "港口",
+        "陶瓷贸易"
+      ],
+      "summary": {
+        "key": "overview",
+        "scope": "context",
+        "sourceIds": [
+          "gallery_b",
+          "thai_display",
+          "wreck_cargo"
+        ],
+        "text": {
+          "ms": "Melaka menjadi pelabuhan penting dalam perdagangan antarabangsa. Perbandingan seramik dari tapak dan kapal karam membantu menunjukkan pertukaran antara rantau.",
+          "en": "Melaka was an important international port. Comparing ceramics from land sites and wrecks helps explain exchange across regions.",
+          "zh": "马六甲曾是重要国际港口。对比陆地遗址和沉船中的陶瓷，可以帮助理解区域之间的贸易往来。"
+        }
+      },
+      "facts": []
+    },
+    {
+      "id": "turiang-wreck",
+      "kind": "topic",
+      "name": {
+        "ms": "Kapal karam Turiang",
+        "en": "Turiang shipwreck",
+        "zh": "Turiang 沉船"
+      },
+      "aliases": [
+        "Turiang wreck",
+        "kapal karam Turiang",
+        "Turiang cargo",
+        "sinking date",
+        "seramik kapal karam",
+        "陶瓷沉船",
+        "海底陶瓷",
+        "沉船年代",
+        "船货",
+        "Turiang"
+      ],
+      "summary": {
+        "key": "overview",
+        "scope": "group",
+        "sourceIds": [
+          "thai_display",
+          "wreck_cargo"
+        ],
+        "text": {
+          "ms": "Turiang ialah kapal dagang yang karam di luar pantai timur Semenanjung Tanah Melayu sekitar penghujung abad ke-14 atau sekitar 1400 mengikut rujukan.",
+          "en": "Turiang was a trading vessel that sank off the east coast of the Malay Peninsula in the late 14th century or around 1400, depending on the reference.",
+          "zh": "Turiang 是一艘在马来半岛东岸外海沉没的贸易船。不同资料给出的估计年代约为 14 世纪晚期至 1400 年前后。"
+        }
+      },
+      "facts": [
+        {
+          "key": "cargo",
+          "scope": "group",
+          "sourceIds": [
+            "wreck_cargo",
+            "maritime_archive"
+          ],
+          "text": {
+            "ms": "Kargo seramik kapal ini merangkumi barangan dari Thailand, selatan China dan Vietnam.",
+            "en": "The wreck cargo included ceramics from Thailand, southern China and Vietnam.",
+            "zh": "整艘船的陶瓷货物包括来自泰国、中国南方与越南的器物。"
+          }
+        },
+        {
+          "key": "route",
+          "scope": "group",
+          "sourceIds": [
+            "wreck_cargo"
+          ],
+          "text": {
+            "ms": "Menurut V&A, kapal ini mungkin berlayar dari Ayutthaya menuju ke kawasan yang kini Indonesia.",
+            "en": "The V&A describes a likely voyage from Ayutthaya toward what is now Indonesia.",
+            "zh": "维多利亚与阿尔伯特博物馆推测，该船可能从大城驶向今天的印度尼西亚一带。"
+          }
+        },
+        {
+          "key": "archaeology",
+          "scope": "group",
+          "sourceIds": [
+            "maritime_archive"
+          ],
+          "text": {
+            "ms": "Penerbitan arkeologi menggunakan artifak dan taburan kargo untuk mengkaji perdagangan seramik. Maklumat kargo ialah konteks kapal secara keseluruhan.",
+            "en": "Archaeological reporting uses objects and cargo distribution to study trade. Cargo-level information describes the wreck as a whole.",
+            "zh": "考古研究可用器物和货物分布来理解贸易。整船货物资料只说明沉船总体背景。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Pentarikhan dan destinasi adalah anggaran. Jangan gunakan asal kargo untuk menentukan asal satu model tertentu.",
+        "en": "The date and destination are approximate. Do not use the overall cargo to assign a geographic origin to any of the five individual models.",
+        "zh": "沉没时间与航线均为估计。不能把整船货物的产地直接赋予五件模型中的任一件。"
+      },
+      "exampleQuestion": {
+        "ms": "Dari mana datangnya kargo Turiang?",
+        "en": "Where did Turiang's cargo come from?",
+        "zh": "Turiang 的货物来自哪里？"
+      }
+    },
+    {
+      "id": "turiang-display",
+      "kind": "topic",
+      "name": {
+        "ms": "Pameran seramik kapal karam",
+        "en": "Gallery B shipwreck ceramics display",
+        "zh": "B 展厅沉船陶瓷展柜"
+      },
+      "aliases": [
+        "thai ceramics",
+        "Thai gallery B",
+        "seramik Thailand",
+        "photo 5",
+        "display case",
+        "5号展柜照片",
+        "泰国陶瓷",
+        "陶瓷展柜",
+        "泰国沉船陶瓷"
+      ],
+      "summary": {
+        "key": "display",
+        "scope": "group",
+        "sourceIds": [
+          "thai_display"
+        ],
+        "text": {
+          "ms": "Laporan Junko Mori mengenal pasti seramik Thailand dari kapal karam Turiang di bahagian kapal karam Galeri B. Foto 5 ialah foto rujukan pameran tersebut.",
+          "en": "Junko Mori’s report identifies a Gallery B display of Thai ceramics recovered from Turiang. Photo 5 is the reference view of this display.",
+          "zh": "Junko Mori 的导览资料将 B 展厅沉船区的一组泰国陶瓷与 Turiang 沉船联系起来，照片 5 是这组展柜的参考图。"
+        }
+      },
+      "facts": [
+        {
+          "key": "comparison",
+          "scope": "demo",
+          "sourceIds": [
+            "thai_display",
+            "project_assets"
+          ],
+          "text": {
+            "ms": "Lima model merujuk kepada bentuk objek yang dibandingkan dengan foto pameran. Nombor 5–9 dalam demo digunakan untuk membezakan model.",
+            "en": "The five forms were compared with objects in the display photo. Demo numbers 5–9 distinguish the five models.",
+            "zh": "团队根据展柜照片比对了五件模型的外形。Demo 使用 5–9 来区分这五件模型。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Foto dan laporan kumpulan tidak menggantikan rekod katalog atau label berasingan untuk setiap objek.",
+        "en": "Group reporting and a display photograph do not replace individual labels or accession records.",
+        "zh": "整组展柜的介绍与照片不能代替逐件展签或馆藏记录。"
+      },
+      "exampleQuestion": {
+        "ms": "Adakah semua model ada nombor inventori?",
+        "en": "Are these museum accession numbers?",
+        "zh": "这些号码是馆藏编号吗？"
+      }
+    },
+    {
+      "id": "ceramic-reading",
+      "kind": "topic",
+      "name": {
+        "ms": "Membaca bentuk seramik",
+        "en": "Reading ceramic shapes",
+        "zh": "如何观察陶瓷器形"
+      },
+      "aliases": [
+        "footring",
+        "rim",
+        "shoulder",
+        "lugs",
+        "what is a footring",
+        "kaki cincin",
+        "bibir",
+        "bahu",
+        "telinga balang",
+        "怎么看陶瓷",
+        "圈足是什么",
+        "罐肩",
+        "器形",
+        "小耳"
+      ],
+      "summary": {
+        "key": "vocabulary",
+        "scope": "context",
+        "sourceIds": [
+          "project_assets"
+        ],
+        "text": {
+          "ms": "Bibir ialah tepi bukaan, bahu ialah peralihan dari leher ke badan, telinga ialah unjuran kecil, dan kaki cincin ialah lingkaran penyokong di bawah bekas.",
+          "en": "A rim is the edge of the opening. A shoulder connects neck and body. A lug is a small projection. A footring is a circular support beneath the vessel.",
+          "zh": "器口边缘叫口沿；罐颈过渡到罐身的部位叫罐肩；凸起的小附件叫耳；器物底部环形的承托部分叫圈足。"
+        }
+      },
+      "facts": [
+        {
+          "key": "inspect",
+          "scope": "demo",
+          "sourceIds": [
+            "project_experiences"
+          ],
+          "text": {
+            "ms": "Putar model untuk melihat permukaan luar dan dasar, dan zum jika perlu. Gunakan ciri bentuk untuk membandingkan model.",
+            "en": "Rotate the model to see the exterior and underside, then zoom as needed. Compare models by visible differences in shape.",
+            "zh": "旋转 3D 模型查看器身和底部，必要时放大。用肉眼可见的形制特征比较不同模型。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turiang-experience",
+      "kind": "experience",
+      "name": {
+        "ms": "Selaman Turiang",
+        "en": "Turiang dive experience",
+        "zh": "Turiang 沉船考古体验"
+      },
+      "aliases": [
+        "dive demo",
+        "Turiang gameplay",
+        "archaeology game",
+        "handheld chart",
+        "tag artifact",
+        "peta arkeologi",
+        "cara menyelam",
+        "考古图",
+        "怎么标记",
+        "怎么清泥",
+        "沉船互动"
+      ],
+      "summary": {
+        "key": "instructions",
+        "scope": "demo",
+        "sourceIds": [
+          "project_experiences"
+        ],
+        "text": {
+          "ms": "Selam dalam pandangan orang pertama, suluh mendapan, bersihkan kelodak dan periksa objek. Pilih lakaran pada peta, klik dua ciri pada model, kemudian tandakan.",
+          "en": "Dive in first person, shine a light on the deposits, brush away silt and inspect the object. Pick a chart sketch, click two features on the model, then tag it.",
+          "zh": "以第一人称下潜，用探照灯搜索、刷开淤泥并拿起物件。选一张考古图草图，在模型上点两处特征，再提交标记。"
+        }
+      },
+      "facts": [
+        {
+          "key": "controls",
+          "scope": "demo",
+          "sourceIds": [
+            "project_experiences"
+          ],
+          "text": {
+            "ms": "Klik untuk mengawal pandangan dengan tetikus. WASD berenang, Ruang naik dan C turun. Tahan E untuk menyapu, tekan E untuk memeriksa, Tab membuka peta, F menanda dan Q meletak semula objek.",
+            "en": "Click to enable mouse look. WASD swims, Space rises and C descends. Hold E to brush, tap E to inspect, press Tab for the chart, F to tag and Q to put an object back.",
+            "zh": "点击进入鼠标视角。WASD 游动，空格上升，C 下沉。长按 E 清泥，按 E 查看，Tab 开考古图，F 标记，Q 放回。"
+          }
+        },
+        {
+          "key": "results",
+          "scope": "demo",
+          "sourceIds": [
+            "project_experiences"
+          ],
+          "text": {
+            "ms": "Nama dan penerangan dipaparkan hanya apabila lakaran dan dua ciri sepadan dengan model artifak yang betul.",
+            "en": "The exhibit name and explanation appear only when the sketch and two features match the correct artifact model.",
+            "zh": "只有草图和两个特征都与正确文物模型匹配，才显示展品名称和介绍。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Bangunan kapal, kedudukan objek dan tugasan ialah pembinaan semula pendidikan, bukan rekod penggalian rasmi.",
+        "en": "The hull, object placements and tasks are an educational reconstruction, not an official excavation record.",
+        "zh": "船体、物件位置和任务是教学演示，不能用来说明真实发掘现场。"
+      },
+      "exampleQuestion": {
+        "ms": "Bagaimana cara menandakan artifak?",
+        "en": "How do I tag an artefact?",
+        "zh": "怎么标记陶瓷？"
+      }
+    },
+    {
+      "id": "avalokiteshvara",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Avalokiteshvara",
+        "en": "Avalokiteshvara",
+        "zh": "观音菩萨铜像"
+      },
+      "aliases": [
+        "Avalokitesvara",
+        "Avalokiteśvara",
+        "Patung Avalokiteshvara",
+        "Guanyin",
+        "Bidor bronze",
+        "观音",
+        "八臂观音",
+        "美罗铜像"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Avalokitesvara.glb",
+      "contextIds": [
+        "gallery-b",
+        "religion-and-art"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "avalokiteshvara"
+        ],
+        "text": {
+          "ms": "Patung gangsa berlengan lapan yang ditemui di sebuah lombong bijih timah di Bidor, Perak.",
+          "en": "An eight-armed bronze figure discovered in a tin mine at Bidor, Perak.",
+          "zh": "一尊在霹雳州美罗锡矿发现的八臂青铜像。"
+        }
+      },
+      "facts": [
+        {
+          "key": "discovery",
+          "scope": "object",
+          "sourceIds": [
+            "avalokiteshvara"
+          ],
+          "text": {
+            "ms": "Patung ini ditemui pada 1936 di lombong milik Anglo Oriental.",
+            "en": "The figure was found in 1936 in a mine owned by Anglo Oriental.",
+            "zh": "1936 年发现于 Anglo Oriental 公司所属的矿场。"
+          }
+        },
+        {
+          "key": "date",
+          "scope": "object",
+          "sourceIds": [
+            "avalokiteshvara"
+          ],
+          "text": {
+            "ms": "Muzium menganggarkannya dari abad ke-7 hingga ke-12 Masihi. Itu julat pentarikhan objek, bukan tahun penemuan.",
+            "en": "The museum estimates a date between the 7th and 12th centuries CE. That is the object's date range, separate from the discovery year.",
+            "zh": "馆方估计其年代为公元 7 至 12 世纪。这个范围指器物年代，1936 年是发现年份。"
+          }
+        },
+        {
+          "key": "arms_and_size",
+          "scope": "object",
+          "sourceIds": [
+            "avalokiteshvara"
+          ],
+          "text": {
+            "ms": "Salah satu daripada lapan tangannya telah patah. Ketinggiannya 93 cm dan berat yang direkodkan ialah 140 paun.",
+            "en": "One of its eight arms is broken. It is 93 cm tall, with a recorded weight of 140 pounds.",
+            "zh": "原有八臂，其中一臂已折断。像高 93 厘米，馆方记录重量为 140 磅。"
+          }
+        },
+        {
+          "key": "designation",
+          "scope": "object",
+          "sourceIds": [
+            "heritage_avalokiteshvara"
+          ],
+          "text": {
+            "ms": "Patung ini diiktiraf sebagai Artifak Warisan Kebangsaan pada 2009.",
+            "en": "The statue was recognized as a National Heritage Artefact in 2009.",
+            "zh": "这尊造像于 2009 年获认定为马来西亚国家遗产文物。"
+          }
+        },
+        {
+          "key": "meaning",
+          "scope": "context",
+          "sourceIds": [
+            "bodhisattva_background"
+          ],
+          "text": {
+            "ms": "Dalam agama Buddha, Avalokiteshvara dikaitkan dengan belas kasihan.",
+            "en": "In Buddhism, Avalokiteshvara is associated with compassion.",
+            "zh": "在佛教传统中，观音菩萨象征慈悲。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Pentarikhan khusus, pembuat dan tempat pembuatan tidak disahkan dalam sumber yang dirujuk.",
+        "en": "The cited material gives a date range. The maker and place of manufacture are unverified.",
+        "zh": "目前只有估计年代范围，造像者与制作地尚未核实。"
+      },
+      "exampleQuestion": {
+        "ms": "Mengapa satu tangan tidak kelihatan?",
+        "en": "Why is one of the arms missing?",
+        "zh": "为什么观音铜像少了一只手？"
+      }
+    },
+    {
+      "id": "celepa",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Celepa",
+        "en": "Celepa tobacco box",
+        "zh": "Celepa 金烟盒"
+      },
+      "aliases": [
+        "selepa",
+        "selepah",
+        "tobacco box",
+        "kotak tembakau",
+        "bekas tembakau",
+        "金烟盒",
+        "烟草盒",
+        "十角烟盒"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Celepa.glb",
+      "contextIds": [
+        "gallery-b",
+        "royal-craft"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "celepa"
+        ],
+        "text": {
+          "ms": "Kotak tembakau emas berbentuk bintang sepuluh penjuru yang menyerupai bunga.",
+          "en": "A gold tobacco box shaped like a ten-pointed star or a flower.",
+          "zh": "一件呈十角星形、外观如花朵的金制烟草盒。"
+        }
+      },
+      "facts": [
+        {
+          "key": "decoration",
+          "scope": "object",
+          "sourceIds": [
+            "celepa_malay"
+          ],
+          "text": {
+            "ms": "Permukaannya bertatah batu permata jernih dan dihiasi butiran manik emas.",
+            "en": "The surface is decorated with clear gemstones and small gold beads.",
+            "zh": "表面镶有透明宝石，并以细小金珠装饰。"
+          }
+        },
+        {
+          "key": "size",
+          "scope": "object",
+          "sourceIds": [
+            "celepa"
+          ],
+          "text": {
+            "ms": "Garis pusatnya 8.8 sentimeter.",
+            "en": "Its diameter is 8.8 centimetres.",
+            "zh": "直径为 8.8 厘米。"
+          }
+        },
+        {
+          "key": "ownership",
+          "scope": "object",
+          "sourceIds": [
+            "celepa_malay",
+            "celepa"
+          ],
+          "text": {
+            "ms": "Muzium mengaitkan celepa ini dengan kerabat diraja Sultan Zainal Abidin I di Terengganu.",
+            "en": "The museum associates the box with the Terengganu royal household of Sultan Zainal Abidin I.",
+            "zh": "馆方将这件烟盒与登嘉楼苏丹再纳阿比丁一世的王室联系起来。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Tahun pembuatan dan jenis batu permata tidak dipastikan.",
+        "en": "The exact manufacture year and gemstone species are unverified.",
+        "zh": "确切制作年份和宝石品种尚未核实。"
+      },
+      "exampleQuestion": {
+        "ms": "Apakah kegunaan Celepa?",
+        "en": "What was the Celepa used for?",
+        "zh": "这个金烟盒有什么用？"
+      }
+    },
+    {
+      "id": "dokoh-buah-sukun",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Dokoh Buah Sukun",
+        "en": "Dokoh Buah Sukun necklace ornament",
+        "zh": "面包果纹胸饰"
+      },
+      "aliases": [
+        "Dokoh",
+        "breadfruit ornament",
+        "perhiasan dada",
+        "barang kemas Melayu",
+        "胸饰",
+        "挂饰",
+        "面包果叶"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Dokoh Buah Sukun",
+      "contextIds": [
+        "gallery-b",
+        "royal-craft"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "dokoh"
+        ],
+        "text": {
+          "ms": "Hiasan dada buatan tukang Melayu yang menggunakan bentuk daun sukun dan motif tumbuhan.",
+          "en": "A Malay-made chest ornament featuring breadfruit-leaf shapes and plant motifs.",
+          "zh": "马来工匠制作的胸饰，采用面包果叶形与植物纹样。"
+        }
+      },
+      "facts": [
+        {
+          "key": "period",
+          "scope": "object",
+          "sourceIds": [
+            "dokoh"
+          ],
+          "text": {
+            "ms": "Muzium meletakkan artifak ini sekitar awal abad ke-19.",
+            "en": "The museum dates the ornament to around the early 19th century.",
+            "zh": "馆方将它定在约 19 世纪初。"
+          }
+        },
+        {
+          "key": "motifs",
+          "scope": "object",
+          "sourceIds": [
+            "dokoh"
+          ],
+          "text": {
+            "ms": "Perhatikan daun sukun yang lebar, bentuk buah azimat serta motif daun dan bunga mawar.",
+            "en": "Look for broad breadfruit leaves, fruit-shaped amulet elements, leaves and roses.",
+            "zh": "可以辨认宽大的面包果叶、果形护符以及叶片和玫瑰纹饰。"
+          }
+        },
+        {
+          "key": "craft",
+          "scope": "object",
+          "sourceIds": [
+            "dokoh"
+          ],
+          "text": {
+            "ms": "Perincian permukaannya termasuk pintalan dawai emas serta butiran kecil dan manik emas.",
+            "en": "Its surface details include twisted gold wire, small granules and gold beads.",
+            "zh": "表面细节包括扭绞金丝、细小金粒和金珠。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Sumber rujukan ini tidak menamakan pemakai asal atau bengkel tertentu.",
+        "en": "The cited record does not name an original wearer or a specific workshop.",
+        "zh": "现有馆方条目未列出原佩戴者或具体工坊。"
+      },
+      "exampleQuestion": {
+        "ms": "Apakah motif daun pada dokoh?",
+        "en": "What leaf is depicted on the ornament?",
+        "zh": "胸饰上的叶子是什么？"
+      }
+    },
+    {
+      "id": "quran-seratus-tahun",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Al-Quran Seratus Tahun dan rehal",
+        "en": "Handwritten Qur’an and book rest",
+        "zh": "手抄《古兰经》与木经架"
+      },
+      "aliases": [
+        "Al-Quran Seratus Tahun",
+        "Al Quran",
+        "Quran manuscript",
+        "Qur'an",
+        "rehal",
+        "rihal",
+        "kitab suci",
+        "古兰经",
+        "手抄经书",
+        "木经架",
+        "经书架"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "hi3d-古兰经与木经架_1.glb",
+      "contextIds": [
+        "gallery-b",
+        "religion-and-art"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "quran"
+        ],
+        "text": {
+          "ms": "Muzium meletakkan manuskrip Al-Quran lama tulisan tangan ini dalam koleksi Galeri B dengan nama Al-Quran Seratus Tahun.",
+          "en": "The museum lists this handwritten Qur’an manuscript in Gallery B under the title Al-Quran Seratus Tahun.",
+          "zh": "馆方将这部手抄《古兰经》列入 B 展厅收藏，展品名为 Al-Quran Seratus Tahun。"
+        }
+      },
+      "facts": [
+        {
+          "key": "bookrest",
+          "scope": "context",
+          "sourceIds": [
+            "rehal"
+          ],
+          "text": {
+            "ms": "Rehal ialah alas untuk menyokong Al-Quran semasa dibaca atau dilafazkan.",
+            "en": "A rehal is a stand that supports the Qur’an during reading or recitation.",
+            "zh": "Rehal 是阅读或诵读《古兰经》时用来承托经书的架子。"
+          }
+        },
+        {
+          "key": "scope",
+          "scope": "demo",
+          "sourceIds": [
+            "project_assets"
+          ],
+          "text": {
+            "ms": "Model demonstrasi memperlihatkan manuskrip bersama rehal kayu. Nama koleksi muzium merujuk kepada manuskrip.",
+            "en": "The demo groups the manuscript and a wooden book rest. The cited museum object title refers to the manuscript.",
+            "zh": "Demo 将手抄经书与木经架组合展示。馆方条目名称指的是手抄经书。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Tahun penyalinan, penyalin, halaman dalam model dan status rehal sebagai artifak berasingan belum disahkan. Jangan kira umur daripada tajuk.",
+        "en": "The copying date, scribe, depicted verses, and separate collection status of the stand are unverified. Treat Seratus Tahun as the recorded exhibit title.",
+        "zh": "抄写年份、抄写者、模型页上的经文和木经架的独立馆藏身份均未核实。不要从展品名称倒推出手抄本的年份。"
+      },
+      "exampleQuestion": {
+        "ms": "Apakah rehal?",
+        "en": "What is a rehal?",
+        "zh": "这个木经架有什么用？"
+      }
+    },
+    {
+      "id": "kepala-perahu",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Kepala Perahu",
+        "en": "Dragon-head royal boat prow",
+        "zh": "皇家龙首船首饰"
+      },
+      "aliases": [
+        "dragon prow",
+        "boat figurehead",
+        "haluan perahu",
+        "dragon head",
+        "Pahang royal boat",
+        "龙头船首",
+        "船头雕饰",
+        "彭亨王室"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Kepala Perahu.glb",
+      "contextIds": [
+        "gallery-b",
+        "royal-craft",
+        "maritime-trade"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "prow"
+        ],
+        "text": {
+          "ms": "Ukiran kepala naga daripada kayu nangka untuk menghiasi haluan perahu diraja Melayu.",
+          "en": "A carved jackfruit-wood dragon head used to decorate the bow of a Malay royal boat.",
+          "zh": "一件用菠萝蜜木雕成的龙首，用于装饰马来王室船只的船头。"
+        }
+      },
+      "facts": [
+        {
+          "key": "provenance",
+          "scope": "object",
+          "sourceIds": [
+            "prow"
+          ],
+          "text": {
+            "ms": "Muzium mengaitkannya dengan kerabat diraja Pahang pada akhir abad ke-19.",
+            "en": "The museum associates it with the Pahang royal household in the late 19th century.",
+            "zh": "馆方将其与 19 世纪末的彭亨王室联系起来。"
+          }
+        },
+        {
+          "key": "details",
+          "scope": "object",
+          "sourceIds": [
+            "prow"
+          ],
+          "text": {
+            "ms": "Cari ukiran sulur kacang dalam corak awan larat pada bentuk kepala naga.",
+            "en": "Look for curling tendril motifs arranged in the awan larat pattern across the dragon head.",
+            "zh": "观察龙首上连续卷曲的藤蔓纹，其布局属于 awan larat 卷草纹式。"
+          }
+        },
+        {
+          "key": "compare-makara",
+          "scope": "comparison",
+          "sourceIds": [
+            "prow",
+            "makara"
+          ],
+          "text": {
+            "ms": "Kepala Perahu ialah hiasan kayu untuk perahu. Makara dalam demo ialah arca batu yang dikaitkan dengan tangga masuk bangunan.",
+            "en": "This is a wooden boat ornament. The demo’s Makara is a stone carving associated with building entrances.",
+            "zh": "龙首是木制船头装饰，Demo 里的 Makara 则是与建筑入口相关的石雕。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama perahu tertentu, pembuat dan ukuran asal tidak disenaraikan dalam rujukan muzium.",
+        "en": "The particular boat, maker and original dimensions are not given in the cited museum entry.",
+        "zh": "馆方条目未列出具体船名、制作人和原件尺寸。"
+      },
+      "exampleQuestion": {
+        "ms": "Apakah beza Kepala Perahu dengan Makara?",
+        "en": "How is the prow different from Makara?",
+        "zh": "龙首船饰和摩伽罗有什么不同？"
+      }
+    },
+    {
+      "id": "keris-riau-lingga",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Keris Riau-Lingga",
+        "en": "Keris Riau-Lingga",
+        "zh": "廖内—林加克里斯短剑"
+      },
+      "aliases": [
+        "Keris Liau Lingga",
+        "Riau Lingga",
+        "Keris Bahari",
+        "Jawa Demam",
+        "keris kahwin",
+        "马来短剑",
+        "克里斯短剑",
+        "廖内林加短剑"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Keris Liau Lingga.glb",
+      "contextIds": [
+        "gallery-b",
+        "royal-craft"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "keris"
+        ],
+        "text": {
+          "ms": "Keris istiadat yang dikurniakan kepada Sultan Ahmad ibni Sultan Zainal Abidin III dari Terengganu semasa perkahwinannya.",
+          "en": "A ceremonial keris presented to Sultan Ahmad, son of Sultan Zainal Abidin III of Terengganu, on the occasion of his marriage.",
+          "zh": "结婚时赠予登嘉楼苏丹艾哈迈德的一件礼仪短剑。他是苏丹再纳阿比丁三世之子。"
+        }
+      },
+      "facts": [
+        {
+          "key": "hilt",
+          "scope": "object",
+          "sourceIds": [
+            "keris"
+          ],
+          "text": {
+            "ms": "Hulu gadingnya berbentuk Jawa Demam dan bahagian perhiasannya termasuk emas serta batu permata.",
+            "en": "The ivory hilt takes the Jawa Demam form. Its ornament includes gold and gemstones.",
+            "zh": "象牙剑柄采用 Jawa Demam 造型，装饰中用到金与宝石。"
+          }
+        },
+        {
+          "key": "blade",
+          "scope": "object",
+          "sourceIds": [
+            "keris"
+          ],
+          "text": {
+            "ms": "Mata keris ialah jenis bahari yang lurus. Sarungnya mempunyai kemasan perak berukir dan hujung bersalut emas.",
+            "en": "This example has a straight bahari blade. The sheath includes engraved silver and a gold-clad tip.",
+            "zh": "这件采用直形 bahari 剑刃。剑鞘配有雕纹银饰，鞘尾包金。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama muzium ialah Keris Riau-Lingga. Ejaan Liau hanya datang daripada nama fail projek. Bengkel dan tahun pembuatan tidak disahkan.",
+        "en": "The museum title is Keris Riau-Lingga. Liau is the team file’s spelling. The workshop and manufacture year are unverified.",
+        "zh": "馆方正名为 Keris Riau-Lingga；Liau 是团队文件名的拼写。具体工坊和制作年份未核实。"
+      },
+      "exampleQuestion": {
+        "ms": "Kepada siapa keris ini dikurniakan?",
+        "en": "To whom was this keris presented?",
+        "zh": "这把短剑是送给谁的？"
+      }
+    },
+    {
+      "id": "loket-tengku-ampuan-mariam",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Loket Tengku Ampuan Mariam",
+        "en": "Pendant of Tengku Ampuan Mariam",
+        "zh": "东姑安潘玛丽亚姆吊坠"
+      },
+      "aliases": [
+        "Loket Mariam",
+        "Tengku Ampuan Mariam",
+        "Mariam pendant",
+        "kerongsang",
+        "Jawi pendant",
+        "玛丽亚姆吊坠",
+        "王室吊坠",
+        "爪夷文吊坠"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Loket Tengku Ampuan Mariam.glb",
+      "contextIds": [
+        "gallery-b",
+        "royal-craft"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "pendant"
+        ],
+        "text": {
+          "ms": "Loket milik Tengku Ampuan Mariam, puteri Sultan Ahmad dari Pahang dan isteri Sultan Sulaiman Badrul Alam Syah dari Terengganu.",
+          "en": "A pendant owned by Tengku Ampuan Mariam, daughter of Sultan Ahmad of Pahang and wife of Sultan Sulaiman Badrul Alam Syah of Terengganu.",
+          "zh": "吊坠属于东姑安潘玛丽亚姆，她是彭亨苏丹艾哈迈德的女儿，也是登嘉楼苏丹苏莱曼的妻子。"
+        }
+      },
+      "facts": [
+        {
+          "key": "inscription",
+          "scope": "object",
+          "sourceIds": [
+            "pendant"
+          ],
+          "text": {
+            "ms": "Namanya ditulis dalam tulisan Jawi pada bahagian belakang loket dan kerongsang yang disebut dalam rekod muzium.",
+            "en": "Her name appears in Jawi on the back of the pendant and the accompanying brooch mentioned in the museum record.",
+            "zh": "馆方记录称，吊坠及配套胸针的背面都以爪夷文刻写了她的名字。"
+          }
+        },
+        {
+          "key": "inspection",
+          "scope": "demo",
+          "sourceIds": [
+            "project_assets",
+            "pendant"
+          ],
+          "text": {
+            "ms": "Dalam 3D, putar loket untuk mencari bahagian belakang; jika tulisan tidak jelas, rujuk keterangan muzium.",
+            "en": "Turn the model to look for the back. If the inscription is unclear in the model, use the museum record for its identification.",
+            "zh": "可旋转模型查看背面；若模型的刻字不清楚，铭文内容以馆方说明为准。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Komposisi bahan, pembuat dan tarikh pembuatan tidak disahkan oleh rekod yang dipetik.",
+        "en": "The cited record does not verify the material composition, maker or manufacture date.",
+        "zh": "所引馆方记录未核实材质组成、制作人和确切制作年份。"
+      },
+      "exampleQuestion": {
+        "ms": "Apakah tulisan di belakang loket?",
+        "en": "What does the inscription on the back say?",
+        "zh": "吊坠背面写了什么？"
+      }
+    },
+    {
+      "id": "makara",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Makara",
+        "en": "Makara stone carving",
+        "zh": "摩伽罗石雕"
+      },
+      "aliases": [
+        "Makara Kedah",
+        "Sungai Mas",
+        "Kuala Muda",
+        "arca gajah ikan",
+        "candi entrance",
+        "摩伽罗",
+        "摩羯罗",
+        "象鱼石雕",
+        "双溪玛士"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Makara.glb",
+      "contextIds": [
+        "gallery-b",
+        "religion-and-art"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "makara"
+        ],
+        "text": {
+          "ms": "Arca batu yang menggabungkan bentuk gajah dan ikan, melambangkan kuasa di darat dan di laut.",
+          "en": "A stone carving that combines elephant and fish forms, associated with power on land and at sea.",
+          "zh": "一件结合大象与鱼形特征的石雕，馆方将它们分别与陆地和海洋的力量联系起来。"
+        }
+      },
+      "facts": [
+        {
+          "key": "findspot",
+          "scope": "object",
+          "sourceIds": [
+            "makara"
+          ],
+          "text": {
+            "ms": "Ditemui di Kampung Sungai Mas, Kuala Muda, Kedah. Muzium menganggarkan asalnya sekitar abad ke-7 Masihi.",
+            "en": "It was found at Kampung Sungai Mas, Kuala Muda, Kedah. The museum tentatively dates it to the 7th century CE.",
+            "zh": "在吉打州瓜拉慕达的双溪玛士村发现，馆方推定约属公元 7 世纪。"
+          }
+        },
+        {
+          "key": "placement",
+          "scope": "context",
+          "sourceIds": [
+            "makara"
+          ],
+          "text": {
+            "ms": "Arca jenis makara lazimnya ditempatkan berpasangan pada tangga pintu masuk, misalnya di candi.",
+            "en": "Makara carvings were commonly paired at entrance stairways, for example at temples.",
+            "zh": "这类雕像常成对摆放在入口台阶旁，例如寺庙入口。"
+          }
+        },
+        {
+          "key": "experience",
+          "scope": "demo",
+          "sourceIds": [
+            "project_experiences"
+          ],
+          "text": {
+            "ms": "Dalam demo, letakkan dua arca mengikut tapak dan arah anak panah. Kedua-duanya ialah salinan digital model yang sama dalam adegan pendidikan.",
+            "en": "In the demo, align the two stones with their plinths and directional arrows. They are digital copies of the same model in an educational scene.",
+            "zh": "Demo 中要把两座石像按箭头对准基座。它们是同一个模型的数字副本，用于演示成对摆放。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Tarikh abad ke-7 ialah anggaran. Pasangan sebenar, rupa binaan asal dan susun atur tapak tidak disahkan oleh demo.",
+        "en": "The 7th-century date is tentative. The demo does not establish a surviving archaeological pair or the layout of the original entrance.",
+        "zh": "7 世纪是推定年代。演示中的两尊石像和建筑布局不能作为原始配对及现场的证据。"
+      },
+      "demoExperienceId": "makara",
+      "demoModelPath": "/models/makara.glb",
+      "exampleQuestion": {
+        "ms": "Di manakah Makara ditemui?",
+        "en": "Where was the Makara found?",
+        "zh": "这件摩伽罗在哪里发现？"
+      }
+    },
+    {
+      "id": "pending",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Pending",
+        "en": "Pending royal belt buckle",
+        "zh": "Pending 王室金腰带扣"
+      },
+      "aliases": [
+        "Pendinng",
+        "belt buckle",
+        "gesper diraja",
+        "kepala tali pinggang",
+        "gold buckle",
+        "腰带扣",
+        "金腰扣",
+        "王室腰带扣"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Pendinng.glb",
+      "contextIds": [
+        "gallery-b",
+        "royal-craft"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "pending"
+        ],
+        "text": {
+          "ms": "Kancing tali pinggang emas bertatah batu permata yang dipakai oleh kerabat diraja ketika istiadat.",
+          "en": "A gold belt buckle set with gemstones, worn by members of the royal household at ceremonial occasions.",
+          "zh": "一件镶嵌宝石的金制腰带扣，馆方记载王室成员在礼仪场合佩戴它。"
+        }
+      },
+      "facts": [
+        {
+          "key": "motif",
+          "scope": "object",
+          "sourceIds": [
+            "pending"
+          ],
+          "text": {
+            "ms": "Permukaannya dihiasi corak bunga dan sulur. Batu permatanya disusun dalam kumpulan tiga.",
+            "en": "Its surface has floral and scrolling motifs. Gemstones are arranged in groups of three.",
+            "zh": "表面装饰花卉和卷草纹，宝石以三个为一组排列。"
+          }
+        },
+        {
+          "key": "age",
+          "scope": "object",
+          "sourceIds": [
+            "pending"
+          ],
+          "text": {
+            "ms": "Muzium menerangkannya sebagai berusia lebih 100 tahun tanpa memberi tahun pembuatan khusus.",
+            "en": "The museum describes it as more than a century old without giving an exact manufacture date.",
+            "zh": "馆方称其已有百年以上历史，未给出确切制作年份。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama pemakai tertentu dan jenis batu permata belum disahkan.",
+        "en": "A specific wearer and the gemstone species have not been verified.",
+        "zh": "具体佩戴者与宝石品种尚未核实。"
+      },
+      "exampleQuestion": {
+        "ms": "Bilakah pending ini dipakai?",
+        "en": "On what occasions was the buckle worn?",
+        "zh": "这个腰带扣什么时候戴？"
+      }
+    },
+    {
+      "id": "perak-royal-throne",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Singgahsana Perak",
+        "en": "Perak Royal Throne",
+        "zh": "霹雳王座"
+      },
+      "aliases": [
+        "Perak Royal Throne",
+        "singgahsana",
+        "takhta Perak",
+        "Perak Royal Throne 床",
+        "royal dais",
+        "霹雳王座",
+        "霹雳御座",
+        "王座台"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "Perak Royal Throne 床.glb",
+      "contextIds": [
+        "gallery-b",
+        "royal-craft"
+      ],
+      "summary": {
+        "key": "identity",
+        "scope": "object",
+        "sourceIds": [
+          "directory"
+        ],
+        "text": {
+          "ms": "Singgahsana Perak ialah paparan diraja di Galeri B, ditandakan sebagai hentian 13 dalam direktori muzium.",
+          "en": "The Perak Royal Throne is a royal display in Gallery B, listed as stop 13 in the museum directory.",
+          "zh": "霹雳王座是 B 展厅的王室主题展件，馆方导览目录编号为 13。"
+        }
+      },
+      "facts": [
+        {
+          "key": "display-type",
+          "scope": "object",
+          "sourceIds": [
+            "directory",
+            "throne_photo"
+          ],
+          "text": {
+            "ms": "Foto awam mengenal pasti paparan sebagai replika singgahsana. Istilah singgahsana merujuk kepada takhta atau tempat bersemayam istiadat.",
+            "en": "A public photograph identifies the display as a replica throne. Singgahsana denotes a throne or ceremonial royal seat.",
+            "zh": "公开照片将该展件标为王座复制品；Singgahsana 指王座或礼仪御座。"
+          }
+        },
+        {
+          "key": "file-name",
+          "scope": "demo",
+          "sourceIds": [
+            "project_assets",
+            "directory"
+          ],
+          "text": {
+            "ms": "Nama fail pasukan mengandungi aksara 床, tetapi nama paparan yang digunakan oleh muzium ialah Singgahsana Perak.",
+            "en": "The team filename contains 床. The museum lists the display as the Perak Royal Throne.",
+            "zh": "团队文件名含“床”字，馆方目录所用名称是“霹雳王座”。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Tarikh, bahan dan pemilik takhta asal, serta tahap padanan model kepada replika muzium, belum disahkan.",
+        "en": "The original throne’s date, materials and owner, and the model’s exact correspondence to the replica, are unverified.",
+        "zh": "原王座的制作年份、材质、具体使用者，以及模型与馆内复制品的一致程度尚未核实。"
+      },
+      "exampleQuestion": {
+        "ms": "Adakah ini takhta asal?",
+        "en": "Is this the original throne?",
+        "zh": "这是原来的霹雳王座吗？"
+      }
+    },
+    {
+      "id": "turiang-5",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Balang kecil berusuk",
+        "en": "Ribbed jar with two lugs",
+        "zh": "双耳纵棱小罐"
+      },
+      "aliases": [
+        "balang berusuk",
+        "ribbed jar",
+        "fluted jar",
+        "two lug jar",
+        "双耳纵棱陶罐",
+        "纵棱罐",
+        "5.glb"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "hi3d-双耳纵棱陶罐_1.glb",
+      "demoModelPath": "/models/turiang/5.glb",
+      "demoExperienceId": "turiang",
+      "displayPhotoNumber": 5,
+      "contextIds": [
+        "turiang-display",
+        "turiang-wreck",
+        "ceramic-reading",
+        "gallery-b"
+      ],
+      "summary": {
+        "key": "appearance",
+        "scope": "model",
+        "sourceIds": [
+          "project_assets"
+        ],
+        "text": {
+          "ms": "Model menunjukkan balang kecil dengan dua telinga dekat leher dan rusuk menegak pada badannya.",
+          "en": "The model shows a small jar with two lugs near its neck and vertical ribs along the body.",
+          "zh": "模型是一件小罐，罐颈附近有一对小耳，罐身有纵向棱纹。"
+        }
+      },
+      "facts": [
+        {
+          "key": "look",
+          "scope": "model",
+          "sourceIds": [
+            "project_assets"
+          ],
+          "text": {
+            "ms": "Putar ke sisi untuk mencari telinga kedua, kemudian ikut rusuk dari bahu ke bahagian bawah.",
+            "en": "Turn it sideways to locate the second lug, then follow a vertical rib from the shoulder towards the base.",
+            "zh": "转向侧面找另一只小耳，再观察纵棱怎样从罐肩延伸下去。"
+          }
+        },
+        {
+          "key": "reference",
+          "scope": "group",
+          "sourceIds": [
+            "thai_display"
+          ],
+          "text": {
+            "ms": "Laporan sukarelawan muzium mengenal pasti pameran seramik Thailand di bahagian kapal karam Galeri B. Hubungan model ini dengan objek bernombor dalam foto ialah padanan visual sementara.",
+            "en": "Museum Volunteers, JMM identifies the Gallery B shipwreck display as Thai ceramics. This model’s link to the numbered photo object is a provisional visual match.",
+            "zh": "JMM 博物馆志愿者将 B 展厅沉船展柜说明为泰国陶瓷展。此模型与照片标示件之间目前只做了暂定的外形比对。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama ini ialah label penerangan demo, bukan nama katalog atau nombor inventori. Setiap model belum disahkan dengan label artifak individu. Kiln, tempat pembuatan, tarikh, bahan, glasir, kegunaan asal, ukuran dan asal kapal khusus item ini tidak dapat dipastikan daripada model.",
+        "en": "This is a descriptive demo label, not a catalogue title or accession number. The model has not been matched to an individual museum label. Its kiln, manufacture place, date, material, glaze, original use, dimensions and individual wreck provenance cannot be established from the model.",
+        "zh": "这是 Demo 形制名称，非馆方对应的正式品名或馆藏编号。尚未通过逐件展签核对该模型的原件。不得凭模型判定该件的窑口、产地、年代、材质、釉料、确切用途、尺寸或单件沉船来源。"
+      },
+      "exampleQuestion": {
+        "ms": "Di manakah rusuk dan telinga?",
+        "en": "Where are its ribs and the two lugs?",
+        "zh": "双耳和纵棱在哪里？"
+      }
+    },
+    {
+      "id": "turiang-6",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Mangkuk berkaki cincin",
+        "en": "Shallow bowl with a footring",
+        "zh": "圈足浅碗"
+      },
+      "aliases": [
+        "mangkuk cetek",
+        "kaki cincin",
+        "footring bowl",
+        "shallow bowl",
+        "浅碗",
+        "圈足",
+        "足圈",
+        "6.glb"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "hi3d-footring-bowl_1.glb",
+      "demoModelPath": "/models/turiang/6.glb",
+      "demoExperienceId": "turiang",
+      "displayPhotoNumber": 6,
+      "contextIds": [
+        "turiang-display",
+        "turiang-wreck",
+        "ceramic-reading",
+        "gallery-b"
+      ],
+      "summary": {
+        "key": "appearance",
+        "scope": "model",
+        "sourceIds": [
+          "project_assets"
+        ],
+        "text": {
+          "ms": "Model ini ialah mangkuk cetek dengan bibir yang lebar dan kaki berbentuk cincin di bawahnya.",
+          "en": "This model depicts a shallow bowl with an open rim and a ring-shaped foot under the base.",
+          "zh": "模型是一件口沿较宽的浅碗，底下有环形的圈足。"
+        }
+      },
+      "facts": [
+        {
+          "key": "look",
+          "scope": "model",
+          "sourceIds": [
+            "project_assets"
+          ],
+          "text": {
+            "ms": "Kaki cincin menyokong mangkuk apabila diletakkan. Putar model untuk membezakan kaki daripada bibirnya.",
+            "en": "The footring is the ring beneath the bowl that supports it when set down. Turn the model over to distinguish it from the rim.",
+            "zh": "圈足是碗放置时下方用于承托的环形部位。翻到碗底就能把它与碗沿区分开。"
+          }
+        },
+        {
+          "key": "reference",
+          "scope": "group",
+          "sourceIds": [
+            "thai_display"
+          ],
+          "text": {
+            "ms": "Laporan sukarelawan muzium mengenal pasti pameran seramik Thailand di bahagian kapal karam Galeri B. Hubungan model ini dengan objek bernombor dalam foto ialah padanan visual sementara.",
+            "en": "Museum Volunteers, JMM identifies the Gallery B shipwreck display as Thai ceramics. This model’s link to the numbered photo object is a provisional visual match.",
+            "zh": "JMM 博物馆志愿者将 B 展厅沉船展柜说明为泰国陶瓷展。此模型与照片标示件之间目前只做了暂定的外形比对。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama ini ialah label penerangan demo, bukan nama katalog atau nombor inventori. Setiap model belum disahkan dengan label artifak individu. Kiln, tempat pembuatan, tarikh, bahan, glasir, kegunaan asal, ukuran dan asal kapal khusus item ini tidak dapat dipastikan daripada model.",
+        "en": "This is a descriptive demo label, not a catalogue title or accession number. The model has not been matched to an individual museum label. Its kiln, manufacture place, date, material, glaze, original use, dimensions and individual wreck provenance cannot be established from the model.",
+        "zh": "这是 Demo 形制名称，非馆方对应的正式品名或馆藏编号。尚未通过逐件展签核对该模型的原件。不得凭模型判定该件的窑口、产地、年代、材质、釉料、确切用途、尺寸或单件沉船来源。"
+      },
+      "exampleQuestion": {
+        "ms": "Di manakah kaki cincin?",
+        "en": "Where is the footring?",
+        "zh": "圈足在哪里？"
+      }
+    },
+    {
+      "id": "turiang-7",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Balang tinggi bertelinga",
+        "en": "Tall jar with lugs",
+        "zh": "双耳高罐"
+      },
+      "aliases": [
+        "balang tinggi",
+        "lugged jar",
+        "tall jar",
+        "shoulder lugs",
+        "双耳高罐",
+        "高罐",
+        "有耳高罐",
+        "7.glb"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "hi3d-lugged-jar_1.glb",
+      "demoModelPath": "/models/turiang/7.glb",
+      "demoExperienceId": "turiang",
+      "displayPhotoNumber": 7,
+      "contextIds": [
+        "turiang-display",
+        "turiang-wreck",
+        "ceramic-reading",
+        "gallery-b"
+      ],
+      "summary": {
+        "key": "appearance",
+        "scope": "model",
+        "sourceIds": [
+          "project_assets"
+        ],
+        "text": {
+          "ms": "Pada model ini, badan balang memanjang dan terdapat telinga kecil pada bahu di bawah leher.",
+          "en": "This model has a tall body with small lugs at the shoulders just below the neck.",
+          "zh": "模型罐身较高，罐颈下方的罐肩上有小耳。"
+        }
+      },
+      "facts": [
+        {
+          "key": "look",
+          "scope": "model",
+          "sourceIds": [
+            "project_assets"
+          ],
+          "text": {
+            "ms": "Lihat profil dari bibir ke tapak. Bandingkan kedudukan telinga pada bahu dengan telinga dekat leher pada balang kecil berusuk.",
+            "en": "Follow its profile from rim to base. Compare the shoulder lugs with the lugs near the neck on the smaller ribbed jar.",
+            "zh": "沿罐口到罐底观察轮廓，再和双耳纵棱小罐比较小耳的位置。"
+          }
+        },
+        {
+          "key": "reference",
+          "scope": "group",
+          "sourceIds": [
+            "thai_display"
+          ],
+          "text": {
+            "ms": "Laporan sukarelawan muzium mengenal pasti pameran seramik Thailand di bahagian kapal karam Galeri B. Hubungan model ini dengan objek bernombor dalam foto ialah padanan visual sementara.",
+            "en": "Museum Volunteers, JMM identifies the Gallery B shipwreck display as Thai ceramics. This model’s link to the numbered photo object is a provisional visual match.",
+            "zh": "JMM 博物馆志愿者将 B 展厅沉船展柜说明为泰国陶瓷展。此模型与照片标示件之间目前只做了暂定的外形比对。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama ini ialah label penerangan demo, bukan nama katalog atau nombor inventori. Setiap model belum disahkan dengan label artifak individu. Kiln, tempat pembuatan, tarikh, bahan, glasir, kegunaan asal, ukuran dan asal kapal khusus item ini tidak dapat dipastikan daripada model.",
+        "en": "This is a descriptive demo label, not a catalogue title or accession number. The model has not been matched to an individual museum label. Its kiln, manufacture place, date, material, glaze, original use, dimensions and individual wreck provenance cannot be established from the model.",
+        "zh": "这是 Demo 形制名称，非馆方对应的正式品名或馆藏编号。尚未通过逐件展签核对该模型的原件。不得凭模型判定该件的窑口、产地、年代、材质、釉料、确切用途、尺寸或单件沉船来源。"
+      },
+      "exampleQuestion": {
+        "ms": "Di manakah telinga pada balang tinggi?",
+        "en": "Where are the lugs on the tall jar?",
+        "zh": "高罐的小耳在哪里？"
+      }
+    },
+    {
+      "id": "turiang-8",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Balang bermulut lebar",
+        "en": "Wide-mouth jar",
+        "zh": "宽口陶罐"
+      },
+      "aliases": [
+        "balang mulut lebar",
+        "wide mouth jar",
+        "rounded shoulder",
+        "wide opening",
+        "宽口罐",
+        "宽口陶罐",
+        "圆肩",
+        "8.glb"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "hi3d-wide-mouth-jar_1.glb",
+      "demoModelPath": "/models/turiang/8.glb",
+      "demoExperienceId": "turiang",
+      "displayPhotoNumber": 8,
+      "contextIds": [
+        "turiang-display",
+        "turiang-wreck",
+        "ceramic-reading",
+        "gallery-b"
+      ],
+      "summary": {
+        "key": "appearance",
+        "scope": "model",
+        "sourceIds": [
+          "project_assets"
+        ],
+        "text": {
+          "ms": "Model ini menonjolkan bukaan luas dan bahu yang membulat.",
+          "en": "The model has a broad opening and rounded shoulders.",
+          "zh": "这件模型的特点是宽阔的罐口和圆鼓的罐肩。"
+        }
+      },
+      "facts": [
+        {
+          "key": "look",
+          "scope": "model",
+          "sourceIds": [
+            "project_assets"
+          ],
+          "text": {
+            "ms": "Lihat dari atas untuk meneliti bukaan dan permukaan dalam, kemudian pusing ke sisi untuk melihat bentuk bahu.",
+            "en": "Look from above at the opening and inner surface, then turn it sideways to see the curved shoulder.",
+            "zh": "先从上方看开口与内壁，再转到侧面辨认弧形的罐肩。"
+          }
+        },
+        {
+          "key": "reference",
+          "scope": "group",
+          "sourceIds": [
+            "thai_display"
+          ],
+          "text": {
+            "ms": "Laporan sukarelawan muzium mengenal pasti pameran seramik Thailand di bahagian kapal karam Galeri B. Hubungan model ini dengan objek bernombor dalam foto ialah padanan visual sementara.",
+            "en": "Museum Volunteers, JMM identifies the Gallery B shipwreck display as Thai ceramics. This model’s link to the numbered photo object is a provisional visual match.",
+            "zh": "JMM 博物馆志愿者将 B 展厅沉船展柜说明为泰国陶瓷展。此模型与照片标示件之间目前只做了暂定的外形比对。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama ini ialah label penerangan demo, bukan nama katalog atau nombor inventori. Setiap model belum disahkan dengan label artifak individu. Kiln, tempat pembuatan, tarikh, bahan, glasir, kegunaan asal, ukuran dan asal kapal khusus item ini tidak dapat dipastikan daripada model.",
+        "en": "This is a descriptive demo label, not a catalogue title or accession number. The model has not been matched to an individual museum label. Its kiln, manufacture place, date, material, glaze, original use, dimensions and individual wreck provenance cannot be established from the model.",
+        "zh": "这是 Demo 形制名称，非馆方对应的正式品名或馆藏编号。尚未通过逐件展签核对该模型的原件。不得凭模型判定该件的窑口、产地、年代、材质、釉料、确切用途、尺寸或单件沉船来源。"
+      },
+      "exampleQuestion": {
+        "ms": "Bagaimana hendak melihat bahu balang?",
+        "en": "How can I see the jar’s rounded shoulders?",
+        "zh": "怎么看宽口罐的罐肩？"
+      }
+    },
+    {
+      "id": "turiang-9",
+      "kind": "exhibit",
+      "name": {
+        "ms": "Balang gelap bertelinga cincin",
+        "en": "Dark jar with ring handles",
+        "zh": "环耳深色陶罐"
+      },
+      "aliases": [
+        "balang gelap",
+        "telinga cincin",
+        "dark jar",
+        "ring handles",
+        "ring-handled jar",
+        "环耳",
+        "环耳深色陶罐",
+        "深色罐",
+        "9.glb"
+      ],
+      "galleryId": "gallery-b",
+      "assetFile": "hi3d-jar09-ring-handles_1.glb",
+      "demoModelPath": "/models/turiang/9.glb",
+      "demoExperienceId": "turiang",
+      "displayPhotoNumber": 9,
+      "contextIds": [
+        "turiang-display",
+        "turiang-wreck",
+        "ceramic-reading",
+        "gallery-b"
+      ],
+      "summary": {
+        "key": "appearance",
+        "scope": "model",
+        "sourceIds": [
+          "project_assets"
+        ],
+        "text": {
+          "ms": "Model ini menunjukkan badan gelap dan bulat dengan telinga cincin kecil dekat leher.",
+          "en": "This model shows a dark, rounded body with small ring-shaped handles near the neck.",
+          "zh": "模型罐身深色、近圆形，靠近罐颈处有小环耳。"
+        }
+      },
+      "facts": [
+        {
+          "key": "look",
+          "scope": "model",
+          "sourceIds": [
+            "project_assets"
+          ],
+          "text": {
+            "ms": "Lihat dari sisi untuk membezakan telinga cincin daripada bukaan utama. Warna gelap pada model sahaja tidak mengenal pasti glasir.",
+            "en": "Look from the side to distinguish a ring handle from the main opening. The model’s dark appearance alone does not identify the glaze.",
+            "zh": "从侧面观察，区分小环耳与主罐口。模型呈深色不能单独作为识别釉料的依据。"
+          }
+        },
+        {
+          "key": "reference",
+          "scope": "group",
+          "sourceIds": [
+            "thai_display"
+          ],
+          "text": {
+            "ms": "Laporan sukarelawan muzium mengenal pasti pameran seramik Thailand di bahagian kapal karam Galeri B. Hubungan model ini dengan objek bernombor dalam foto ialah padanan visual sementara.",
+            "en": "Museum Volunteers, JMM identifies the Gallery B shipwreck display as Thai ceramics. This model’s link to the numbered photo object is a provisional visual match.",
+            "zh": "JMM 博物馆志愿者将 B 展厅沉船展柜说明为泰国陶瓷展。此模型与照片标示件之间目前只做了暂定的外形比对。"
+          }
+        }
+      ],
+      "limits": {
+        "ms": "Nama ini ialah label penerangan demo, bukan nama katalog atau nombor inventori. Setiap model belum disahkan dengan label artifak individu. Kiln, tempat pembuatan, tarikh, bahan, glasir, kegunaan asal, ukuran dan asal kapal khusus item ini tidak dapat dipastikan daripada model.",
+        "en": "This is a descriptive demo label, not a catalogue title or accession number. The model has not been matched to an individual museum label. Its kiln, manufacture place, date, material, glaze, original use, dimensions and individual wreck provenance cannot be established from the model.",
+        "zh": "这是 Demo 形制名称，非馆方对应的正式品名或馆藏编号。尚未通过逐件展签核对该模型的原件。不得凭模型判定该件的窑口、产地、年代、材质、釉料、确切用途、尺寸或单件沉船来源。"
+      },
+      "exampleQuestion": {
+        "ms": "Adakah warna gelap mengenal pasti glasir?",
+        "en": "Do we know the glaze from its colour?",
+        "zh": "从深色能看出它的釉料吗？"
+      }
+    }
+  ]
+}

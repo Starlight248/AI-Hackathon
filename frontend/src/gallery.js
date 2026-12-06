@@ -1,10 +1,11 @@
 import { galleryDimensions, lobby } from './layout.js';
 import { palette as c } from './geometry.js';
 import { floor, lettering, sign, texturedPanel } from './materials.js';
+import { buildPedestals } from './pedestals.js';
 
 export function buildGallery(scene, renderer, textures, gallery) {
   const { block, wall } = scene;
-  const { side, z, near, far, open, name, signTitle, exhibits, portals, floor: y, level } = gallery;
+  const { side, z, near, far, open, name, portals, floor: y, level } = gallery;
   const { width, halfDoor }=galleryDimensions;
   const height = level === 1 ? lobby.upperRise - .23 : lobby.height - lobby.upperRise - .16;
   const inner=side*lobby.halfWidth, outside=side*(lobby.halfWidth+width), center=(inner+outside)/2;
@@ -52,8 +53,7 @@ export function buildGallery(scene, renderer, textures, gallery) {
   wall(outside,y+height/2,z,.32,height,depth,c.dark);
   block(outside-side*.19,y+1.04,z,.10,.08,depth,c.brass);
   sign(scene,renderer,[outside-side*.23,y+3.12,z],5.52,1.64,[
-    lettering.small(name,53),lettering.large(signTitle,78),
-    lettering.small(exhibits.map(exhibit=>exhibit.title.toUpperCase()).join('   /   '),33),
+    lettering.large(name,78),
   ],side);
   for(const offset of [-depth*.32,-depth*.12,depth*.12,depth*.32]) {
     block(center,y+height-.23,z+offset,width,.15,.20,c.walnut);
@@ -63,12 +63,5 @@ export function buildGallery(scene, renderer, textures, gallery) {
       block(inner+side*distance,y+height-.44,z+offset,1.02,.045,.22,c.glow);
     }
   }
-  for(const exhibit of exhibits) {
-    const { x, z: displayZ, title }=exhibit;
-    wall(x,y+.46,displayZ,1.82,.92,2.4,c.shadow);
-    block(x,y+.075,displayZ,2.10,.15,2.66,c.walnut);
-    block(x,y+.965,displayZ,2.13,.09,2.67,c.brass);
-    block(x,y+1.025,displayZ,2.12,.065,2.65,c.ivory);
-    sign(scene,renderer,[x-side*.923,y+.67,displayZ],1.87,.42,[lettering.large(title,97)],side);
-  }
+  if (gallery.pedestals.length) buildPedestals(scene, renderer, gallery);
 }

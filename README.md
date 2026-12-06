@@ -8,14 +8,25 @@
 
 ## 本地 3D 展厅
 
-Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用端口，并在服务器就绪后打开默认浏览器。保持启动窗口运行即可继续参观。
+Windows 用户可以双击 `Start-HeritageVerse.bat`。首次启动会构建 `heritageverse-source` 的地图入口，然后打开默认浏览器。需要 Node.js 22.12 或更新版本，以及支持 WebGL 2 的浏览器。
 
-也可以在项目根目录运行 `npm --prefix frontend run dev`，打开 [HeritageVerse](http://127.0.0.1:4173)。需要 Node.js 18 或更新版本以及支持 WebGL 2 的浏览器。无需安装 npm 依赖。
+命令行启动时，从项目根目录执行：
+
+```sh
+npm --prefix heritageverse-source/HeritageVerse/frontend ci
+npm --prefix frontend run build:entrance
+npm --prefix frontend run dev
+```
+
+打开 [HeritageVerse](http://127.0.0.1:4173)，在地图上选择 **Muzium Negara**，再点 **Visit** 进入 3D 大厅。也可以直接打开 [大厅](http://127.0.0.1:4173/lobby) 或 [博物馆外景](http://127.0.0.1:4173/museum)。
 
 - 用 **WASD** 移动，按住 **Shift** 跑步，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
-- 玩家从地面原点 `(0, 0, 0)` 出发。沿台阶上去，从正面左侧的 **Pintu Utama** 按 **E** 开门。中间是展示用售票窗口，右侧封闭。
+- 从地图进入会直接到大厅。Bird 会跟随玩家经过已开放的动线。走近按 **E** 或点 **Chat with Bird Guide** 可打开聊天，回答来自根目录的 `muzium_knowledge base` 和项目自带展品资料。
+- 从 `/museum` 进入会从室外原点出发。沿台阶上去，从正面左侧的 **Main Entrance** 按 **E** 开门。
 - 一楼左侧是 **Gallery B**，右侧是 **Gallery A**。两间展厅都设有前入口和后出口。Gallery B 从大厅前门按 **E** 进入，在展厅内按 **E** 打开后门并返回大厅。Gallery A 暂未开放。
-- Gallery B 的胡桃木地板展室内有 Wau Bulan（月亮风筝）与 Gasing（马来陀螺）。走近展台按 **E** 阅读展签。大厅后部的双跑楼梯连接二楼平台，二楼的 **Gallery C** 和 **Gallery D** 暂未开放，楼梯口有 **Coming soon** 围挡。
+- Gallery B 有 11 个展位和 15 件展品。05 号展示五件陶器，10 号的 Hang Tuah 展柜与 11 号的 Perak Royal Throne 直接落地。铭牌显示展品英文名称，08 号保留编号。将 `frontend/src/pedestals.js` 中的 `SHOW_PEDESTAL_LABELS` 改为 `false` 并刷新页面，即可隐藏铭牌。
+- 01、05、08 号展签里的 **Activity** 会在新标签页打开 Makara、Turiang 和 Wayang Kulit 活动。05 号的五件陶器共用同一个 Turiang 活动。
+- 大厅后部的双跑楼梯连接二楼平台，二楼的 **Gallery C** 和 **Gallery D** 暂未开放，楼梯口有 **Coming soon** 围挡。
 
 ### 3D 场景模块与接口
 
@@ -36,7 +47,7 @@ Windows 用户可以双击 `Start-HeritageVerse.bat`。脚本会选一个可用�
 | `frontend/src/level.js` / `museum.js` | `createLevel(renderer)` 组装场景，`passable(x, z, walls, doorStates)` 检查边界与碰撞。`doorStates` 是以门 ID 为键、开启进度为值的 `Map`。浏览器入口 `museum.js` 管理玩家、门状态、HUD 和展签。 |
 | `frontend/src/gl.js` / `exhibit-mesh.js` | `createRenderer(canvas)` 提供 WebGL 2 网格、纹理和绘制接口。`fetchExhibit(id, renderer)` 从 `GET /exhibits/:id` 加载展品。`prepareExhibit(buffer)` 将原始 GLB 转为轻量网格，服务端在本次运行期间缓存。 |
 
-调整门位或展品时，先改 `layout.js` 的展厅配置。要新增模型，在 `frontend/server.js` 的 `models` 注册 `/exhibits/<id>` 到对应 GLB，再在展厅的 `exhibits` 填入相同 `id`、相对门中心的 `offsetZ`、模型 `size` 和展签文字。新增浏览器模块时，把文件路由加入同一服务器的 `files` 清单。
+调整门位时修改 `layout.js` 的展厅配置。新增或调整展品时，在 `gallery-exhibits.js` 设置 `id`、`Asset` 中的文件名、展位编号和模型尺寸。同一展台摆放多件展品时，用 `offsetZ` 设置相对展台中心的偏移。直接落地的展品用 `floorFootprint` 设置碰撞范围。新增浏览器模块时，把文件路由加入同一服务器的 `files` 清单。
 
 下文是比赛项目的整体方案。
 

@@ -42,7 +42,7 @@ export function buildExterior(scene, renderer, textures) {
   block(0,floor+13.22,z-1.73,3.65,.20,.55,c.roof);
 
   for(const bay of bays) {
-    const { x, id, title, subtitle } = bay;
+    const { x, id, title } = bay;
     if(id!=='entrance') {
       block(x,floor+1.56,z-.30,halfDoor*2,3.12,.13,c.shadow);
       if(id==='tickets') {
@@ -60,10 +60,10 @@ export function buildExterior(scene, renderer, textures) {
     texturedPanel(scene,[x,floor+6.85,z-.31],2.84,3.33,textures.screen);
     block(x,floor+6.85,z-.35,.07,3.31,.055,c.ivory);
     sign(scene,renderer,[x,floor+2.92,z-.63],2.67,.58,[
-      lettering.large(title,69),lettering.small(subtitle,36),
+      lettering.large(title,69),
     ]);
   }
   sign(scene,renderer,[0,floor+9.24,z-.325],7.6,1.57,[
-    lettering.large('MUZIUM NEGARA',108),lettering.small('National Museum',43),
+    lettering.large('NATIONAL MUSEUM',90),
   ]);
 }

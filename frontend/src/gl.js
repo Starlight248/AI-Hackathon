@@ -37,6 +37,7 @@ in vec2 texCoord;
 uniform sampler2D colorMap;
 uniform int material;
 uniform vec3 eye;
+uniform float opacity;
 out vec4 pixel;
 void main() {
   vec3 base = tint;
@@ -64,7 +65,7 @@ void main() {
     light += pow(.5 + .5*cos(point.z*.84), 3.)*.075;
   }
   float haze = 1. - exp(-length(point-eye)*.012);
-  pixel = vec4(mix(base*light, vec3(.17,.18,.17), haze*.56),1.);
+  pixel = vec4(mix(base*light, vec3(.17,.18,.17), haze*.56),opacity);
 }`;
 
 function compile(gl, type, source) {
@@ -75,7 +76,7 @@ function compile(gl, type, source) {
   return shader;
 }
 
-export function createRenderer(canvas) {
+export function createRenderer(canvas, background = [.43, .59, .68, 1]) {
   const gl = canvas.getContext('webgl2', { antialias: true });
   if (!gl) throw new Error('WebGL 2 is unavailable');
   const program = gl.createProgram();
@@ -88,10 +89,11 @@ export function createRenderer(canvas) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(.43, .59, .68, 1);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(...background);
   const uniform = name => gl.getUniformLocation(program, name);
-  const [eye, right, up, forward, offset, transform, lens, material, buildingHeightScale] =
-    ['eye', 'right', 'up', 'forward', 'offset', 'transform', 'lens', 'material', 'buildingHeightScale'].map(uniform);
+  const [eye, right, up, forward, offset, transform, lens, material, buildingHeightScale, opacity] =
+    ['eye', 'right', 'up', 'forward', 'offset', 'transform', 'lens', 'material', 'buildingHeightScale', 'opacity'].map(uniform);
   gl.uniform1i(uniform('colorMap'), 0);
   gl.uniform1f(buildingHeightScale, configuredHeightScale);
 
@@ -147,14 +149,23 @@ export function createRenderer(canvas) {
       const field = 1.37;
       gl.uniform2f(lens, field * Math.min(1, height / width), field * Math.min(1, width / height));
     },
-    draw(shape, position = [0, 0, 0], angle = 0, size = 1, map, type = 0) {
+    draw(shape, position = [0, 0, 0], angle = 0, size = 1, map, type = 0, alpha = 1) {
       gl.uniform3fv(offset, position);
       gl.uniform4f(transform, Math.cos(angle), Math.sin(angle), size, 0);
       gl.uniform1i(material, type);
+      gl.uniform1f(opacity, alpha);
       if (map) gl.bindTexture(gl.TEXTURE_2D, map);
       gl.bindVertexArray(shape.vao);
+      if (alpha < 1) {
+        gl.enable(gl.BLEND);
+        gl.depthMask(false);
+      }
       if (shape.indexed) gl.drawElements(gl.TRIANGLES, shape.count, gl.UNSIGNED_INT, 0);
       else gl.drawArrays(gl.TRIANGLES, 0, shape.count);
+      if (alpha < 1) {
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
     },
   };
 }
@@ -164,18 +175,37 @@ export async function fetchExhibit(id, renderer) {
   if (!response.ok) throw new Error('Model request failed');
   const data = await response.arrayBuffer();
   const header = new DataView(data);
-  const vertexCount = header.getUint32(0, true);
-  const indexCount = header.getUint32(4, true);
-  const bottom = header.getFloat32(8, true);
-  const indicesStart = 12 + vertexCount*20;
-  const vertices = new Float32Array(data, 12, vertexCount*5);
-  const indices = new Uint32Array(data, indicesStart, indexCount);
-  const jpeg = new Uint8Array(data, indicesStart + indexCount*4);
-  const image = await createImageBitmap(new Blob([jpeg], { type: 'image/jpeg' }), {
-    resizeWidth: 1536, resizeHeight: 1536, resizeQuality: 'high',
-  });
-  const shape = renderer.mesh(vertices, indices);
-  const texture = renderer.texture(image);
-  image.close();
-  return { shape, texture, bottom };
+  const partCount = header.getUint32(0, true);
+  const bottom = header.getFloat32(4, true);
+  const opaque = [], transparent = [];
+  let offset = 8;
+  for (let part = 0; part < partCount; part++) {
+    const vertexCount = header.getUint32(offset, true);
+    const indexCount = header.getUint32(offset + 4, true);
+    const imageLength = header.getUint32(offset + 8, true);
+    const color = new Uint8ClampedArray(data.slice(offset + 12, offset + 16));
+    const alpha = color[3] / 255;
+    const vertexStart = offset + 16;
+    const indexStart = vertexStart + vertexCount * 20;
+    const imageStart = indexStart + indexCount * 4;
+    const vertices = new Float32Array(data, vertexStart, vertexCount * 5);
+    const indices = new Uint32Array(data, indexStart, indexCount);
+    offset = imageStart + Math.ceil(imageLength / 4) * 4;
+    let texture;
+    if (imageLength) {
+      const imageBytes = new Uint8Array(data, imageStart, imageLength);
+      const type = imageBytes[0] === 0x89 && imageBytes[1] === 0x50 ? 'image/png' : 'image/jpeg';
+      const image = await createImageBitmap(new Blob([imageBytes], { type }), {
+        resizeWidth: 1536, resizeHeight: 1536, resizeQuality: 'high',
+      });
+      texture = renderer.texture(image);
+      image.close();
+    } else {
+      color[3] = 255;
+      texture = renderer.texture(new ImageData(color, 1, 1));
+    }
+    const shape = renderer.mesh(vertices, indices);
+    (alpha < 1 ? transparent : opaque).push({ shape, texture, alpha });
+  }
+  return { opaque, transparent, bottom };
 }

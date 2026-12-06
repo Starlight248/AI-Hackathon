@@ -12,6 +12,7 @@ export function buildLobby(scene, renderer, textures) {
   block(0,y+height,center,halfWidth*2,.22,length,c.cream);
   wall(0,y+height/2,end,halfWidth*2,height,.32,c.cream);
 
+
   function sideBand(side, level, portals) {
     const bottom = level === 1 ? 0 : upperRise;
     const top = level === 1 ? upperRise : height;

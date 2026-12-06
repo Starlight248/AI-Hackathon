@@ -1,38 +1,95 @@
-// Flatten the single-mesh collection exports into a lightweight runtime mesh.
-// Group nearby vertices in both position and UV space to keep texture seams.
-export function prepareExhibit(file) {
+export async function prepareExhibit(file) {
   if (file.readUInt32LE(0) !== 0x46546c67 || file.readUInt32LE(4) !== 2) {
     throw new Error('Expected a GLB 2 collection model');
   }
   const jsonLength = file.readUInt32LE(12);
   const gltf = JSON.parse(file.toString('utf8', 20, 20 + jsonLength));
   const binaryStart = 28 + jsonLength;
-  const primitive = gltf.meshes[0].primitives[0];
+  const primitives = gltf.meshes.flatMap(mesh => mesh.primitives);
+  const bounds = primitives.map(primitive => gltf.accessors[primitive.attributes.POSITION]);
+  const min = [0, 1, 2].map(axis => Math.min(...bounds.map(bound => bound.min[axis])));
+  const max = [0, 1, 2].map(axis => Math.max(...bounds.map(bound => bound.max[axis])));
+  const middle = min.map((value, axis) => (value + max[axis]) / 2);
+  const size = Math.max(...max.map((value, axis) => value - min[axis]));
   const read = (index, Type, channels) => {
     const accessor = gltf.accessors[index];
     const view = gltf.bufferViews[accessor.bufferView];
     return new Type(file.buffer, file.byteOffset + binaryStart + (view.byteOffset || 0) +
       (accessor.byteOffset || 0), accessor.count * channels);
   };
-  const position = read(primitive.attributes.POSITION, Float32Array, 3);
-  const uv = read(primitive.attributes.TEXCOORD_0, Float32Array, 2);
-  const indices = read(primitive.indices, Uint32Array, 1);
-  const { min, max } = gltf.accessors[primitive.attributes.POSITION];
-  const middle = min.map((value, axis) => (value + max[axis]) / 2);
-  const size = Math.max(...max.map((value, axis) => value - min[axis]));
+  const header = Buffer.alloc(8);
+  header.writeUInt32LE(primitives.length, 0);
+  header.writeFloatLE((min[1] - middle[1]) / size, 4);
+  function bufferView(index) {
+    const view = gltf.bufferViews[index];
+    const start = binaryStart + (view.byteOffset ?? 0);
+    return file.subarray(start, start + view.byteLength);
+  }
+  const parts = await Promise.all(primitives.map(async primitive => {
+    const compression = primitive.extensions?.KHR_draco_mesh_compression;
+    let geometry;
+    if (compression) {
+      const { decodeDracoMesh } = await import('./draco-mesh.js');
+      geometry = await decodeDracoMesh(bufferView(compression.bufferView), compression.attributes);
+    } else {
+      const { POSITION, TEXCOORD_0 } = primitive.attributes;
+      geometry = {
+        position: read(POSITION, Float32Array, 3),
+        uv: TEXCOORD_0 === undefined ? undefined : read(TEXCOORD_0, Float32Array, 2),
+        indices: read(primitive.indices, Uint32Array, 1),
+      };
+    }
+    const { position, uv, indices } = geometry;
+    const { vertices, triangles } = prepareGeometry(position, uv, indices, middle, size);
+    const { pbrMetallicRoughness: material, alphaMode } = gltf.materials[primitive.material];
+    const [red, green, blue, alpha] = material.baseColorFactor ?? [1, 1, 1, 1];
+    const color = [red, green, blue, alphaMode === 'BLEND' ? alpha : 1];
+    let texture = Buffer.alloc(0);
+    if (material.baseColorTexture) {
+      const image = gltf.images[gltf.textures[material.baseColorTexture.index].source];
+      texture = bufferView(image.bufferView);
+    }
+    const partHeader = Buffer.alloc(16);
+    partHeader.writeUInt32LE(vertices.length / 5, 0);
+    partHeader.writeUInt32LE(triangles.length, 4);
+    partHeader.writeUInt32LE(texture.length, 8);
+    color.forEach((channel, index) => { partHeader[12 + index] = Math.round(channel * 255); });
+    const padding = Buffer.alloc((4 - texture.length % 4) % 4);
+    return [partHeader, bytes(vertices), bytes(triangles), texture, padding];
+  }));
+  return Buffer.concat([header, ...parts.flat()]);
+}
+
+function bytes(array) {
+  return Buffer.from(array.buffer, array.byteOffset, array.byteLength);
+}
+
+function prepareGeometry(position, uv, indices, middle, size) {
+  const vertexTotal = position.length / 3;
+  const vertices = new Float32Array(vertexTotal * 5);
+  if (vertexTotal < 10_000) {
+    for (let index = 0; index < vertexTotal; index++) {
+      const offset = index * 5;
+      for (let axis = 0; axis < 3; axis++) vertices[offset + axis] = (position[index * 3 + axis] - middle[axis]) / size;
+      vertices[offset + 3] = uv?.[index * 2] ?? 0;
+      vertices[offset + 4] = uv?.[index * 2 + 1] ?? 0;
+    }
+    return { vertices, triangles: indices };
+  }
+
+  // Keep texture seams while grouping nearby vertices on dense scans.
   const grid = 82;
   const uvGrid = 144;
-  const vertexMap = new Uint32Array(position.length / 3);
+  const vertexMap = new Uint32Array(vertexTotal);
   const positions = new Map();
   const clusters = new Map();
-  const vertices = new Float32Array(vertexMap.length * 5);
   const cell = value => Math.floor((value + 0.501) * grid);
   let vertexCount = 0;
   for (let index = 0; index < vertexMap.length; index++) {
     const x = (position[index * 3] - middle[0]) / size;
     const y = (position[index * 3 + 1] - middle[1]) / size;
     const z = (position[index * 3 + 2] - middle[2]) / size;
-    const u = uv[index * 2], v = uv[index * 2 + 1];
+    const u = uv?.[index * 2] ?? 0, v = uv?.[index * 2 + 1] ?? 0;
     const space = (cell(x) * (grid + 1) + cell(y)) * (grid + 1) + cell(z);
     const key = (space * (uvGrid + 2) + Math.floor(u * uvGrid)) * (uvGrid + 2) + Math.floor(v * uvGrid);
     let reduced = clusters.get(key);
@@ -62,18 +119,5 @@ export function prepareExhibit(file) {
     triangles[count++] = b;
     triangles[count++] = c;
   }
-  const material = gltf.materials[primitive.material].pbrMetallicRoughness;
-  const image = gltf.images[gltf.textures[material.baseColorTexture.index].source];
-  const view = gltf.bufferViews[image.bufferView];
-  const textureStart = binaryStart + view.byteOffset;
-  const header = Buffer.alloc(12);
-  header.writeUInt32LE(vertexCount, 0);
-  header.writeUInt32LE(count, 4);
-  header.writeFloatLE((min[1] - middle[1]) / size, 8);
-  return Buffer.concat([
-    header,
-    Buffer.from(vertices.buffer, 0, vertexCount * 20),
-    Buffer.from(triangles.buffer, 0, count * 4),
-    file.subarray(textureStart, textureStart + view.byteLength),
-  ]);
+  return { vertices: vertices.subarray(0, vertexCount * 5), triangles: triangles.subarray(0, count) };
 }

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build:entrance": "npm --prefix ../heritageverse-source/HeritageVerse/frontend run build"
   }
 }

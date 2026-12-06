@@ -1,0 +1,3160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>马来传统风筝博物馆 · 自由设计 Wau Bulan 与共创天空展厅</title>
+  <style>
+    :root {
+      --glass-bg: rgba(20, 18, 16, 0.74);
+      --glass-sky: rgba(18, 28, 42, 0.68);
+      --glass-border: rgba(235, 206, 138, 0.28);
+      --gold: #dfb963;
+      --gold-bright: #f5d88c;
+      --jade: #3eb498;
+      --ivory: #f6f1e9;
+      --muted: #b8afa2;
+      --shadow-soft: 0 14px 38px rgba(0, 0, 0, 0.45);
+      --font-serif: "Songti SC", "Noto Serif SC", "Georgia", serif;
+      --font-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #211e1b;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      touch-action: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #ui-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 24px;
+    }
+
+    .interactive {
+      pointer-events: auto;
+    }
+
+    /* Header */
+    .museum-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .title-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 11px 17px;
+      box-shadow: var(--shadow-soft);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    body.sky-theme .title-card {
+      background: var(--glass-sky);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .title-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .title-card h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .title-card p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    body.sky-theme .title-card p {
+      color: #d6e4f2;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    body.sky-theme .nav-pills {
+      background: var(--glass-sky);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.24s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, #e5c363, #b28524);
+      color: #191309;
+      box-shadow: 0 3px 14px rgba(212, 175, 55, 0.36);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    body.sky-theme .lang-pills {
+      background: var(--glass-sky);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .lang-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-pill:hover {
+      color: var(--ivory);
+    }
+
+    .lang-pill.active {
+      background: rgba(223, 185, 99, 0.28);
+      color: var(--gold-bright);
+      border: 1px solid rgba(235, 206, 138, 0.45);
+    }
+
+    .museum-lang-option {
+      padding: 4px 6px 4px 12px;
+      gap: 4px;
+    }
+
+    .lang-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .glass-btn {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--ivory);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.sky-theme .glass-btn {
+      background: var(--glass-sky);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .glass-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(223, 185, 99, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .glass-btn.active {
+      border-color: var(--gold-bright);
+      background: rgba(223, 185, 99, 0.28);
+      color: var(--gold-bright);
+    }
+
+    .cta-btn {
+      border: 1px solid rgba(255, 232, 168, 0.55);
+      background: linear-gradient(135deg, #ebc66c, #b98b2b);
+      color: #191309;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.48);
+    }
+
+    .cta-sky {
+      background: linear-gradient(135deg, #5ad0b3, #278e75);
+      color: #052019;
+      border-color: #9ef2dd;
+      box-shadow: 0 10px 26px rgba(62, 180, 152, 0.35);
+    }
+
+    /* Tooltip */
+    #hover-tooltip {
+      position: fixed;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -125%) scale(0.95);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      background: rgba(18, 16, 15, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--gold);
+      color: var(--ivory);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: var(--shadow-soft);
+    }
+
+    #hover-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, -142%) scale(1);
+    }
+
+    #hover-tooltip small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--gold-bright);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Stage Panels */
+    .stage-panel {
+      display: none;
+      width: 100%;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    .bottom-right-dock {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Workshop Studio Card */
+    .workshop-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 15px 19px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .studio-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      color: var(--gold-bright);
+      background: rgba(223, 185, 99, 0.2);
+      border-color: rgba(223, 185, 99, 0.5);
+    }
+
+    .step-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .step-header-row h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+    }
+
+    .step-desc {
+      margin: 0 0 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .part-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .part-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+    }
+
+    .part-chip.picked {
+      border-color: var(--gold-bright);
+      background: rgba(223, 185, 99, 0.24);
+      color: #fff6dc;
+    }
+
+    .part-chip.placed {
+      border-color: rgba(62, 180, 152, 0.55);
+      background: rgba(62, 180, 152, 0.18);
+      color: #9ff0db;
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      display: inline-block;
+    }
+
+    .ink-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .ink-dot.active {
+      transform: scale(1.18);
+      border-color: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    .color-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .color-picker-wrap input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .blessing-form {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .glass-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(235, 206, 138, 0.34);
+      border-radius: 10px;
+      padding: 8px 11px;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .glass-input:focus {
+      border-color: var(--gold-bright);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-input::placeholder {
+      color: rgba(246, 241, 233, 0.45);
+    }
+
+    /* Sky Gallery Card */
+    .sky-blessing-card {
+      position: fixed;
+      top: 96px;
+      right: 24px;
+      z-index: 15;
+      width: 310px;
+      background: rgba(16, 26, 40, 0.80);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-top: 3px solid var(--gold-bright);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateX(18px);
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .sky-blessing-card.visible {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .blessing-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #161108;
+      background: var(--gold-bright);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sky-blessing-card h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: #ffffff;
+    }
+
+    .blessing-meta {
+      font-size: 12px;
+      color: #a9cbe6;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .blessing-quote {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #fff6df;
+      font-family: var(--font-serif);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 2px solid var(--gold);
+    }
+
+    @media (max-width: 760px) {
+      #ui-overlay { padding: 12px 14px; }
+      .title-card h1 { font-size: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .sky-blessing-card {
+        top: auto;
+        bottom: 86px;
+        right: 14px;
+        left: 14px;
+        width: auto;
+      }
+    }
+
+    /* Pre-Flight Registration Modal */
+    .launch-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(10, 9, 8, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .launch-modal-backdrop.open {
+      display: flex;
+    }
+
+    .launch-modal {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(20, 18, 16, 0.92);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    .launch-modal h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--gold-bright);
+    }
+
+    .launch-modal p {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--gold-bright);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .nat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .nat-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nat-chip:hover, .nat-chip.active {
+      border-color: var(--gold-bright);
+      background: rgba(223, 185, 99, 0.24);
+      color: var(--gold-bright);
+    }
+
+    .form-error {
+      font-size: 12px;
+      color: #ff7b7b;
+      margin-bottom: 10px;
+      min-height: 16px;
+    }
+
+    /* Sky Directional Pad */
+    .sky-dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 34px);
+      grid-template-rows: repeat(3, 30px);
+      gap: 4px;
+      padding: 6px;
+      background: var(--glass-sky);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dpad-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .dpad-btn:hover, .dpad-btn.active {
+      background: rgba(235, 198, 108, 0.35);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .dpad-spacer {
+      pointer-events: none;
+    }
+
+    /* Sky Touch Zoom Bar */
+    .sky-zoom-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--glass-sky);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .zoom-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .zoom-step-btn:hover, .zoom-step-btn:active {
+      background: rgba(235, 198, 108, 0.35);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    #sky-zoom-slider {
+      width: 112px;
+      accent-color: var(--gold-bright);
+      cursor: pointer;
+      touch-action: pan-x;
+    }
+
+    /* Museum Historical Origin Card (Top-Right, leaving bottom-left clean) */
+    .museum-history-card {
+      position: fixed;
+      top: 96px;
+      right: 24px;
+      z-index: 14;
+      width: 340px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-top: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      display: none;
+    }
+
+    .museum-history-card.visible {
+      display: block;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .history-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      color: var(--gold-bright);
+    }
+
+    .history-close {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .history-close:hover {
+      color: var(--ivory);
+      border-color: var(--gold-bright);
+    }
+
+    .history-list {
+      display: grid;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .history-list strong {
+      color: var(--ivory);
+    }
+
+    @media (max-width: 760px) {
+      .museum-history-card {
+        top: 86px;
+        right: 14px;
+        left: 14px;
+        width: auto;
+        max-height: 46vh;
+        overflow-y: auto;
+      }
+      #sky-zoom-slider {
+        width: 84px;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="hover-tooltip">点击查看详情</div>
+
+  <!-- Pre-Flight Name & Nationality Modal -->
+  <div id="launch-modal" class="launch-modal-backdrop interactive">
+    <div class="launch-modal">
+      <h2 data-i18n="modalTitle">🪁 放飞前登记 · 名字与国籍</h2>
+      <p data-i18n="modalDesc">您的风筝即将在共创天空中永久留名，请先填写您的名字与国籍：</p>
+
+      <div style="margin-bottom:10px;">
+        <label class="field-label" for="modal-creator" data-i18n="labelName">创作者名字 *</label>
+        <input class="glass-input" id="modal-creator" type="text" data-i18n-ph="phName" placeholder="请输入您的名字（如：林清风）" maxlength="18" />
+      </div>
+
+      <div style="margin-bottom:4px;">
+        <label class="field-label" for="modal-nationality" data-i18n="labelNat">国籍 *</label>
+        <input class="glass-input" id="modal-nationality" type="text" data-i18n-ph="phNat" placeholder="请输入或点选国籍（如：马来西亚 / 中国）" maxlength="16" />
+      </div>
+      <div class="nat-chips" id="modal-nat-chips">
+        <button type="button" class="nat-chip" data-nat="马来西亚" data-i18n="natMY">🇲🇾 马来西亚</button>
+        <button type="button" class="nat-chip" data-nat="中国" data-i18n="natCN">🇨🇳 中国</button>
+        <button type="button" class="nat-chip" data-nat="新加坡" data-i18n="natSG">🇸🇬 新加坡</button>
+        <button type="button" class="nat-chip" data-nat="日本" data-i18n="natJP">🇯🇵 日本</button>
+        <button type="button" class="nat-chip" data-nat="法国" data-i18n="natFR">🇫🇷 法国</button>
+        <button type="button" class="nat-chip" data-nat="泰国" data-i18n="natTH">🇹🇭 泰国</button>
+        <button type="button" class="nat-chip" data-nat="美国" data-i18n="natUS">🇺🇸 美国</button>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label class="field-label" for="modal-wish" data-i18n="labelWish">心愿 / 祝福语（选填）</label>
+        <input class="glass-input" id="modal-wish" type="text" data-i18n-ph="phWish" placeholder="写下一句随风飞翔的祝福..." maxlength="48" />
+      </div>
+
+      <div id="launch-error" class="form-error"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="glass-btn" id="btn-modal-cancel" data-i18n="btnCancel">取消</button>
+        <button type="button" class="cta-btn cta-sky" id="btn-modal-confirm" data-i18n="btnConfirmFly">🚀 确认并放飞</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Museum Historical Origin Card -->
+  <aside id="museum-history-card" class="museum-history-card interactive visible">
+    <div class="history-head">
+      <h2 data-i18n="historyTitle">📜 Wau Bulan 的历史由来</h2>
+      <button type="button" class="history-close" id="btn-close-history" title="收起">✕</button>
+    </div>
+    <div class="history-list" id="museum-history-body">
+      <div><strong>名称起源：</strong>“Wau”据传源自风吹顶部响弓（<em>Busur</em>）时发出的“wau-wau”浑厚共鸣声（一说源自古吉打与吉兰丹方言）；“Bulan”意为“月亮”，象征风筝底部如新月般优雅舒展的弧形尾翼。</div>
+      <div><strong>千年民俗：</strong>起源于马来西亚东海岸吉兰丹（Kelantan）与登嘉楼稻作区。早期稻农在秋收后趁东北季候风吹拂时放飞风筝，既作庆丰收与祈福纳祥之用，亦在马来传统节庆与宫廷文化中传承发展。</div>
+      <div><strong>非遗工艺：</strong>匠人严选柔韧竹篾弯扎对称骨架，以传统 <em>Sobek</em> 多层剪纸技法贴合 <em>Awan Larat</em>（流云藤蔓）与扶桑花纹样，使其成为马来西亚最具代表性的国宝级传统工艺符号之一。</div>
+    </div>
+  </aside>
+
+  <!-- Sky Gallery Blessing Side Card -->
+  <aside id="sky-blessing-card" class="sky-blessing-card interactive">
+    <span class="blessing-badge" id="card-id-badge">编号 #001</span>
+    <h3 id="card-creator">阿兹曼 · Azman</h3>
+    <div class="blessing-meta" id="card-meta">来自 马来西亚 · 吉兰丹</div>
+    <blockquote class="blessing-quote" id="card-wish">“愿清风托起月亮的弧线，将吉兰丹的祝福吹向远方。”</blockquote>
+    <div style="display:flex; justify-content:space-between; gap:8px;">
+      <button class="glass-btn" id="btn-next-sky-kite" data-i18n="btnNextKite" style="padding:7px 12px; font-size:12px;">下一只风筝 →</button>
+      <button class="glass-btn" id="btn-close-blessing" data-i18n="btnClose" style="padding:7px 12px; font-size:12px;">关闭</button>
+    </div>
+  </aside>
+
+  <div id="ui-overlay">
+    <!-- Top Header -->
+    <header class="museum-header">
+      <div class="title-card interactive">
+        <div class="title-kicker" data-i18n="titleKicker">马来传统工艺博物馆 · 手作工坊与天空展厅</div>
+        <h1 data-i18n="titleMain">月亮风筝 · Wau Bulan</h1>
+        <p id="header-subtitle">点击风筝或“放大鉴赏”即可 360° 自由观摩</p>
+      </div>
+
+      <nav class="nav-pills interactive">
+        <button class="nav-pill active" data-scene="museum" data-i18n="navMuseum">🏛️ 博物馆展台</button>
+        <button class="nav-pill" data-scene="workshop" data-i18n="navWorkshop">🎋 制作与自由设计</button>
+        <button class="nav-pill" data-scene="sky" data-i18n="navSky">☁️ 共创天空展厅</button>
+      </nav>
+    </header>
+
+    <!-- Bottom UI (No bottom-left hint boxes!) -->
+    <div>
+      <!-- SCENE 1: MUSEUM -->
+      <section id="panel-museum" class="stage-panel active">
+        <div class="bottom-right-dock interactive">
+          <div class="lang-pills museum-lang-option" role="group" aria-label="Language Switcher">
+            <span class="lang-label" data-i18n="langSwitchLabel">🌐 语言</span>
+            <button type="button" class="lang-pill active" data-lang="zh">中文</button>
+            <button type="button" class="lang-pill" data-lang="en">EN</button>
+            <button type="button" class="lang-pill" data-lang="ms">BM</button>
+          </div>
+          <button class="glass-btn active" id="btn-museum-history" data-i18n="btnHistory">📜 Wau 历史由来</button>
+          <button class="glass-btn" id="btn-zoom-inspect" data-i18n="btnInspect">🔍 放大鉴赏</button>
+          <button class="glass-btn" id="btn-zoom-reset" data-i18n="btnResetView" style="display:none;">🏛️ 返回全景</button>
+          <button class="cta-btn" id="btn-go-workshop" data-i18n="btnGoWorkshop">🎋 制作与设计 Wau</button>
+        </div>
+      </section>
+
+      <!-- SCENE 2: FRAME + FREE CREATIVE DESIGN -->
+      <section id="panel-workshop" class="stage-panel">
+        <div class="workshop-card interactive">
+          <!-- PHASE A: Manual Bamboo Frame -->
+          <div id="ws-phase-frame">
+            <div class="step-header-row">
+              <h3 data-i18n="wsFrameTitle">第一步 · 手动搭建竹制骨架</h3>
+              <span style="font-size:12.5px; font-weight:700; color:var(--gold-bright);" id="ws-frame-counter">0 / 4</span>
+            </div>
+            <p class="step-desc" id="ws-frame-desc">从前方材料托盘按住拖动（或点击拿取）4 根竹骨，放到蓝图上拼出风筝骨架。完成后即可自由设计您的专属风筝！</p>
+            <div class="part-checklist" id="ws-frame-checklist"></div>
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <button class="glass-btn" id="btn-ws-back-museum" data-i18n="btnBackPedestal">← 返回展台</button>
+              <button class="glass-btn" id="btn-ws-skip-frame" data-i18n="btnSkipFrame">跳过支架，直接自由设计 →</button>
+            </div>
+          </div>
+
+          <!-- PHASE B: Free Creative Design Studio (NO rigid circles!) -->
+          <div id="ws-phase-design" style="display:none;">
+            <div class="studio-tabs">
+              <div class="tab-row">
+                <button class="tab-pill active" data-design-tab="paint" data-i18n="tabPaint">🖌️ 自由彩绘与贴花</button>
+                <button class="tab-pill" data-design-tab="color" data-i18n="tabColor">🎨 自由选色蒙纸</button>
+                <button class="tab-pill" data-design-tab="finish" data-i18n="tabFinish">🎀 挂件与署名放飞</button>
+              </div>
+              <button class="glass-btn" id="btn-design-rebuild-frame" data-i18n="btnRebuildFrame" style="padding:5px 10px; font-size:11px;">↺ 重搭支架</button>
+            </div>
+
+            <!-- Tab 1: Free Paint & Motifs -->
+            <div class="design-tab-body" data-design-body="paint">
+              <p class="step-desc" data-i18n="paintDesc">直接在 3D 风筝任意位置点击或拖动绘制，自由创作专属图案！</p>
+              <div class="option-row" id="brush-tools">
+                <button class="glass-btn active" data-tool="hibiscus" data-i18n="toolHibiscus">🌺 扶桑花</button>
+                <button class="glass-btn" data-tool="vine" data-i18n="toolVine">🌿 流云藤蔓</button>
+                <button class="glass-btn" data-tool="crescent" data-i18n="toolCrescent">🌙 弯月星纹</button>
+                <button class="glass-btn" data-tool="dots" data-i18n="toolDots">✨ 金粉点彩</button>
+                <button class="glass-btn" data-tool="freehand" data-i18n="toolFreehand">🖌️ 自由画笔</button>
+              </div>
+              <div class="option-row">
+                <button class="ink-dot active" data-ink="#f6d56b" style="background:#f6d56b;" title="金箔"></button>
+                <button class="ink-dot" data-ink="#fff6e6" style="background:#fff6e6;" title="象牙白"></button>
+                <button class="ink-dot" data-ink="#ff5964" style="background:#ff5964;" title="珊瑚红"></button>
+                <button class="ink-dot" data-ink="#38d9a9" style="background:#38d9a9;" title="翡翠绿"></button>
+                <button class="ink-dot" data-ink="#4dabf7" style="background:#4dabf7;" title="晴空蓝"></button>
+                <button class="ink-dot" data-ink="#ffe066" style="background:#ffe066;" title="明黄"></button>
+                <button class="ink-dot" data-ink="#1b1824" style="background:#1b1824;" title="墨黑"></button>
+                <button class="glass-btn active" id="btn-toggle-mirror" style="padding:5px 11px;">🪞 左右对称：开</button>
+                <button class="glass-btn" id="btn-preset-art" data-i18n="btnPresetArt" style="padding:5px 11px;">✨ 套用经典纹样</button>
+                <button class="glass-btn" id="btn-clear-art" data-i18n="btnClearArt" style="padding:5px 11px;">🧹 清空彩绘</button>
+              </div>
+            </div>
+
+            <!-- Tab 2: Free Color Mixing -->
+            <div class="design-tab-body" data-design-body="color" style="display:none;">
+              <p class="step-desc" data-i18n="colorDesc">自由搭配上翼与弯月尾翼底色，也可自选任意颜色。</p>
+              <div class="option-row" id="scheme-options">
+                <button class="glass-btn active" data-scheme="plum"><span class="swatch-dot" style="background:linear-gradient(135deg,#61163f,#f5c916);"></span> <span data-i18n="schemePlum">典雅紫金</span></button>
+                <button class="glass-btn" data-scheme="royal"><span class="swatch-dot" style="background:linear-gradient(135deg,#183b75,#e8bc48);"></span> <span data-i18n="schemeRoyal">皇家金蓝</span></button>
+                <button class="glass-btn" data-scheme="tropical"><span class="swatch-dot" style="background:linear-gradient(135deg,#b52028,#1e8253);"></span> <span data-i18n="schemeTropical">热带红绿</span></button>
+                <button class="glass-btn" data-scheme="sunset"><span class="swatch-dot" style="background:linear-gradient(135deg,#d95326,#ffbe42);"></span> <span data-i18n="schemeSunset">晚霞橙红</span></button>
+              </div>
+              <div class="option-row">
+                <label class="color-picker-wrap"><span data-i18n="pickUpper">上翼底色</span> <input type="color" id="picker-upper-color" value="#4c1438" /></label>
+                <label class="color-picker-wrap"><span data-i18n="pickCrescent">弯月尾翼底色</span> <input type="color" id="picker-crescent-color" value="#3d102d" /></label>
+                <label class="color-picker-wrap"><span data-i18n="pickRim">镶边金线</span> <input type="color" id="picker-rim-color" value="#f4c95d" /></label>
+              </div>
+            </div>
+
+            <!-- Tab 3: Ornaments + Signature & Launch -->
+            <div class="design-tab-body" data-design-body="finish" style="display:none;">
+              <p class="step-desc" data-i18n="finishDesc">自由勾选要佩戴的装饰挂件，写下您的署名与心愿即可展示或放飞。</p>
+              <div class="option-row">
+                <button class="glass-btn active" id="toggle-orn-busur">🏹 顶部响弓：装上</button>
+                <button class="glass-btn active" id="toggle-orn-crown">🌺 冠顶彩穗：装上</button>
+                <button class="glass-btn active" id="toggle-orn-tassels">🎀 双翼飘带：装上</button>
+              </div>
+              <div class="blessing-form">
+                <div class="form-row">
+                  <input class="glass-input" id="input-creator" type="text" data-i18n-ph="phName" placeholder="您的名字（如：林清风）" maxlength="18" />
+                  <input class="glass-input" id="input-nationality" type="text" data-i18n-ph="phNat" placeholder="您的国籍（如：马来西亚 / 中国）" maxlength="16" />
+                </div>
+                <input class="glass-input" id="input-wish" type="text" data-i18n-ph="phWish" placeholder="写下一句心愿或祝福语..." maxlength="48" />
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button class="glass-btn" id="btn-design-back-museum" data-i18n="btnBackHall">← 返回展厅</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="glass-btn" id="btn-finish-pedestal" data-i18n="btnPutOnPedestal">🏛️ 放回展台展示</button>
+                <button class="cta-btn cta-sky" id="btn-finish-fly" data-i18n="btnFlyToSky">☁️ 放飞到共创天空</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: SKY GALLERY (No bottom-left hint box!) -->
+      <section id="panel-sky" class="stage-panel">
+        <div class="bottom-right-dock interactive">
+          <div class="sky-dpad" title="上下左右移动视角">
+            <div class="dpad-spacer"></div>
+            <button type="button" class="dpad-btn" data-pan="up" title="向上移动 (W / ↑)">↑</button>
+            <div class="dpad-spacer"></div>
+            <button type="button" class="dpad-btn" data-pan="left" title="向左移动 (A / ←)">←</button>
+            <button type="button" class="dpad-btn" id="btn-sky-recenter" title="回正全景视角">⌖</button>
+            <button type="button" class="dpad-btn" data-pan="right" title="向右移动 (D / →)">→</button>
+            <div class="dpad-spacer"></div>
+            <button type="button" class="dpad-btn" data-pan="down" title="向下移动 (S / ↓)">↓</button>
+            <div class="dpad-spacer"></div>
+          </div>
+          <div class="sky-zoom-bar" title="缩放天空视野">
+            <button type="button" class="zoom-step-btn" id="btn-sky-zoom-out" title="缩小远观">−</button>
+            <input type="range" id="sky-zoom-slider" min="0" max="100" step="1" value="38" aria-label="缩放滑块" />
+            <button type="button" class="zoom-step-btn" id="btn-sky-zoom-in" title="放大拉近">+</button>
+          </div>
+          <span class="glass-btn" id="sky-count-badge" style="cursor:default; pointer-events:none;">☁️ 天空共有 <strong id="sky-kite-count" style="color:var(--gold-bright);">12</strong> 只风筝</span>
+          <button class="glass-btn" id="btn-sky-mode-toggle">🌅 切换日落霞光</button>
+          <button class="cta-btn" id="btn-sky-make-mine" data-i18n="btnMakeMine">🎋 我也要设计一只</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* =========================================================
+       1. TWEEN, CHIMES & LOCALSTORAGE
+       ========================================================= */
+    const STORAGE_KEY = 'wau_sky_gallery_v1';
+    const LANG_STORAGE_KEY = 'wau_lang_v1';
+
+    function tween(target, toProps, duration = 0.85, onUpdate, onComplete) {
+      const start = {};
+      for (const k in toProps) start[k] = target[k];
+      const t0 = performance.now();
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / (duration * 1000));
+        const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        for (const k in toProps) target[k] = start[k] + (toProps[k] - start[k]) * e;
+        if (onUpdate) onUpdate(e);
+        if (p < 1) requestAnimationFrame(frame);
+        else if (onComplete) onComplete();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    const sfx = {
+      ctx: null,
+      play(freq, dur = 0.1, type = 'triangle', slide = null) {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            this.ctx = new AC();
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (slide) o.frequency.exponentialRampToValueAtTime(slide, this.ctx.currentTime + dur);
+          g.gain.setValueAtTime(0.04, this.ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur);
+          o.connect(g); g.connect(this.ctx.destination); o.start(); o.stop(this.ctx.currentTime + dur);
+        } catch {}
+      },
+      pick() { this.play(480, 0.07, 'sine', 660); },
+      snap() { this.play(580, 0.14, 'triangle', 880); },
+      brush() { this.play(660 + Math.random() * 180, 0.07, 'sine', 820); },
+      stepDone() { [523, 659, 784].forEach((f, i) => setTimeout(() => this.play(f, 0.25, 'triangle'), i * 80)); }
+    };
+
+    const I18N = {
+      zh: {
+        modalTitle: '☁️ 放飞到共创天空展厅',
+        modalDesc: '填写您的创作者名字与国籍，这只专属于您的 Wau Bulan 将永久停留在共创天空，供世界各地的游客点击欣赏。',
+        labelName: '创作者名字 *',
+        labelNat: '国籍 / 国家 *',
+        natMY: '🇲🇾 马来西亚',
+        natCN: '🇨🇳 中国',
+        natSG: '🇸🇬 新加坡',
+        natJP: '🇯🇵 日本',
+        natFR: '🇫🇷 法国',
+        natTH: '🇹🇭 泰国',
+        natUS: '🇺🇸 美国',
+        labelWish: '心愿或祝福语（选填）',
+        phName: '请输入您的名字（如：林清风）',
+        phNat: '或手动输入国籍（如：马来西亚 / 中国）',
+        phWish: '愿这只风筝带着祝福飞向世界各地的天空...',
+        btnCancel: '再改改设计',
+        btnConfirmFly: '✨ 确认信息并放飞',
+        historyTitle: '📜 Wau Bulan 的历史由来',
+        historyBodyHtml: `<p><strong>「Wau Bulan（月亮风筝）」</strong>源自马来西亚东海岸的<strong>吉兰丹（Kelantan）与登嘉楼（Terengganu）</strong>，是马来半岛极具代表性的传统宫廷与民间艺术风筝。</p>
+          <p>它的命名来自风筝下半部饱满如满月般的新月形尾翼（<em>Bulan</em> 在马来语中意为“月亮”）。在古代，农忙收割后的稻田秋风起时，村落间会举行盛大的放风筝比赛，以此庆贺丰收并祈求风调雨顺；顶部的竹制响弓（<em>Busur</em>）随风发出悠扬的嗡鸣声，犹如天空中的传统乐章。</p>
+          <p>风筝表面以多层彩色绵纸剪刻传统马来藤蔓花卉纹样（<em>Awan Larat</em>，“连绵流云”之意），象征生生不息与自然和谐，如今亦被誉为<strong>马来西亚的文化象征</strong>。</p>`,
+        btnNextKite: '下一只风筝 →',
+        btnClose: '关闭',
+        titleKicker: 'MALAYSIAN HERITAGE MUSEUM · 月亮风筝特展',
+        titleMain: 'Wau Bulan · 传统技艺与共创天空',
+        navMuseum: '🏛️ 博物馆展台',
+        navWorkshop: '🎋 制作与自由设计',
+        navSky: '☁️ 共创天空展厅',
+        btnHistory: '📜 Wau 历史由来',
+        btnInspect: '🔍 放大鉴赏',
+        btnResetView: '🏛️ 返回全景',
+        btnGoWorkshop: '🎋 制作与设计 Wau',
+        wsFrameTitle: '第一步 · 手动搭建竹制骨架',
+        btnBackPedestal: '← 返回展台',
+        btnSkipFrame: '跳过支架，直接自由设计 →',
+        tabPaint: '🖌️ 自由彩绘与贴花',
+        tabColor: '🎨 自由选色蒙纸',
+        tabFinish: '🎀 挂件与署名放飞',
+        btnRebuildFrame: '↺ 重搭支架',
+        paintDesc: '直接在 3D 风筝任意位置点击或拖动绘制，自由创作专属图案！',
+        toolHibiscus: '🌺 扶桑花',
+        toolVine: '🌿 流云藤蔓',
+        toolCrescent: '🌙 弯月星纹',
+        toolDots: '✨ 金粉点彩',
+        toolFreehand: '🖌️ 自由画笔',
+        btnPresetArt: '✨ 套用经典纹样',
+        btnClearArt: '🧹 清空彩绘',
+        colorDesc: '自由搭配上翼与弯月尾翼底色，也可自选任意颜色。',
+        schemePlum: '典雅紫金',
+        schemeRoyal: '皇家金蓝',
+        schemeTropical: '热带红绿',
+        schemeSunset: '晚霞橙红',
+        pickUpper: '上翼底色',
+        pickCrescent: '弯月尾翼底色',
+        pickRim: '镶边金线',
+        finishDesc: '自由勾选要佩戴的装饰挂件，写下您的署名与心愿即可展示或放飞。',
+        btnBackHall: '← 返回展厅',
+        btnPutOnPedestal: '🏛️ 放回展台展示',
+        btnFlyToSky: '☁️ 放飞到共创天空',
+        btnMakeMine: '🎋 我也要设计一只',
+        subMuseum: '点击风筝或“放大鉴赏”即可 360° 自由观摩',
+        subInspect: '360° 细节鉴赏模式 · 拖动旋转，滚轮缩放',
+        subFrame: '第一步：从前方托盘手动拿起 4 根竹骨拼出骨架，完成后即可自由设计风筝',
+        subDesign: '自由设计模式 · 直接点击或拖动风筝表面绘制专属纹饰，无需受限固定圆圈',
+        subSky: '拖拽画面或按方向键 / ↑↓←→ 上下左右移动视角，点击任意风筝查看祝福',
+        tipMuseum: '点击放大鉴赏风筝细节',
+        tipTrayPick: '按住拖动或点击拿取：{label}',
+        tipSkyHover: '国籍：{nat} · 点击查看祝福',
+        mirrorOn: '🪞 左右对称：开',
+        mirrorOff: '🪞 左右对称：关',
+        ornBusur: '🏹 顶部响弓',
+        ornCrown: '🌺 冠顶彩穗',
+        ornTassels: '🎀 双翼飘带',
+        ornOn: '装上',
+        ornOff: '隐藏',
+        skyToggleSunset: '🌅 切换日落霞光',
+        skyToggleDay: '☀️ 切换晴空蓝天',
+        skyCountPrefix: '☁️ 天空共有 ',
+        skyCountSuffix: ' 只风筝',
+        framePickedDesc: '已拿起【{label}】· 请拖动或点击蓝图上的闪烁圆环位置放置！',
+        frameDefaultDesc: '从前方材料托盘按住拖动（或点击拿取）4 根竹骨，放到蓝图上拼出风筝骨架。完成后即可自由设计您的专属风筝！',
+        frameLabels: { spine: '主脊柱竹条', upperBow: '上翼主弧弓', lowerWing: '下翼斜撑骨', crescent: '新月尾翼竹弧' },
+        cardIdMine: '编号 #{id} · 我的作品',
+        cardIdNum: '编号 #{id}',
+        cardMeta: '国籍：{nat} ｜ {scheme}',
+        schemeNames: { plum: '典雅紫金', royal: '皇家金蓝', tropical: '热带红绿', sunset: '晚霞橙红' },
+        defaultSchemeName: '专属定制配色',
+        unknownNat: '未知国籍',
+        langSwitchLabel: '🌐 语言',
+        defaultWish: '愿这只亲手设计的 Wau Bulan 载着温暖与祝福飞向蓝天！',
+        errNoCreator: '请先输入您的名字再放飞。',
+        errNoNat: '请先填写或点选您的国籍再放飞。'
+      },
+      en: {
+        modalTitle: '☁️ Launch to Co-Created Sky',
+        modalDesc: 'Enter your name and nationality. Your handcrafted Wau Bulan will remain in the shared sky for visitors worldwide to admire.',
+        labelName: 'Creator Name *',
+        labelNat: 'Nationality / Country *',
+        natMY: '🇲🇾 Malaysia',
+        natCN: '🇨🇳 China',
+        natSG: '🇸🇬 Singapore',
+        natJP: '🇯🇵 Japan',
+        natFR: '🇫🇷 France',
+        natTH: '🇹🇭 Thailand',
+        natUS: '🇺🇸 USA',
+        labelWish: 'Blessing or Wish (Optional)',
+        phName: 'Your name (e.g. Aiman)',
+        phNat: 'Or type your nationality',
+        phWish: 'May this kite carry warm wishes into skies around the world...',
+        btnCancel: 'Edit Design',
+        btnConfirmFly: '✨ Confirm & Launch',
+        historyTitle: '📜 Origin & History of Wau Bulan',
+        historyBodyHtml: `<p><strong>"Wau Bulan" (Moon Kite)</strong> hails from Malaysia’s east coast states of <strong>Kelantan and Terengganu</strong>, standing as one of the Malay Peninsula’s most iconic royal and folk kite arts.</p>
+          <p>Its name comes from the sweeping crescent tail resembling a full moon (<em>Bulan</em> means "moon" in Malay). Historically flown across harvested rice paddies during harvest celebrations, its bamboo hummer bow (<em>Busur</em>) vibrates in the wind, filling the sky with a soothing musical drone.</p>
+          <p>Layered tissue-paper cutouts of flowing floral vines (<em>Awan Larat</em>, "trailing clouds") symbolize vitality and harmony with nature, making the Wau Bulan a cherished <strong>cultural emblem of Malaysia</strong>.</p>`,
+        btnNextKite: 'Next Kite →',
+        btnClose: 'Close',
+        titleKicker: 'MALAYSIAN HERITAGE MUSEUM · WAU BULAN EXHIBITION',
+        titleMain: 'Wau Bulan · Craft & Co-Created Sky',
+        navMuseum: '🏛️ Museum Pedestal',
+        navWorkshop: '🎋 Craft & Design',
+        navSky: '☁️ Co-Created Sky',
+        btnHistory: '📜 History of Wau',
+        btnInspect: '🔍 Inspect Detail',
+        btnResetView: '🏛️ Reset View',
+        btnGoWorkshop: '🎋 Craft Your Wau',
+        wsFrameTitle: 'Step 1 · Assemble Bamboo Frame',
+        btnBackPedestal: '← Pedestal',
+        btnSkipFrame: 'Skip to Free Design →',
+        tabPaint: '🖌️ Free Paint & Motifs',
+        tabColor: '🎨 Colors & Paper',
+        tabFinish: '🎀 Ornaments & Launch',
+        btnRebuildFrame: '↺ Rebuild Frame',
+        paintDesc: 'Click or drag anywhere on the 3D kite surface to freely paint motifs and strokes!',
+        toolHibiscus: '🌺 Hibiscus',
+        toolVine: '🌿 Awan Larat',
+        toolCrescent: '🌙 Crescent',
+        toolDots: '✨ Gold Dots',
+        toolFreehand: '🖌️ Free Brush',
+        btnPresetArt: '✨ Classic Preset',
+        btnClearArt: '🧹 Clear Art',
+        colorDesc: 'Choose traditional palettes or customize upper wing, crescent tail, and gold rim colors.',
+        schemePlum: 'Royal Plum',
+        schemeRoyal: 'Sultan Blue',
+        schemeTropical: 'Tropical Red-Green',
+        schemeSunset: 'Sunset Amber',
+        pickUpper: 'Upper Wing',
+        pickCrescent: 'Crescent Tail',
+        pickRim: 'Gold Trim',
+        finishDesc: 'Toggle traditional ornaments, add your signature and wish, then display or launch.',
+        btnBackHall: '← Gallery',
+        btnPutOnPedestal: '🏛️ Display on Pedestal',
+        btnFlyToSky: '☁️ Launch to Sky',
+        btnMakeMine: '🎋 Design My Own',
+        subMuseum: 'Click the kite or "Inspect Detail" for 360° viewing',
+        subInspect: '360° Detail Inspection · Drag to rotate, scroll to zoom',
+        subFrame: 'Step 1: Drag all 4 bamboo ribs from the front tray onto the blueprint to unlock Free Design',
+        subDesign: 'Free Design Studio · Paint freely anywhere on the 3D kite surface',
+        subSky: 'Drag, use Arrow keys / D-pad to pan across the sky, click any kite to read blessings',
+        tipMuseum: 'Click to inspect kite details',
+        tipTrayPick: 'Drag or click to pick: {label}',
+        tipSkyHover: 'Nationality: {nat} · Click to read wish',
+        mirrorOn: '🪞 Symmetry: ON',
+        mirrorOff: '🪞 Symmetry: OFF',
+        ornBusur: '🏹 Busur Bow',
+        ornCrown: '🌺 Crown Plume',
+        ornTassels: '🎀 Wing Tassels',
+        ornOn: 'ON',
+        ornOff: 'OFF',
+        skyToggleSunset: '🌅 Sunset Glow',
+        skyToggleDay: '☀️ Clear Blue Sky',
+        skyCountPrefix: '☁️ ',
+        skyCountSuffix: ' Kites in Sky',
+        framePickedDesc: 'Picked [{label}] · Drag or click the glowing ring on the blueprint to attach!',
+        frameDefaultDesc: 'Drag (or click) the 4 bamboo pieces from the tray onto the glowing rings to build the kite frame.',
+        frameLabels: { spine: 'Center Spine', upperBow: 'Upper Wing Bow', lowerWing: 'Lower Wing Strut', crescent: 'Crescent Tail Rib' },
+        cardIdMine: 'No. #{id} · My Creation',
+        cardIdNum: 'No. #{id}',
+        cardMeta: 'Nationality: {nat} | {scheme}',
+        schemeNames: { plum: 'Royal Plum', royal: 'Sultan Blue', tropical: 'Tropical Red-Green', sunset: 'Sunset Amber' },
+        defaultSchemeName: 'Custom Palette',
+        unknownNat: 'Unknown',
+        langSwitchLabel: '🌐 Language',
+        defaultWish: 'May this handcrafted Wau Bulan soar with warmth and blessings!',
+        errNoCreator: 'Please enter your name before launching.',
+        errNoNat: 'Please enter or select your nationality first.'
+      },
+      ms: {
+        modalTitle: '☁️ Terbangkan ke Langit Bersama',
+        modalDesc: 'Isikan nama dan kewarganegaraan anda. Wau Bulan rekaan anda akan kekal di langit untuk dikagumi pelawat sedunia.',
+        labelName: 'Nama Pereka *',
+        labelNat: 'Warganegara / Negara *',
+        natMY: '🇲🇾 Malaysia',
+        natCN: '🇨🇳 China',
+        natSG: '🇸🇬 Singapura',
+        natJP: '🇯🇵 Jepun',
+        natFR: '🇫🇷 Perancis',
+        natTH: '🇹🇭 Thailand',
+        natUS: '🇺🇸 Amerika Syarikat',
+        labelWish: 'Ucapan atau Harapan (Pilihan)',
+        phName: 'Nama anda (cth: Amirul)',
+        phNat: 'Atau taip warganegara anda',
+        phWish: 'Semoga wau ini membawa salam sejahtera ke langit dunia...',
+        btnCancel: 'Ubah Rekaan',
+        btnConfirmFly: '✨ Sahkan & Terbangkan',
+        historyTitle: '📜 Sejarah & Asal Usul Wau Bulan',
+        historyBodyHtml: `<p><strong>Wau Bulan</strong> berasal dari pantai timur Semenanjung Malaysia iaitu <strong>Kelantan dan Terengganu</strong>, serta menjadi lambang seni kraf dan warisan Melayu yang tersohor.</p>
+          <p>Namanya diambil sempena bentuk ekornya yang melengkung bagaikan <em>bulan</em> penuh. Pada zaman dahulu, ia dimainkan di sawah padi selepas musim menuai untuk meraikan hasil tuaian, manakala <em>busur</em> di puncaknya menghasilkan alunan bunyi merdu ditiup angin.</p>
+          <p>Corak sobek kertas warna bermotifkan bunga dan sulur (<em>Awan Larat</em>) melambangkan keharmonian alam dan kini diangkat sebagai <strong>simbol kebudayaan Malaysia</strong>.</p>`,
+        btnNextKite: 'Wau Seterusnya →',
+        btnClose: 'Tutup',
+        titleKicker: 'MUZIUM WARISAN MALAYSIA · PAMERAN WAU BULAN',
+        titleMain: 'Wau Bulan · Seni Kraf & Langit Bersama',
+        navMuseum: '🏛️ Pentas Muzium',
+        navWorkshop: '🎋 Bina & Reka Wau',
+        navSky: '☁️ Langit Bersama',
+        btnHistory: '📜 Sejarah Wau',
+        btnInspect: '🔍 Lihat Dekat',
+        btnResetView: '🏛️ Pandangan Asal',
+        btnGoWorkshop: '🎋 Reka Wau Anda',
+        wsFrameTitle: 'Langkah 1 · Pasang Rangka Buluh',
+        btnBackPedestal: '← Ke Pentas',
+        btnSkipFrame: 'Terus ke Reka Bebas →',
+        tabPaint: '🖌️ Lukis & Motif Bebas',
+        tabColor: '🎨 Warna & Kertas',
+        tabFinish: '🎀 Hiasan & Terbang',
+        btnRebuildFrame: '↺ Bina Semula Rangka',
+        paintDesc: 'Klik atau seret di mana-mana permukaan wau 3D untuk melukis corak tersendiri!',
+        toolHibiscus: '🌺 Bunga Raya',
+        toolVine: '🌿 Awan Larat',
+        toolCrescent: '🌙 Bulan Sabit',
+        toolDots: '✨ Bintik Emas',
+        toolFreehand: '🖌️ Berus Bebas',
+        btnPresetArt: '✨ Corak Klasik',
+        btnClearArt: '🧹 Padam Lukisan',
+        colorDesc: 'Pilih tema warna tradisional atau tentukan warna sayap atas, sabit dan garis emas sendiri.',
+        schemePlum: 'Ungu Diraja',
+        schemeRoyal: 'Biru Sultan',
+        schemeTropical: 'Merah Hijau Tropika',
+        schemeSunset: 'Jingga Senja',
+        pickUpper: 'Sayap Atas',
+        pickCrescent: 'Ekor Sabit',
+        pickRim: 'Garis Emas',
+        finishDesc: 'Pilih hiasan tradisional, tulis nama serta ucapan anda untuk dipamer atau diterbangkan.',
+        btnBackHall: '← Ke Galeri',
+        btnPutOnPedestal: '🏛️ Pamer di Pentas',
+        btnFlyToSky: '☁️ Terbangkan ke Langit',
+        btnMakeMine: '🎋 Reka Wau Sendiri',
+        subMuseum: 'Klik wau atau "Lihat Dekat" untuk pandangan 360°',
+        subInspect: 'Mod Perincian 360° · Seret untuk pusing, tatal untuk zum',
+        subFrame: 'Langkah 1: Seret 4 bilah buluh dari dulang hadapan ke pelan untuk mula mereka bentuk',
+        subDesign: 'Studio Reka Bebas · Lukis corak secara bebas terus pada permukaan wau 3D',
+        subSky: 'Seret skrin atau guna kekunci arah untuk tinjau langit, klik wau untuk baca ucapan',
+        tipMuseum: 'Klik untuk lihat perincian wau',
+        tipTrayPick: 'Seret atau klik untuk ambil: {label}',
+        tipSkyHover: 'Warganegara: {nat} · Klik untuk baca ucapan',
+        mirrorOn: '🪞 Simetri: AKTIF',
+        mirrorOff: '🪞 Simetri: MATI',
+        ornBusur: '🏹 Busur Atas',
+        ornCrown: '🌺 Jambul Mahkota',
+        ornTassels: '🎀 Rambu Sayap',
+        ornOn: 'Pasang',
+        ornOff: 'Tutup',
+        skyToggleSunset: '🌅 Cahaya Senja',
+        skyToggleDay: '☀️ Langit Biru Cerah',
+        skyCountPrefix: '☁️ ',
+        skyCountSuffix: ' Wau di Langit',
+        framePickedDesc: 'Dipilih [{label}] · Seret atau klik gelang bercahaya pada pelan untuk memasang!',
+        frameDefaultDesc: 'Seret (atau klik) 4 bilah buluh dari dulang ke gelang bercahaya untuk membentuk rangka wau.',
+        frameLabels: { spine: 'Tulang Tengah', upperBow: 'Busur Sayap Atas', lowerWing: 'Tulang Sayap Bawah', crescent: 'Lengkung Ekor Sabit' },
+        cardIdMine: 'No. #{id} · Karya Saya',
+        cardIdNum: 'No. #{id}',
+        cardMeta: 'Warganegara: {nat} | {scheme}',
+        schemeNames: { plum: 'Ungu Diraja', royal: 'Biru Sultan', tropical: 'Merah Hijau Tropika', sunset: 'Jingga Senja' },
+        defaultSchemeName: 'Warna Pilihan Sendiri',
+        unknownNat: 'Tidak Diketahui',
+        langSwitchLabel: '🌐 Bahasa',
+        defaultWish: 'Semoga Wau Bulan ini terbang tinggi membawa doa dan kegembiraan!',
+        errNoCreator: 'Sila masukkan nama anda sebelum menerbangkan wau.',
+        errNoNat: 'Sila isi atau pilih warganegara anda terlebih dahulu.'
+      }
+    };
+
+    const COLOR_SCHEMES = {
+      plum: {
+        name: '典雅紫金', upper: '#4c1438', crescent: '#3a0e2a', rim: '#f4c95d',
+        cartouche: '#f7ca18', petals: ['#ff6b81', '#ff9f43', '#ffeaa7'], leaves: ['#38d9a9', '#4dabf7', '#ff7675', '#ffd43b'],
+        tassels: ['#e83e48', '#f5f0e6', '#21b86d']
+      },
+      royal: {
+        name: '皇家金蓝', upper: '#1a4282', crescent: '#0f2954', rim: '#fff0a8',
+        cartouche: '#f2c144', petals: ['#f7d26a', '#5cd6ff', '#ffffff'], leaves: ['#5ce1e6', '#ffd166', '#8ecae6', '#a8f0c6'],
+        tassels: ['#f2c144', '#2b7de9', '#f7f3e8']
+      },
+      tropical: {
+        name: '热带红绿', upper: '#a81c24', crescent: '#156947', rim: '#f7d56b',
+        cartouche: '#ffd22b', petals: ['#ffe066', '#ff8787', '#ffffff'], leaves: ['#40c057', '#69db7c', '#ffd43b', '#3bc9db'],
+        tassels: ['#259c63', '#e03131', '#ffe066']
+      },
+      sunset: {
+        name: '晚霞橙红', upper: '#c84b24', crescent: '#7c2119', rim: '#ffe38c',
+        cartouche: '#ffda57', petals: ['#fff3bf', '#ff6b6b', '#ffd43b'], leaves: ['#ff922b', '#ffd43b', '#63e6be', '#ffa8a8'],
+        tassels: ['#ff922b', '#e03131', '#fff3bf']
+      }
+    };
+
+    const PRESET_VISITOR_KITES = [
+      { id: '001', creator: '阿兹曼 (Azman)', nationality: '马来西亚', scheme: 'plum', wish: '愿传统手艺如月光长明，代代相传。' },
+      { id: '002', creator: '苏菲娅', nationality: '马来西亚', scheme: 'royal', wish: '祝家人平安顺遂，日子像海风一样舒畅。' },
+      { id: '003', creator: '陈诗涵', nationality: '马来西亚', scheme: 'tropical', wish: '第一次在线上亲手扎风筝，愿今年万事胜意！' },
+      { id: '004', creator: 'Harith', nationality: '新加坡', scheme: 'sunset', wish: '希望明年能去吉兰丹海滩看真正的风筝节。' },
+      { id: '005', creator: '林微风', nationality: '中国', scheme: 'royal', wish: '乘风而起，愿心怀梦想的人都能自由飞翔。' },
+      { id: '006', creator: 'Nurul', nationality: '马来西亚', scheme: 'plum', wish: '愿南洋的温暖记忆永远留在这片蓝天里。' },
+      { id: '007', creator: '佐藤遥', nationality: '日本', scheme: 'sunset', wish: '东方与南洋的传统美学在云端相遇！' },
+      { id: '008', creator: '张远航', nationality: '中国', scheme: 'tropical', wish: '愿每一次仰望星空，都能看见这只弯月风筝。' },
+      { id: '009', creator: 'Amira', nationality: '马来西亚', scheme: 'plum', wish: '愿海风带走烦恼，留下满满的欢笑与希望。' },
+      { id: '010', creator: 'Lucas', nationality: '法国', scheme: 'royal', wish: '多么惊艳的对称剪纸工艺，祝博物馆越办越好！' },
+      { id: '011', creator: '黄家辉', nationality: '中国', scheme: 'sunset', wish: '希望家人身体健康，天天都有好心情！' },
+      { id: '012', creator: 'Siti Aisyah', nationality: '印度尼西亚', scheme: 'tropical', wish: '愿传统月亮风筝在世界各地的天空继续翱翔。' }
+    ];
+
+    function loadUserKites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
+    }
+
+    function saveUserKite(entry) {
+      const list = loadUserKites();
+      list.push(entry);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {
+        // If quota exceeded with custom image, retry without customDataUrl
+        try {
+          const fallback = { ...entry, customDataUrl: null };
+          list[list.length - 1] = fallback;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch {}
+      }
+    }
+
+    /* =========================================================
+       2. FREE-DESIGN CANVAS TEXTURE ENGINE (LAYERED BASE + ART)
+       ========================================================= */
+    const WAU_UV_BOUNDS = { minX: -1.66, maxX: 1.66, minY: -1.42, maxY: 1.62 };
+
+    class WauCanvasTexture {
+      constructor(size = 1024) {
+        this.size = size;
+        this.canvas = document.createElement('canvas');
+        this.canvas.width = size;
+        this.canvas.height = size;
+        this.ctx = this.canvas.getContext('2d');
+
+        // Separate user painting layer so changing base paper colors preserves user's artwork!
+        this.artCanvas = document.createElement('canvas');
+        this.artCanvas.width = size;
+        this.artCanvas.height = size;
+        this.artCtx = this.artCanvas.getContext('2d');
+
+        this.schemeKey = 'plum';
+        this.upperColor = COLOR_SCHEMES.plum.upper;
+        this.crescentColor = COLOR_SCHEMES.plum.crescent;
+        this.rimColor = COLOR_SCHEMES.plum.rim;
+
+        this.map = new THREE.CanvasTexture(this.canvas);
+        this.map.colorSpace = THREE.SRGBColorSpace;
+        this.map.anisotropy = 4;
+
+        this.compose();
+      }
+
+      applyScheme(key) {
+        const pal = COLOR_SCHEMES[key];
+        if (!pal) return;
+        this.schemeKey = key;
+        this.upperColor = pal.upper;
+        this.crescentColor = pal.crescent;
+        this.rimColor = pal.rim;
+        this.compose();
+      }
+
+      setCustomColors({ upper, crescent, rim }) {
+        if (upper) this.upperColor = upper;
+        if (crescent) this.crescentColor = crescent;
+        if (rim) this.rimColor = rim;
+        this.compose();
+      }
+
+      clearArt() {
+        this.artCtx.clearRect(0, 0, this.size, this.size);
+        this.compose();
+      }
+
+      _worldToPx(wx, wy) {
+        const u = (wx - WAU_UV_BOUNDS.minX) / (WAU_UV_BOUNDS.maxX - WAU_UV_BOUNDS.minX);
+        const v = (wy - WAU_UV_BOUNDS.minY) / (WAU_UV_BOUNDS.maxY - WAU_UV_BOUNDS.minY);
+        return [u * this.size, (1 - v) * this.size];
+      }
+
+      compose() {
+        const s = this.size, ctx = this.ctx;
+        // Split horizontal region: upper wing occupies y > -0.2 (top ~60% of canvas), crescent occupies bottom ~40%
+        const [, splitY] = this._worldToPx(0, -0.22);
+
+        // Upper wing paper background
+        const gUp = ctx.createRadialGradient(s * 0.5, splitY * 0.55, s * 0.04, s * 0.5, splitY * 0.55, s * 0.55);
+        gUp.addColorStop(0, this.upperColor);
+        gUp.addColorStop(1, '#180d14');
+        ctx.fillStyle = gUp;
+        ctx.fillRect(0, 0, s, splitY);
+
+        // Crescent tail paper background
+        const gCr = ctx.createRadialGradient(s * 0.5, splitY + (s - splitY) * 0.45, s * 0.03, s * 0.5, splitY + (s - splitY) * 0.45, s * 0.48);
+        gCr.addColorStop(0, this.crescentColor);
+        gCr.addColorStop(1, '#120a10');
+        ctx.fillStyle = gCr;
+        ctx.fillRect(0, splitY, s, s - splitY);
+
+        // Mulberry paper fibers
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 300; i++) {
+          const x = (i * 89) % s, y = (i * 151) % s, a = (i * 0.65) % Math.PI;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 22, y + Math.sin(a) * 22); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Central spine gold line
+        ctx.strokeStyle = this.rimColor;
+        ctx.lineWidth = Math.max(2, s * 0.005);
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath(); ctx.moveTo(s * 0.5, 0); ctx.lineTo(s * 0.5, s); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Composite user/preset artwork on top
+        ctx.drawImage(this.artCanvas, 0, 0);
+        this.map.needsUpdate = true;
+      }
+
+      // Freehand & stamp painting directly from 3D raycast UV!
+      paintAtUV(u, v, tool = 'hibiscus', color = '#f6d56b', mirror = true, scale = 1.0) {
+        const s = this.size;
+        const x1 = u * s, y1 = (1 - v) * s;
+        const x2 = (1 - u) * s;
+
+        this._drawTool(this.artCtx, x1, y1, tool, color, scale * (s / 1024), 1);
+        if (mirror && Math.abs(u - 0.5) > 0.015) {
+          this._drawTool(this.artCtx, x2, y1, tool, color, scale * (s / 1024), -1);
+        }
+        this.compose();
+      }
+
+      paintFreehandLine(u0, v0, u1, v1, color = '#f6d56b', mirror = true) {
+        const s = this.size, ctx = this.artCtx;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 10 * (s / 1024);
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(0,0,0,0.28)';
+        ctx.shadowBlur = 4;
+
+        ctx.beginPath();
+        ctx.moveTo(u0 * s, (1 - v0) * s);
+        ctx.lineTo(u1 * s, (1 - v1) * s);
+        ctx.stroke();
+
+        if (mirror) {
+          ctx.beginPath();
+          ctx.moveTo((1 - u0) * s, (1 - v0) * s);
+          ctx.lineTo((1 - u1) * s, (1 - v1) * s);
+          ctx.stroke();
+        }
+        ctx.restore();
+        this.compose();
+      }
+
+      _drawTool(ctx, x, y, tool, color, scale, dir) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(dir * scale, scale);
+        ctx.fillStyle = color;
+        ctx.strokeStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(0,0,0,0.32)';
+        ctx.shadowBlur = 4;
+
+        if (tool === 'hibiscus') {
+          for (let i = 0; i < 5; i++) {
+            ctx.save(); ctx.rotate((i * Math.PI * 2) / 5);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-15, -15, -18, -40, 0, -44); ctx.bezierCurveTo(18, -40, 15, -15, 0, 0);
+            ctx.fill(); ctx.lineWidth = 1.8; ctx.stroke(); ctx.restore();
+          }
+          ctx.fillStyle = '#fff5d6'; ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+        } else if (tool === 'vine') {
+          ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-36, 14); ctx.bezierCurveTo(-10, -22, 18, -20, 34, 6); ctx.bezierCurveTo(40, 18, 18, 26, 10, 12); ctx.stroke();
+          [[-18, -6, 12], [4, -14, 14], [24, -4, 11]].forEach(([lx, ly, r]) => {
+            ctx.beginPath(); ctx.ellipse(lx, ly, r, r * 0.45, -0.4, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (tool === 'crescent') {
+          ctx.beginPath(); ctx.arc(0, 0, 26, 0.4, Math.PI * 2 - 0.4); ctx.arc(8, -2, 19, Math.PI * 2 - 0.5, 0.5, true); ctx.closePath();
+          ctx.fill(); ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.fillStyle = '#fff8e1'; ctx.beginPath(); ctx.arc(14, -2, 5.5, 0, Math.PI * 2); ctx.fill();
+        } else if (tool === 'dots') {
+          for (let i = 0; i < 7; i++) {
+            const a = (i * Math.PI * 2) / 7, r = i === 0 ? 0 : 17;
+            ctx.beginPath(); ctx.arc(Math.cos(a) * r, Math.sin(a) * r, i === 0 ? 6.5 : 3.8, 0, Math.PI * 2); ctx.fill();
+          }
+        } else {
+          ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      paintTraditionalPreset() {
+        this.artCtx.clearRect(0, 0, this.size, this.size);
+        const pal = COLOR_SCHEMES[this.schemeKey] || COLOR_SCHEMES.plum;
+        const k = this.size / 1024;
+        const ctx = this.artCtx;
+
+        // Twin golden wing cartouches
+        for (const dir of [-1, 1]) {
+          const p0 = this._worldToPx(dir * 0.50, 0.56), p1 = this._worldToPx(dir * 0.78, 0.78);
+          const p2 = this._worldToPx(dir * 1.15, 0.70), p3 = this._worldToPx(dir * 1.10, 0.34), p4 = this._worldToPx(dir * 0.72, 0.28);
+          ctx.save(); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.quadraticCurveTo(p1[0], p1[1], p2[0], p2[1]);
+          ctx.quadraticCurveTo(p2[0] + dir * 18 * k, (p2[1] + p3[1]) * 0.5, p3[0], p3[1]);
+          ctx.quadraticCurveTo(p4[0], p4[1], p0[0], p0[1]); ctx.closePath();
+          ctx.fillStyle = pal.cartouche; ctx.fill();
+          ctx.lineWidth = 5 * k; ctx.strokeStyle = this.rimColor; ctx.stroke(); ctx.restore();
+        }
+
+        // Central rosette & sprays
+        const stampWorld = (wx, wy, tool, col, sc = 1.0) => {
+          const u = (wx - WAU_UV_BOUNDS.minX) / (WAU_UV_BOUNDS.maxX - WAU_UV_BOUNDS.minX);
+          const v = (wy - WAU_UV_BOUNDS.minY) / (WAU_UV_BOUNDS.maxY - WAU_UV_BOUNDS.minY);
+          this.paintAtUV(u, v, tool, col, wx !== 0, sc);
+        };
+        stampWorld(0, 0.46, 'hibiscus', pal.petals[0], 1.45);
+        stampWorld(0, 0.46, 'dots', '#fff5d6', 1.2);
+        stampWorld(0.42, 0.72, 'vine', pal.leaves[0], 1.05);
+        stampWorld(1.12, 0.82, 'vine', pal.leaves[1], 0.9);
+        stampWorld(0.82, 0.18, 'hibiscus', pal.petals[1], 0.8);
+        stampWorld(0, 1.04, 'crescent', this.rimColor, 0.78);
+        stampWorld(0, -0.88, 'hibiscus', pal.petals[0], 0.9);
+        stampWorld(0.55, -0.82, 'vine', pal.leaves[0], 1.0);
+        stampWorld(1.05, -0.52, 'crescent', '#fff5d6', 0.85);
+      }
+
+      exportDataUrl() {
+        const tmp = document.createElement('canvas');
+        tmp.width = 512; tmp.height = 512;
+        tmp.getContext('2d').drawImage(this.canvas, 0, 0, 512, 512);
+        return tmp.toDataURL('image/webp', 0.8);
+      }
+    }
+
+    const skyTextureCache = new Map();
+    function getSkyTextureForEntry(data) {
+      if (data.customDataUrl) {
+        const key = `custom_${data.id}`;
+        if (!skyTextureCache.has(key)) {
+          const texEngine = new WauCanvasTexture(512);
+          texEngine.applyScheme(data.scheme || 'plum');
+          const img = new Image();
+          img.onload = () => {
+            texEngine.ctx.drawImage(img, 0, 0, 512, 512);
+            texEngine.map.needsUpdate = true;
+          };
+          img.src = data.customDataUrl;
+          skyTextureCache.set(key, texEngine);
+        }
+        return skyTextureCache.get(key);
+      }
+      const key = `preset_${data.scheme || 'plum'}`;
+      if (!skyTextureCache.has(key)) {
+        const texEngine = new WauCanvasTexture(512);
+        texEngine.applyScheme(data.scheme || 'plum');
+        texEngine.paintTraditionalPreset();
+        skyTextureCache.set(key, texEngine);
+      }
+      return skyTextureCache.get(key);
+    }
+
+    /* =========================================================
+       3. MODULAR 3D WAU BULAN MODEL
+       ========================================================= */
+    function wauCamberZ(x, y) {
+      const nx = THREE.MathUtils.clamp(x / 1.66, -1, 1);
+      return 0.08 * Math.cos(nx * Math.PI * 0.5) - 0.01 * Math.abs(y);
+    }
+
+    function createSharedMembraneGeometries() {
+      const upper = new THREE.Shape();
+      upper.moveTo(0, 1.54); upper.quadraticCurveTo(0.11, 1.24, 0.14, 0.94);
+      upper.bezierCurveTo(0.68, 1.24, 1.38, 1.22, 1.62, 0.86); upper.bezierCurveTo(1.52, 0.24, 0.78, -0.05, 0, -0.14);
+      upper.bezierCurveTo(-0.78, -0.05, -1.52, 0.24, -1.62, 0.86); upper.bezierCurveTo(-1.38, 1.22, -0.68, 1.24, -0.14, 0.94);
+      upper.quadraticCurveTo(-0.11, 1.24, 0, 1.54);
+
+      const cres = new THREE.Shape();
+      cres.moveTo(1.54, 0.22); cres.bezierCurveTo(1.30, -0.34, 0.65, -0.58, 0, -0.42);
+      cres.bezierCurveTo(-0.65, -0.58, -1.30, -0.34, -1.54, 0.22);
+      cres.bezierCurveTo(-1.34, -0.84, -0.74, -1.34, 0, -1.36); cres.bezierCurveTo(0.74, -1.34, 1.34, -0.84, 1.54, 0.22);
+
+      const fix = (geom) => {
+        const pos = geom.attributes.position, uvs = geom.attributes.uv;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), y = pos.getY(i);
+          pos.setZ(i, wauCamberZ(x, y));
+          uvs.setXY(i, (x - WAU_UV_BOUNDS.minX) / (WAU_UV_BOUNDS.maxX - WAU_UV_BOUNDS.minX), (y - WAU_UV_BOUNDS.minY) / (WAU_UV_BOUNDS.maxY - WAU_UV_BOUNDS.minY));
+        }
+        geom.computeVertexNormals();
+        return geom;
+      };
+      return { upperGeo: fix(new THREE.ShapeGeometry(upper, 24)), crescentGeo: fix(new THREE.ShapeGeometry(cres, 24)) };
+    }
+    const SHARED_MEMBRANE_GEOS = createSharedMembraneGeometries();
+
+    class WauBulan3D {
+      constructor(texEngine, lightweight = false) {
+        this.tex = texEngine || new WauCanvasTexture(1024);
+        this.lightweight = lightweight;
+        this.group = new THREE.Group();
+
+        this.bambooMat = new THREE.MeshStandardMaterial({ color: 0xd6b06b, roughness: 0.52 });
+        this.rattanMat = new THREE.MeshStandardMaterial({ color: 0x3b2312, roughness: 0.72 });
+        this.waistWrapMat = new THREE.MeshStandardMaterial({ color: 0x26a868, roughness: 0.45 });
+
+        this.paperMat = new THREE.MeshPhysicalMaterial({
+          map: this.tex.map, transparent: true, opacity: 1,
+          side: THREE.DoubleSide, roughness: 0.48, clearcoat: lightweight ? 0.08 : 0.22,
+          emissive: new THREE.Color(0x000000)
+        });
+
+        this.frameParts = {
+          spine: new THREE.Group(), upperBow: new THREE.Group(),
+          lowerWing: new THREE.Group(), crescent: new THREE.Group()
+        };
+        this.ornamentParts = {
+          busur: new THREE.Group(), crown: new THREE.Group(), tassels: new THREE.Group()
+        };
+        this.tasselAnimList = [];
+
+        this._buildModularFrame();
+        this._buildMembranes();
+        this._buildModularOrnaments();
+
+        Object.values(this.frameParts).forEach(g => this.group.add(g));
+        this.group.add(this.upperMesh, this.crescentMesh);
+        Object.values(this.ornamentParts).forEach(g => this.group.add(g));
+      }
+
+      _mkTube(pts, r, segs = 26) {
+        const vecs = pts.map(([x, y]) => new THREE.Vector3(x, y, wauCamberZ(x, y) + 0.012));
+        const m = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(vecs), this.lightweight ? 14 : segs, r, this.lightweight ? 5 : 8, false),
+          this.bambooMat
+        );
+        if (!this.lightweight) m.castShadow = true;
+        return m;
+      }
+
+      _mkKnot(x, y) {
+        const m = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.008, 6, 12), this.rattanMat);
+        m.position.set(x, y, wauCamberZ(x, y) + 0.012); m.rotation.x = Math.PI * 0.25;
+        return m;
+      }
+
+      _buildModularFrame() {
+        this.frameParts.spine.add(
+          this._mkTube([[0, -1.36], [0, -0.88], [0, -0.42], [0, -0.14], [0, 0.46], [0, 0.96], [0, 1.54]], 0.022),
+          this._mkKnot(0, 0.96), this._mkKnot(0, 0.46)
+        );
+        const waistWrap = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.26, 10), this.waistWrapMat);
+        waistWrap.position.set(0, -0.28, wauCamberZ(0, -0.28) + 0.012);
+        this.frameParts.spine.add(waistWrap);
+
+        this.frameParts.upperBow.add(
+          this._mkTube([[-1.62, 0.86], [-1.18, 1.12], [-0.58, 1.12], [0, 0.96], [0.58, 1.12], [1.18, 1.12], [1.62, 0.86]], 0.017),
+          this._mkKnot(-1.62, 0.86), this._mkKnot(1.62, 0.86)
+        );
+
+        this.frameParts.lowerWing.add(
+          this._mkTube([[0, -0.14], [0.56, -0.02], [1.12, 0.22], [1.46, 0.50], [1.62, 0.86]], 0.015),
+          this._mkTube([[0, -0.14], [-0.56, -0.02], [-1.12, 0.22], [-1.46, 0.50], [-1.62, 0.86]], 0.015),
+          this._mkTube([[-1.36, 0.50], [-0.70, 0.48], [0, 0.46], [0.70, 0.48], [1.36, 0.50]], 0.014),
+          this._mkKnot(0, -0.14)
+        );
+
+        this.frameParts.crescent.add(
+          this._mkTube([[-1.54, 0.22], [-1.20, -0.26], [-0.62, -0.46], [0, -0.42], [0.62, -0.46], [1.20, -0.26], [1.54, 0.22]], 0.016),
+          this._mkTube([[-1.54, 0.22], [-1.26, -0.78], [-0.68, -1.24], [0, -1.36], [0.68, -1.24], [1.26, -0.78], [1.54, 0.22]], 0.018),
+          this._mkKnot(0, -0.42), this._mkKnot(0, -1.36), this._mkKnot(-1.54, 0.22), this._mkKnot(1.54, 0.22)
+        );
+      }
+
+      _buildMembranes() {
+        this.upperMesh = new THREE.Mesh(SHARED_MEMBRANE_GEOS.upperGeo, this.paperMat);
+        this.crescentMesh = new THREE.Mesh(SHARED_MEMBRANE_GEOS.crescentGeo, this.paperMat);
+        if (!this.lightweight) { this.upperMesh.castShadow = true; this.crescentMesh.castShadow = true; }
+        this.hitTargets = [this.upperMesh, this.crescentMesh];
+      }
+
+      _buildModularOrnaments() {
+        Object.values(this.ornamentParts).forEach(g => { while (g.children.length) g.remove(g.children[0]); });
+        this.tasselAnimList = [];
+        const pal = COLOR_SCHEMES[this.tex.schemeKey] || COLOR_SCHEMES.plum;
+
+        const bowPts = [
+          new THREE.Vector3(-0.62, 1.18, 0.06), new THREE.Vector3(-0.30, 1.38, 0.04),
+          new THREE.Vector3(0, 1.44, 0.03), new THREE.Vector3(0.30, 1.38, 0.04), new THREE.Vector3(0.62, 1.18, 0.06)
+        ];
+        this.ornamentParts.busur.add(
+          new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bowPts), 20, 0.015, 6, false), this.bambooMat),
+          new THREE.Line(new THREE.BufferGeometry().setFromPoints([bowPts[0], bowPts[4]]), new THREE.LineBasicMaterial({ color: 0xf7e8c8 }))
+        );
+
+        const crown = new THREE.Group(); crown.position.set(0, 1.54, 0.02);
+        const strandCount = this.lightweight ? 6 : 12;
+        for (let i = 0; i < strandCount; i++) {
+          const ang = (i / strandCount) * Math.PI * 2;
+          const st = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.28, 5), new THREE.MeshStandardMaterial({ color: pal.tassels[i % pal.tassels.length] }));
+          st.position.set(Math.cos(ang) * 0.05, 0.11, Math.sin(ang) * 0.05);
+          st.rotation.z = -Math.cos(ang) * 0.45; st.rotation.x = Math.sin(ang) * 0.45;
+          crown.add(st);
+        }
+        this.ornamentParts.crown.add(crown);
+        this.tasselAnimList.push({ mesh: crown, phase: 0.2, kind: 'crown' });
+
+        for (const sx of [-1, 1]) {
+          const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.34, 7, 1, true), new THREE.MeshStandardMaterial({ color: pal.tassels[2], side: THREE.DoubleSide }));
+          tuft.position.set(sx * 1.54, 0.22, wauCamberZ(sx * 1.54, 0.22)); tuft.rotation.z = sx * -0.5;
+          this.ornamentParts.tassels.add(tuft);
+          this.tasselAnimList.push({ mesh: tuft, phase: sx * 1.3, kind: 'tuft', baseZ: sx * -0.5 });
+
+          const ribGeo = new THREE.PlaneGeometry(0.075, 0.95, 1, 8); ribGeo.translate(0, -0.475, 0);
+          const rib = new THREE.Mesh(ribGeo, new THREE.MeshStandardMaterial({ color: pal.tassels[sx > 0 ? 0 : 1], side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+          rib.position.set(sx * 1.62, 0.86, wauCamberZ(sx * 1.62, 0.86));
+          rib.userData = { orig: ribGeo.attributes.position.array.slice(), len: 0.95 };
+          this.ornamentParts.tassels.add(rib);
+          this.tasselAnimList.push({ mesh: rib, phase: sx * 2.1, kind: 'ribbon' });
+        }
+      }
+
+      setAllVisible(visible) {
+        Object.values(this.frameParts).forEach(g => { g.visible = visible; g.scale.setScalar(1); });
+        this.upperMesh.visible = visible; this.crescentMesh.visible = visible; this.paperMat.opacity = visible ? 1 : 0;
+        Object.values(this.ornamentParts).forEach(g => { g.visible = visible; g.scale.setScalar(1); });
+      }
+
+      setHighlight(active) { this.paperMat.emissive.setHex(active ? 0x443311 : 0x000000); }
+
+      animateOrnaments(t, windAmp = 1.0) {
+        for (const item of this.tasselAnimList) {
+          if (!item.mesh.parent || !item.mesh.parent.visible) continue;
+          if (item.kind === 'crown') item.mesh.rotation.z = Math.sin(t * 1.8) * 0.06 * windAmp;
+          else if (item.kind === 'tuft') item.mesh.rotation.z = item.baseZ + Math.sin(t * 2.5 + item.phase) * 0.1 * windAmp;
+          else {
+            const pos = item.mesh.geometry.attributes.position, orig = item.mesh.userData.orig, len = item.mesh.userData.len;
+            for (let i = 0; i < pos.count; i++) {
+              const r = Math.min(1, Math.abs(orig[i * 3 + 1]) / len);
+              pos.setX(i, orig[i * 3] + Math.sin(t * 3.6 - r * 4.5 + item.phase) * 0.13 * r * windAmp);
+              pos.setZ(i, orig[i * 3 + 2] + Math.cos(t * 2.9 - r * 3.8 + item.phase) * 0.09 * r * windAmp);
+            }
+            pos.needsUpdate = true; item.mesh.geometry.computeVertexNormals();
+          }
+        }
+      }
+    }
+
+    const FRAME_ITEMS = [
+      { id: 'spine', label: '主脊柱竹条', trayPos: [-2.1, 1.15, 1.85], targetLocal: [0, 0, 0] },
+      { id: 'upperBow', label: '上翼主弧弓', trayPos: [-0.7, 1.15, 1.85], targetLocal: [0, 0.96, 0] },
+      { id: 'lowerWing', label: '下翼斜撑骨', trayPos: [0.7, 1.15, 1.85], targetLocal: [0, 0.35, 0] },
+      { id: 'crescent', label: '新月尾翼竹弧', trayPos: [2.1, 1.15, 1.85], targetLocal: [0, -0.85, 0] }
+    ];
+
+    /* =========================================================
+       4. MAIN APPLICATION CONTROLLER
+       ========================================================= */
+    class WauMuseumApp {
+      constructor() {
+        this.container = document.getElementById('canvas-container');
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.08;
+        this.container.appendChild(this.renderer.domElement);
+
+        this.scene = new THREE.Scene();
+        this.bgColor = new THREE.Color(0x211e1b);
+        this.scene.background = this.bgColor;
+        this.scene.fog = new THREE.FogExp2(0x211e1b, 0.034);
+
+        this.camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 320);
+        this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+        this.controls.enableDamping = true;
+        this.controls.dampingFactor = 0.06;
+
+        this.raycaster = new THREE.Raycaster();
+        this.pointer = new THREE.Vector2();
+        this.dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.16);
+        this.clock = new THREE.Clock();
+        this.elapsed = 0;
+
+        this.activeScene = 'museum';
+        this.isInspectZoomed = false;
+        this.wsPhase = 'frame'; // 'frame' | 'design'
+        this.designTab = 'paint';
+        this.placedFrameIds = new Set();
+        this.activePiece = null;
+        this.isDraggingPiece = false;
+
+        // Free design state
+        this.paintTool = 'hibiscus';
+        this.paintInk = '#f6d56b';
+        this.paintMirror = true;
+        this.isPaintingOnKite = false;
+        this.lastPaintUV = null;
+        this.ornEnabled = { busur: true, crown: true, tassels: true };
+        this.hasCustomUserDesign = false;
+
+        this.skyMood = 'day';
+        this.skyKites = [];
+        this.skyHitMap = new Map();
+        this.hoveredSkyEntry = null;
+        this.selectedSkyIndex = -1;
+        this.skyKeys = {};
+        this.skyPadDir = { x: 0, y: 0 };
+        this.historyOpen = true;
+        this.isSlidingZoom = false;
+        let savedLang = 'zh';
+        try { savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'zh'; } catch {}
+        this.lang = I18N[savedLang] ? savedLang : 'zh';
+
+        this._buildIndoorScene();
+        this._buildHeroWau();
+        this._buildFrameTray();
+        this._buildSkyWorld();
+        this._rebuildSkyKites();
+        this._bindEvents();
+
+        // Start museum kite with traditional art pre-painted
+        this.heroTex.paintTraditionalPreset();
+        this.setLanguage(this.lang);
+        this.switchScene('museum', true);
+        this._animate();
+      }
+
+      _buildIndoorScene() {
+        this.indoorGroup = new THREE.Group();
+        this.scene.add(this.indoorGroup);
+
+        const amb = new THREE.AmbientLight(0xffe9cf, 0.52);
+        const hemi = new THREE.HemisphereLight(0xffe5c4, 0x26211e, 0.55);
+        const spot = new THREE.SpotLight(0xffe4b5, 58, 20, Math.PI * 0.25, 0.6, 1.3);
+        spot.position.set(2.2, 8.2, 3.8); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048);
+        spot.target.position.set(0, 2.2, 0);
+        const rim = new THREE.SpotLight(0xa3c9e0, 18, 16, Math.PI * 0.3, 0.7);
+        rim.position.set(-4.2, 5.4, -4.0); rim.target.position.set(0, 2.2, 0);
+        this.indoorGroup.add(amb, hemi, spot, spot.target, rim, rim.target);
+
+        const floor = new THREE.Mesh(new THREE.CircleGeometry(22, 48), new THREE.MeshStandardMaterial({ color: 0x24201d, roughness: 0.75 }));
+        floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+        const wall = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 12, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0x26221f, roughness: 0.92, side: THREE.BackSide }));
+        wall.position.y = 6;
+        this.indoorGroup.add(floor, wall);
+
+        // Pedestal
+        this.pedestalGroup = new THREE.Group();
+        const stoneMat = new THREE.MeshStandardMaterial({ color: 0x2f2c2a, roughness: 0.75 });
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x5c3d26, roughness: 0.45 });
+        const brassMat = new THREE.MeshStandardMaterial({ color: 0xc9a34e, metalness: 0.78, roughness: 0.28 });
+
+        const sb = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.24, 1.05, 36), stoneMat); sb.position.y = 0.525; sb.castShadow = true; sb.receiveShadow = true;
+        const wt = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.14, 36), woodMat); wt.position.y = 1.12; wt.castShadow = true; wt.receiveShadow = true;
+        const bt = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.016, 8, 48), brassMat); bt.rotation.x = Math.PI / 2; bt.position.y = 1.19;
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.032, 1.6, 12), brassMat); post.position.set(0, 1.95, -0.18); post.rotation.x = 0.22;
+        this.pedestalGroup.add(sb, wt, bt, post);
+        this.indoorGroup.add(this.pedestalGroup);
+
+        // Workbench
+        this.workbenchGroup = new THREE.Group();
+        this.workbenchGroup.visible = false;
+        const table = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.24, 5.4), new THREE.MeshStandardMaterial({ color: 0x3f291a, roughness: 0.8 }));
+        table.position.set(0, 0.88, 0.25); table.receiveShadow = true;
+        const matMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.2), new THREE.MeshStandardMaterial({ color: 0x2a1d14, roughness: 0.9 }));
+        matMesh.rotation.x = -Math.PI / 2; matMesh.position.set(0, 1.005, -0.35);
+
+        this.trayFurniture = new THREE.Group();
+        const trayBase = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.1, 1.15), new THREE.MeshStandardMaterial({ color: 0x5c3a22, roughness: 0.6 }));
+        trayBase.position.set(0, 1.04, 1.85);
+        const trayRim = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.14, 0.06), brassMat);
+        trayRim.position.set(0, 1.06, 1.27);
+        this.trayFurniture.add(trayBase, trayRim);
+
+        this.workbenchGroup.add(table, matMesh, this.trayFurniture);
+        this.indoorGroup.add(this.workbenchGroup);
+      }
+
+      _buildHeroWau() {
+        this.heroTex = new WauCanvasTexture(1024);
+        this.heroWau = new WauBulan3D(this.heroTex, false);
+        this.heroHolder = new THREE.Group();
+        this.heroHolder.add(this.heroWau.group);
+        this.indoorGroup.add(this.heroHolder);
+      }
+
+      _buildFrameTray() {
+        this.trayGroup = new THREE.Group();
+        this.slotsGroup = new THREE.Group();
+        this.workbenchGroup.add(this.trayGroup, this.slotsGroup);
+        this.trayMeshes = [];
+        this.trayItemMap = new Map();
+        this.slotMarkers = [];
+
+        const spGeo = new THREE.BufferGeometry();
+        spGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(32 * 3), 3));
+        this.sparks = new THREE.Points(spGeo, new THREE.PointsMaterial({ color: 0xffe47a, size: 0.12, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+        this.sparkVels = Array.from({ length: 32 }, () => new THREE.Vector3());
+        this.sparkLife = 0;
+        this.workbenchGroup.add(this.sparks);
+      }
+
+      _spawnSparks(wp) {
+        const pos = this.sparks.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          pos.setXYZ(i, wp.x, wp.y, wp.z);
+          this.sparkVels[i].set((Math.random() - 0.5) * 2.5, Math.random() * 2.2 + 0.4, (Math.random() - 0.5) * 2.5);
+        }
+        pos.needsUpdate = true; this.sparkLife = 1; this.sparks.material.opacity = 1;
+      }
+
+      _populateFrameTray() {
+        while (this.trayGroup.children.length) this.trayGroup.remove(this.trayGroup.children[0]);
+        while (this.slotsGroup.children.length) this.slotsGroup.remove(this.slotsGroup.children[0]);
+        this.trayMeshes = []; this.trayItemMap.clear(); this.slotMarkers = [];
+        this.activePiece = null; this.isDraggingPiece = false;
+
+        FRAME_ITEMS.forEach(item => {
+          const isPlaced = this.placedFrameIds.has(item.id);
+          const localVec = new THREE.Vector3(item.targetLocal[0], item.targetLocal[1], item.targetLocal[2]);
+          localVec.applyEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
+          const targetWorld = new THREE.Vector3(localVec.x, 1.09, -0.35 + localVec.z);
+
+          const slotGrp = new THREE.Group(); slotGrp.position.copy(targetWorld); slotGrp.visible = !isPlaced;
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.28, 28), new THREE.MeshBasicMaterial({ color: 0xf7d66d, side: THREE.DoubleSide, transparent: true, opacity: 0.78 }));
+          ring.rotation.x = -Math.PI / 2;
+          const core = new THREE.Mesh(new THREE.CircleGeometry(0.14, 24), new THREE.MeshBasicMaterial({ color: 0xffeaa7, side: THREE.DoubleSide, transparent: true, opacity: 0.3 }));
+          core.rotation.x = -Math.PI / 2;
+          slotGrp.add(ring, core);
+          this.slotsGroup.add(slotGrp);
+          const slotObj = { id: item.id, grp: slotGrp, ring, worldPos: targetWorld };
+          this.slotMarkers.push(slotObj);
+
+          if (isPlaced) return;
+
+          const pieceGrp = new THREE.Group();
+          pieceGrp.position.set(...item.trayPos);
+          const hitbox = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.35, 0.85), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.82, 10), new THREE.MeshStandardMaterial({ color: 0xd6b06b, roughness: 0.48 }));
+          bar.rotation.z = Math.PI / 2;
+          const knot = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 6, 12), new THREE.MeshStandardMaterial({ color: 0x3b2312 }));
+          knot.rotation.y = Math.PI / 2;
+          const pad = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.37, 24), new THREE.MeshBasicMaterial({ color: 0xe6c15a, side: THREE.DoubleSide, transparent: true, opacity: 0.45 }));
+          pad.rotation.x = -Math.PI / 2; pad.position.y = -0.04;
+          pieceGrp.add(hitbox, bar, knot, pad);
+
+          this.trayGroup.add(pieceGrp);
+          const data = { id: item.id, label: item.label, mesh: pieceGrp, hitbox, homePos: new THREE.Vector3(...item.trayPos), targetWorld, slotObj };
+          this.trayMeshes.push(hitbox);
+          this.trayItemMap.set(hitbox, data);
+        });
+      }
+
+      _placeFramePiece(piece) {
+        if (!piece || this.placedFrameIds.has(piece.id)) return;
+        this.placedFrameIds.add(piece.id);
+        this.activePiece = null; this.isDraggingPiece = false;
+        this.trayGroup.remove(piece.mesh); piece.slotObj.grp.visible = false;
+        this._spawnSparks(piece.targetWorld); sfx.snap();
+
+        const g = this.heroWau.frameParts[piece.id];
+        if (g) { g.visible = true; g.scale.setScalar(0.15); tween(g.scale, { x: 1, y: 1, z: 1 }, 0.45); }
+        this._syncFrameUI();
+
+        if (this.placedFrameIds.size >= FRAME_ITEMS.length) {
+          sfx.stepDone();
+          setTimeout(() => this._enterFreeDesignPhase(), 550);
+        }
+      }
+
+      _enterFramePhase() {
+        this.wsPhase = 'frame';
+        this.placedFrameIds.clear();
+        this.heroWau.setAllVisible(false);
+        this.heroTex.clearArt();
+        this.trayFurniture.visible = true;
+        this.trayGroup.visible = true;
+        this.slotsGroup.visible = true;
+
+        document.getElementById('ws-phase-frame').style.display = 'block';
+        document.getElementById('ws-phase-design').style.display = 'none';
+        this._populateFrameTray();
+        this._syncFrameUI();
+        this._updateHeaderSubtitle();
+      }
+
+      _enterFreeDesignPhase() {
+        this.wsPhase = 'design';
+        this.hasCustomUserDesign = true;
+        this.trayFurniture.visible = false;
+        this.trayGroup.visible = false;
+        this.slotsGroup.visible = false;
+
+        // Show full frame, paper, and toggled ornaments so user has a complete creative canvas!
+        Object.values(this.heroWau.frameParts).forEach(g => { g.visible = true; g.scale.setScalar(1); });
+        this.heroWau.upperMesh.visible = true; this.heroWau.crescentMesh.visible = true;
+        this.heroWau.paperMat.opacity = 1;
+        this.heroWau.ornamentParts.busur.visible = this.ornEnabled.busur;
+        this.heroWau.ornamentParts.crown.visible = this.ornEnabled.crown;
+        this.heroWau.ornamentParts.tassels.visible = this.ornEnabled.tassels;
+
+        // Center kite cleanly for comfortable freehand painting & color design
+        tween(this.heroHolder.position, { x: 0, y: 1.14, z: 0.1 }, 0.65);
+        tween(this.camera.position, { x: 0, y: 4.9, z: 3.15 }, 0.65);
+        tween(this.controls.target, { x: 0, y: 1.05, z: 0.1 }, 0.65);
+
+        document.getElementById('ws-phase-frame').style.display = 'none';
+        document.getElementById('ws-phase-design').style.display = 'block';
+        this._setDesignTab('paint');
+        this._updateHeaderSubtitle();
+      }
+
+      _setDesignTab(tab) {
+        this.designTab = tab;
+        document.querySelectorAll('[data-design-tab]').forEach(b => b.classList.toggle('active', b.dataset.designTab === tab));
+        document.querySelectorAll('[data-design-body]').forEach(b => { b.style.display = b.dataset.designBody === tab ? 'block' : 'none'; });
+      }
+
+      _syncFrameUI() {
+        const dict = I18N[this.lang] || I18N.zh;
+        document.getElementById('ws-frame-counter').textContent = `${this.placedFrameIds.size} / ${FRAME_ITEMS.length}`;
+        const pickedLabel = this.activePiece ? (dict.frameLabels[this.activePiece.id] || this.activePiece.label) : '';
+        document.getElementById('ws-frame-desc').textContent = this.activePiece
+          ? this.t('framePickedDesc', { label: pickedLabel })
+          : this.t('frameDefaultDesc');
+
+        const listEl = document.getElementById('ws-frame-checklist');
+        listEl.innerHTML = '';
+        FRAME_ITEMS.forEach(it => {
+          const placed = this.placedFrameIds.has(it.id);
+          const picked = this.activePiece && this.activePiece.id === it.id;
+          const chip = document.createElement('span');
+          chip.className = `part-chip${placed ? ' placed' : (picked ? ' picked' : '')}`;
+          chip.textContent = `${placed ? '✓' : (picked ? '✋' : '○')} ${dict.frameLabels[it.id] || it.label}`;
+          listEl.appendChild(chip);
+        });
+      }
+
+      /* ---------------- SKY WORLD (CUMULUS CLOUDS & MISTY PEAKS) ---------------- */
+      _createCloudPuffTexture(variant = 0) {
+        const s = 256;
+        const c = document.createElement('canvas');
+        c.width = s; c.height = s;
+        const ctx = c.getContext('2d');
+
+        // Seeded pseudo-random for crisp organic cumulus lobes
+        let seed = 1337 + variant * 7919;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+
+        // 1. Flat-bottomed, domed-top cluster of overlapping soft radial cloud lobes
+        const lobes = 26;
+        for (let i = 0; i < lobes; i++) {
+          const t = i / lobes;
+          const angle = rand() * Math.PI * 2;
+          const dist = Math.pow(rand(), 0.7) * 58;
+          const cx = s * 0.5 + Math.cos(angle) * dist * 1.15;
+          // Compress bottom, puff up top for authentic cumulus silhouette
+          const rawY = Math.sin(angle) * dist * 0.78 - 6;
+          const cy = s * 0.54 + (rawY > 18 ? 18 + (rawY - 18) * 0.35 : rawY);
+          const rad = 28 + rand() * 38;
+
+          // Subtle top-lit shading baked into each lobe
+          const shade = cy < s * 0.50 ? 255 : Math.round(255 - ((cy - s * 0.50) / (s * 0.35)) * 42);
+          const b = Math.min(255, shade + 12);
+          const alpha = 0.16 + rand() * 0.16;
+
+          const grad = ctx.createRadialGradient(cx, cy - rad * 0.18, rad * 0.08, cx, cy, rad);
+          grad.addColorStop(0, `rgba(${shade}, ${Math.min(255, shade + 4)}, ${b}, ${alpha})`);
+          grad.addColorStop(0.55, `rgba(${shade}, ${Math.min(255, shade + 3)}, ${b}, ${alpha * 0.55})`);
+          grad.addColorStop(1, `rgba(${shade}, ${shade}, ${b}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Bright sunlit cauliflower highlight core near upper center
+        const hiGrad = ctx.createRadialGradient(s * 0.48, s * 0.42, 6, s * 0.5, s * 0.46, 68);
+        hiGrad.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+        hiGrad.addColorStop(0.6, 'rgba(248, 251, 255, 0.16)');
+        hiGrad.addColorStop(1, 'rgba(240, 246, 255, 0)');
+        ctx.fillStyle = hiGrad;
+        ctx.fillRect(0, 0, s, s);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      _buildSkyWorld() {
+        this.skyGroup = new THREE.Group();
+        this.skyGroup.visible = false;
+        this.scene.add(this.skyGroup);
+
+        this.skyUniforms = {
+          topColor: { value: new THREE.Color(0x4671a0) },
+          midColor: { value: new THREE.Color(0x1f67a8) },
+          horizonColor: { value: new THREE.Color(0x3f80bd) }
+        };
+        const skyDome = new THREE.Mesh(
+          new THREE.SphereGeometry(220, 32, 20),
+          new THREE.ShaderMaterial({
+            side: THREE.BackSide, depthWrite: false, uniforms: this.skyUniforms,
+            vertexShader: `varying vec3 vW; void main(){ vW=(modelMatrix*vec4(position,1.0)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.0); }`,
+            fragmentShader: `uniform vec3 topColor,midColor,horizonColor; varying vec3 vW; void main(){ float h=normalize(vW).y; vec3 c=mix(horizonColor,midColor,smoothstep(-0.12,0.22,h)); c=mix(c,topColor,smoothstep(0.22,0.75,h)); gl_FragColor=vec4(c,1.0); }`
+          })
+        );
+        this.skyGroup.add(skyDome);
+        this.skyGroup.add(new THREE.HemisphereLight(0xeef7ff, 0x4573a1, 1.15));
+        const sun = new THREE.DirectionalLight(0xfff4db, 2.0); sun.position.set(28, 48, 25);
+        this.skyGroup.add(sun);
+
+        // Distant misty azure mountain ridges below the clouds (matching reference vista)
+        this.mountainMeshes = [];
+        const ridgeSpecs = [
+          { z: -98, yBase: -16, amp: 9.5, freq: 0.045, col: 0x205a92 },
+          { z: -76, yBase: -18, amp: 7.5, freq: 0.062, col: 0x2c6ca3 }
+        ];
+        ridgeSpecs.forEach((spec, idx) => {
+          const geo = new THREE.PlaneGeometry(280, 46, 90, 14);
+          const pos = geo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const vx = pos.getX(i);
+            const vy = pos.getY(i);
+            const t = (vy + 23) / 46; // 0 at bottom, 1 at top ridge
+            const ridge = Math.sin(vx * spec.freq + idx * 1.8) * spec.amp
+                        + Math.cos(vx * spec.freq * 2.3 - idx) * (spec.amp * 0.42)
+                        + Math.sin(vx * 0.17) * 1.8;
+            pos.setY(i, spec.yBase + vy * 0.35 + t * ridge);
+            pos.setZ(i, Math.sin(vx * 0.03) * 6);
+          }
+          geo.computeVertexNormals();
+          const mat = new THREE.MeshStandardMaterial({
+            color: spec.col, roughness: 0.96, metalness: 0.02, transparent: true, opacity: 0.92
+          });
+          const m = new THREE.Mesh(geo, mat);
+          m.position.z = spec.z;
+          this.skyGroup.add(m);
+          this.mountainMeshes.push({ mesh: m, dayColor: new THREE.Color(spec.col), sunsetColor: new THREE.Color(idx === 0 ? 0x3b2d4e : 0x523959) });
+        });
+
+        // Layered Billowing Cumulus Cloud Banks using soft procedural puff sprites (9 shared materials)
+        const puffTexs = [0, 1, 2].map(v => this._createCloudPuffTexture(v));
+        this.clouds = [];
+        this.cloudMaterials = [];
+        const tierPools = { top: [], mid: [], base: [] };
+
+        for (const tier of ['top', 'mid', 'base']) {
+          const dayCol = tier === 'top' ? 0xffffff : (tier === 'mid' ? 0xf2f6fc : 0xa6bedb);
+          const sunCol = tier === 'top' ? 0xffe6c7 : (tier === 'mid' ? 0xf5baa2 : 0x8f6f8a);
+          const op = tier === 'top' ? 0.92 : (tier === 'mid' ? 0.82 : 0.68);
+          for (const tex of puffTexs) {
+            const mat = new THREE.SpriteMaterial({ map: tex, color: dayCol, transparent: true, opacity: op, depthWrite: false });
+            this.cloudMaterials.push({ mat, day: new THREE.Color(dayCol), sunset: new THREE.Color(sunCol) });
+            tierPools[tier].push(mat);
+          }
+        }
+        const pickPuffMat = (tier) => {
+          const arr = tierPools[tier];
+          return arr[Math.floor(Math.random() * arr.length)];
+        };
+
+        // Two primary layered cloud belts + scattered low cumulus wisps
+        const bankConfigs = [
+          // Upper-mid broad billowing cloud deck (like upper band in photo)
+          ...Array.from({ length: 10 }, (_, i) => ({
+            x: (i - 4.5) * 16 + (Math.random() - 0.5) * 5,
+            y: 16 + Math.random() * 5.5,
+            z: -42 - Math.random() * 28,
+            width: 14 + Math.random() * 8,
+            height: 6.5 + Math.random() * 3.5,
+            puffs: 18,
+            speed: 0.45 + Math.random() * 0.45
+          })),
+          // Lower-mid cumulus band floating above the blue mountains
+          ...Array.from({ length: 9 }, (_, i) => ({
+            x: (i - 4) * 18 + (Math.random() - 0.5) * 6,
+            y: 3.5 + Math.random() * 4.5,
+            z: -36 - Math.random() * 24,
+            width: 15 + Math.random() * 9,
+            height: 5.5 + Math.random() * 3.0,
+            puffs: 16,
+            speed: 0.65 + Math.random() * 0.55
+          })),
+          // Small foreground/valley wispy puffs
+          ...Array.from({ length: 8 }, (_, i) => ({
+            x: (i - 3.5) * 17 + (Math.random() - 0.5) * 8,
+            y: -3.5 + Math.random() * 4.0,
+            z: -28 - Math.random() * 22,
+            width: 5.5 + Math.random() * 4.0,
+            height: 2.8 + Math.random() * 1.5,
+            puffs: 6,
+            speed: 0.85 + Math.random() * 0.6
+          }))
+        ];
+
+        for (const cfg of bankConfigs) {
+          const cg = new THREE.Group();
+          for (let j = 0; j < cfg.puffs; j++) {
+            const u = (j / Math.max(1, cfg.puffs - 1)) - 0.5;
+            // Cauliflower dome profile: taller near center, flatter base
+            const dome = Math.cos(u * Math.PI * 0.85);
+            const px = u * cfg.width + (Math.random() - 0.5) * 2.4;
+            const isBase = j % 3 === 0;
+            const py = isBase
+              ? -cfg.height * 0.25 + (Math.random() - 0.5) * 1.2
+              : dome * cfg.height * 0.55 + (Math.random() - 0.3) * 1.8;
+            const pz = (Math.random() - 0.5) * 3.2;
+
+            const tier = py > cfg.height * 0.18 ? 'top' : (py > -cfg.height * 0.1 ? 'mid' : 'base');
+            const sp = new THREE.Sprite(pickPuffMat(tier));
+            const baseScale = (4.5 + Math.random() * 4.2) * (cfg.width / 15);
+            sp.position.set(px, py, pz);
+            sp.scale.set(baseScale * (1.15 + Math.random() * 0.35), baseScale * (0.72 + Math.random() * 0.28), 1);
+            cg.add(sp);
+          }
+          cg.position.set(cfg.x, cfg.y, cfg.z);
+          this.skyGroup.add(cg);
+          this.clouds.push({ mesh: cg, speed: cfg.speed });
+        }
+
+        this.mistPlane = new THREE.Mesh(
+          new THREE.CircleGeometry(200, 48),
+          new THREE.MeshBasicMaterial({ color: 0x25639c, transparent: true, opacity: 0.5 })
+        );
+        this.mistPlane.rotation.x = -Math.PI / 2; this.mistPlane.position.y = -20;
+        this.skyGroup.add(this.mistPlane);
+
+        this.skyKiteLayer = new THREE.Group();
+        this.skyGroup.add(this.skyKiteLayer);
+      }
+
+      _rebuildSkyKites(highlightNewIndex = -1) {
+        while (this.skyKiteLayer.children.length) this.skyKiteLayer.remove(this.skyKiteLayer.children[0]);
+        this.skyKites = []; this.skyHitMap.clear();
+        const all = [...PRESET_VISITOR_KITES, ...loadUserKites()];
+        document.getElementById('sky-kite-count').textContent = `${all.length}`;
+
+        all.forEach((data, idx) => {
+          const tex = getSkyTextureForEntry(data);
+          const kite = new WauBulan3D(tex, true);
+          kite.group.scale.setScalar(0.95);
+          if (data.orn) {
+            kite.ornamentParts.busur.visible = Boolean(data.orn.busur);
+            kite.ornamentParts.crown.visible = Boolean(data.orn.crown);
+            kite.ornamentParts.tassels.visible = Boolean(data.orn.tassels);
+          }
+
+          const col = idx % 5, row = Math.floor(idx / 5);
+          const bx = (col - 2) * 5.8 + (row % 2 === 1 ? 2.4 : 0) + Math.sin(idx * 2.3) * 1.1;
+          const by = 6.2 + row * 4.2 + Math.cos(idx * 1.7) * 1.2;
+          const bz = -6.0 - row * 6.5 - (col % 2) * 2.2;
+
+          const holder = new THREE.Group();
+          holder.position.set(bx, by, bz); holder.rotation.set(-0.28, bx * -0.025, 0);
+          holder.add(kite.group);
+          this.skyKiteLayer.add(holder);
+
+          const entry = { idx, data, kite, holder, basePos: new THREE.Vector3(bx, by, bz), phase: idx * 1.35 };
+          this.skyKites.push(entry);
+          kite.hitTargets.forEach(m => this.skyHitMap.set(m, entry));
+
+          if (idx === highlightNewIndex) {
+            holder.position.set(0, -1.5, 4.5); holder.scale.setScalar(1.15);
+            tween(holder.position, { x: bx, y: by, z: bz }, 1.85);
+            tween(holder.scale, { x: 1, y: 1, z: 1 }, 1.85);
+            setTimeout(() => this._selectSkyKite(entry), 1150);
+          }
+        });
+      }
+
+      _applySkyMoodColors(dur = 0.8) {
+        const isDay = this.skyMood === 'day';
+        if (isDay) {
+          tween(this.bgColor, { r: 0.24, g: 0.48, b: 0.72 }, dur);
+          tween(this.scene.fog.color, { r: 0.28, g: 0.52, b: 0.76 }, dur);
+          tween(this.skyUniforms.topColor.value, { r: 0.27, g: 0.44, b: 0.63 }, dur);
+          tween(this.skyUniforms.midColor.value, { r: 0.12, g: 0.40, b: 0.66 }, dur);
+          tween(this.skyUniforms.horizonColor.value, { r: 0.25, g: 0.50, b: 0.74 }, dur);
+          this.mistPlane.material.color.setHex(0x25639c);
+        } else {
+          tween(this.bgColor, { r: 0.88, g: 0.54, b: 0.44 }, dur);
+          tween(this.scene.fog.color, { r: 0.94, g: 0.68, b: 0.52 }, dur);
+          tween(this.skyUniforms.topColor.value, { r: 0.24, g: 0.24, b: 0.48 }, dur);
+          tween(this.skyUniforms.midColor.value, { r: 0.84, g: 0.45, b: 0.42 }, dur);
+          tween(this.skyUniforms.horizonColor.value, { r: 1.0, g: 0.82, b: 0.56 }, dur);
+          this.mistPlane.material.color.setHex(0x6e4a5e);
+        }
+
+        if (this.cloudMaterials) {
+          for (const cm of this.cloudMaterials) {
+            const target = isDay ? cm.day : cm.sunset;
+            tween(cm.mat.color, { r: target.r, g: target.g, b: target.b }, dur);
+          }
+        }
+        if (this.mountainMeshes) {
+          for (const mm of this.mountainMeshes) {
+            const target = isDay ? mm.dayColor : mm.sunsetColor;
+            tween(mm.mesh.material.color, { r: target.r, g: target.g, b: target.b }, dur);
+          }
+        }
+      }
+
+      t(key, vars = null) {
+        const dict = I18N[this.lang] || I18N.zh;
+        let str = dict[key] !== undefined ? dict[key] : (I18N.zh[key] ?? '');
+        if (vars && typeof str === 'string') {
+          Object.entries(vars).forEach(([k, v]) => { str = str.replace(`{${k}}`, v); });
+        }
+        return str;
+      }
+
+      _updateHeaderSubtitle() {
+        let key = 'subMuseum';
+        if (this.activeScene === 'museum') key = this.isInspectZoomed ? 'subInspect' : 'subMuseum';
+        else if (this.activeScene === 'workshop') key = this.wsPhase === 'frame' ? 'subFrame' : 'subDesign';
+        else if (this.activeScene === 'sky') key = 'subSky';
+        document.getElementById('header-subtitle').textContent = this.t(key);
+      }
+
+      setLanguage(lang) {
+        this.lang = I18N[lang] ? lang : 'zh';
+        try { localStorage.setItem(LANG_STORAGE_KEY, this.lang); } catch {}
+        document.documentElement.lang = this.lang === 'zh' ? 'zh-CN' : this.lang;
+        const dict = I18N[this.lang];
+        document.querySelectorAll('.lang-pill').forEach(b => b.classList.toggle('active', b.dataset.lang === this.lang));
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          const k = el.dataset.i18nPh;
+          if (dict[k] !== undefined) el.placeholder = dict[k];
+        });
+        document.getElementById('museum-history-body').innerHTML = dict.historyBodyHtml;
+
+        document.getElementById('btn-toggle-mirror').textContent = this.paintMirror ? dict.mirrorOn : dict.mirrorOff;
+        document.getElementById('toggle-orn-busur').textContent = `${dict.ornBusur}: ${this.ornEnabled.busur ? dict.ornOn : dict.ornOff}`;
+        document.getElementById('toggle-orn-crown').textContent = `${dict.ornCrown}: ${this.ornEnabled.crown ? dict.ornOn : dict.ornOff}`;
+        document.getElementById('toggle-orn-tassels').textContent = `${dict.ornTassels}: ${this.ornEnabled.tassels ? dict.ornOn : dict.ornOff}`;
+        document.getElementById('btn-sky-mode-toggle').textContent = this.skyMood === 'day' ? dict.skyToggleSunset : dict.skyToggleDay;
+
+        const count = this.skyKites.length || (PRESET_VISITOR_KITES.length + loadUserKites().length);
+        document.getElementById('sky-count-badge').innerHTML = `${dict.skyCountPrefix}<strong id="sky-kite-count" style="color:var(--gold-bright);">${count}</strong>${dict.skyCountSuffix}`;
+
+        this._syncFrameUI();
+        this._updateHeaderSubtitle();
+        if (this.selectedSkyIndex >= 0 && this.skyKites[this.selectedSkyIndex] && document.getElementById('sky-blessing-card').classList.contains('visible')) {
+          this._renderSkyCard(this.skyKites[this.selectedSkyIndex].data);
+        }
+      }
+
+      _renderSkyCard(d) {
+        const dict = I18N[this.lang] || I18N.zh;
+        const nat = d.nationality || d.city || dict.unknownNat;
+        const schemeName = dict.schemeNames[d.scheme] || dict.defaultSchemeName;
+        document.getElementById('card-id-badge').textContent = this.t(d.isUser ? 'cardIdMine' : 'cardIdNum', { id: d.id });
+        document.getElementById('card-creator').textContent = d.creator;
+        document.getElementById('card-meta').textContent = this.t('cardMeta', { nat, scheme: schemeName });
+        document.getElementById('card-wish').textContent = `“${d.wish}”`;
+      }
+
+      _selectSkyKite(entry) {
+        this.selectedSkyIndex = entry.idx;
+        this._renderSkyCard(entry.data);
+        document.getElementById('sky-blessing-card').classList.add('visible');
+
+        const p = entry.holder.position;
+        tween(this.controls.target, { x: p.x, y: p.y, z: p.z }, 0.8);
+        tween(this.camera.position, { x: p.x * 0.75, y: p.y - 0.6, z: p.z + 7.2 }, 0.8);
+      }
+
+      /* ---------------- SCENE SWITCHING ---------------- */
+      switchScene(sceneName, immediate = false, justLaunched = false) {
+        this.activeScene = sceneName;
+        this.isInspectZoomed = false;
+        this.activePiece = null;
+        this.isDraggingPiece = false;
+        this.isPaintingOnKite = false;
+        this.controls.enabled = true;
+
+        document.getElementById('hover-tooltip').classList.remove('visible');
+        document.getElementById('sky-blessing-card').classList.remove('visible');
+        document.getElementById('launch-modal').classList.remove('open');
+        document.getElementById('museum-history-card').classList.toggle('visible', sceneName === 'museum' && this.historyOpen);
+        document.body.classList.toggle('sky-theme', sceneName === 'sky');
+
+        document.querySelectorAll('.nav-pill').forEach(p => p.classList.toggle('active', p.dataset.scene === sceneName));
+        document.getElementById('panel-museum').classList.toggle('active', sceneName === 'museum');
+        document.getElementById('panel-workshop').classList.toggle('active', sceneName === 'workshop');
+        document.getElementById('panel-sky').classList.toggle('active', sceneName === 'sky');
+
+        const dur = immediate ? 0.01 : 0.9;
+
+        if (sceneName === 'museum') {
+          this.indoorGroup.visible = true; this.skyGroup.visible = false;
+          this.pedestalGroup.visible = true; this.workbenchGroup.visible = false;
+
+          this.heroWau.setAllVisible(true);
+          if (!this.hasCustomUserDesign) {
+            this.heroTex.applyScheme('plum');
+            this.heroTex.paintTraditionalPreset();
+          }
+          this.heroWau.ornamentParts.busur.visible = this.ornEnabled.busur;
+          this.heroWau.ornamentParts.crown.visible = this.ornEnabled.crown;
+          this.heroWau.ornamentParts.tassels.visible = this.ornEnabled.tassels;
+
+          tween(this.bgColor, { r: 0.129, g: 0.118, b: 0.106 }, dur);
+          tween(this.scene.fog.color, { r: 0.129, g: 0.118, b: 0.106 }, dur);
+          tween(this.scene.fog, { density: 0.034 }, dur);
+
+          tween(this.heroHolder.position, { x: 0, y: 2.74, z: 0.08 }, dur);
+          tween(this.heroHolder.rotation, { x: -0.22, z: 0 }, dur);
+          tween(this.camera.position, { x: 0, y: 3.15, z: 7.2 }, dur);
+          tween(this.controls.target, { x: 0, y: 2.55, z: 0 }, dur);
+
+          this.controls.screenSpacePanning = false;
+          this.controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+          this.controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+          this.controls.minDistance = 2.6; this.controls.maxDistance = 11; this.controls.maxPolarAngle = Math.PI * 0.49;
+          document.getElementById('btn-zoom-inspect').style.display = 'inline-flex';
+          document.getElementById('btn-zoom-reset').style.display = 'none';
+          this._updateHeaderSubtitle();
+        } else if (sceneName === 'workshop') {
+          this.indoorGroup.visible = true; this.skyGroup.visible = false;
+          this.pedestalGroup.visible = false; this.workbenchGroup.visible = true;
+
+          tween(this.bgColor, { r: 0.11, g: 0.095, b: 0.085 }, dur);
+          tween(this.scene.fog.color, { r: 0.11, g: 0.095, b: 0.085 }, dur);
+          tween(this.scene.fog, { density: 0.038 }, dur);
+
+          tween(this.heroHolder.position, { x: 0, y: 1.06, z: -0.35 }, dur);
+          tween(this.heroHolder.rotation, { x: -Math.PI / 2, y: 0, z: 0 }, dur);
+          tween(this.camera.position, { x: 0, y: 5.3, z: 4.55 }, dur);
+          tween(this.controls.target, { x: 0, y: 1.0, z: 0.35 }, dur);
+
+          this.controls.screenSpacePanning = false;
+          this.controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+          this.controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+          this.controls.minDistance = 2.6; this.controls.maxDistance = 8.5; this.controls.maxPolarAngle = Math.PI * 0.44;
+          this._enterFramePhase();
+        } else if (sceneName === 'sky') {
+          this.indoorGroup.visible = false; this.skyGroup.visible = true;
+          this._applySkyMoodColors(dur);
+          tween(this.scene.fog, { density: 0.008 }, dur);
+
+          if (justLaunched) {
+            const total = PRESET_VISITOR_KITES.length + loadUserKites().length;
+            this._rebuildSkyKites(total - 1);
+          } else {
+            this._rebuildSkyKites(-1);
+          }
+
+          tween(this.camera.position, { x: 0, y: 8.5, z: 16.5 }, dur);
+          tween(this.controls.target, { x: 0, y: 9.0, z: -8.0 }, dur);
+          // Left-drag / single-finger drag pans up/down/left/right across the sky!
+          this.controls.screenSpacePanning = true;
+          this.controls.panSpeed = 1.25;
+          this.controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+          this.controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+          this.controls.minDistance = 4; this.controls.maxDistance = 36; this.controls.maxPolarAngle = Math.PI * 0.58;
+          this._updateHeaderSubtitle();
+        }
+      }
+
+      _toggleInspectZoom(zoomIn) {
+        this.isInspectZoomed = zoomIn;
+        document.getElementById('btn-zoom-inspect').style.display = zoomIn ? 'none' : 'inline-flex';
+        document.getElementById('btn-zoom-reset').style.display = zoomIn ? 'inline-flex' : 'none';
+        if (zoomIn) {
+          tween(this.heroHolder.rotation, { x: -0.15, y: 0, z: 0 }, 0.7);
+          tween(this.camera.position, { x: 0.2, y: 2.85, z: 4.1 }, 0.85);
+          tween(this.controls.target, { x: 0, y: 2.68, z: 0.06 }, 0.85);
+        } else {
+          tween(this.heroHolder.rotation, { x: -0.22, z: 0 }, 0.7);
+          tween(this.camera.position, { x: 0, y: 3.15, z: 7.2 }, 0.85);
+          tween(this.controls.target, { x: 0, y: 2.55, z: 0 }, 0.85);
+        }
+        this._updateHeaderSubtitle();
+      }
+
+      /* ---------------- INTERACTION ---------------- */
+      _updatePointer(e) {
+        const rect = this.renderer.domElement.getBoundingClientRect();
+        this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      }
+
+      _bindEvents() {
+        this._onResize = () => {
+          this.camera.aspect = window.innerWidth / window.innerHeight;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+        };
+        window.addEventListener('resize', this._onResize);
+
+        let downPos = { x: 0, y: 0 };
+        const tip = document.getElementById('hover-tooltip');
+        const planeHit = new THREE.Vector3();
+
+        this._onPointerMove = (e) => {
+          this._updatePointer(e);
+
+          if (this.activeScene === 'museum' && !this.isInspectZoomed) {
+            this.raycaster.setFromCamera(this.pointer, this.camera);
+            const hit = this.raycaster.intersectObjects(this.heroWau.hitTargets, false).length > 0;
+            this.renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
+            if (hit) {
+              tip.innerHTML = this.t('tipMuseum');
+              tip.style.left = `${e.clientX}px`; tip.style.top = `${e.clientY}px`; tip.classList.add('visible');
+            } else tip.classList.remove('visible');
+          } else if (this.activeScene === 'workshop') {
+            this.raycaster.setFromCamera(this.pointer, this.camera);
+
+            if (this.wsPhase === 'frame') {
+              if (this.isDraggingPiece && this.activePiece) {
+                if (this.raycaster.ray.intersectPlane(this.dragPlane, planeHit)) {
+                  this.activePiece.mesh.position.set(THREE.MathUtils.clamp(planeHit.x, -3.4, 3.4), 1.34, THREE.MathUtils.clamp(planeHit.z, -2.0, 2.5));
+                  const d = Math.hypot(planeHit.x - this.activePiece.targetWorld.x, planeHit.z - this.activePiece.targetWorld.z);
+                  this.activePiece.slotObj.ring.scale.setScalar(d < 1.35 ? 1.45 : 1.0);
+                }
+                tip.classList.remove('visible');
+                this.renderer.domElement.style.cursor = 'grabbing';
+              } else {
+                const hits = this.raycaster.intersectObjects(this.trayMeshes, false);
+                if (hits.length > 0) {
+                  const piece = this.trayItemMap.get(hits[0].object);
+                  this.renderer.domElement.style.cursor = 'grab';
+                  const dict = I18N[this.lang] || I18N.zh;
+                  tip.innerHTML = this.t('tipTrayPick', { label: dict.frameLabels[piece.id] || piece.label });
+                  tip.style.left = `${e.clientX}px`; tip.style.top = `${e.clientY}px`; tip.classList.add('visible');
+                } else {
+                  this.renderer.domElement.style.cursor = this.activePiece ? 'crosshair' : 'grab';
+                  tip.classList.remove('visible');
+                }
+              }
+            } else if (this.wsPhase === 'design') {
+              if (this.isPaintingOnKite && this.designTab === 'paint') {
+                const hits = this.raycaster.intersectObjects(this.heroWau.hitTargets, false);
+                if (hits.length > 0 && hits[0].uv) {
+                  const uv = hits[0].uv;
+                  if (this.paintTool === 'freehand') {
+                    if (this.lastPaintUV) {
+                      this.heroTex.paintFreehandLine(this.lastPaintUV.x, this.lastPaintUV.y, uv.x, uv.y, this.paintInk, this.paintMirror);
+                    }
+                    this.lastPaintUV = uv.clone();
+                  } else if (!this.lastPaintUV || Math.hypot(uv.x - this.lastPaintUV.x, uv.y - this.lastPaintUV.y) > 0.085) {
+                    this.heroTex.paintAtUV(uv.x, uv.y, this.paintTool, this.paintInk, this.paintMirror, 0.88);
+                    this._spawnSparks(hits[0].point);
+                    sfx.brush();
+                    this.lastPaintUV = uv.clone();
+                  }
+                }
+              } else if (this.designTab === 'paint') {
+                const overKite = this.raycaster.intersectObjects(this.heroWau.hitTargets, false).length > 0;
+                this.renderer.domElement.style.cursor = overKite ? 'crosshair' : 'grab';
+              } else {
+                this.renderer.domElement.style.cursor = 'grab';
+              }
+              tip.classList.remove('visible');
+            }
+          } else if (this.activeScene === 'sky') {
+            this.raycaster.setFromCamera(this.pointer, this.camera);
+            const hits = this.raycaster.intersectObjects(this.skyKites.flatMap(k => k.kite.hitTargets), false);
+            const next = hits.length > 0 ? this.skyHitMap.get(hits[0].object) : null;
+            if (this.hoveredSkyEntry && this.hoveredSkyEntry !== next) this.hoveredSkyEntry.kite.setHighlight(false);
+            this.hoveredSkyEntry = next;
+            if (next) {
+              next.kite.setHighlight(true);
+              this.renderer.domElement.style.cursor = 'pointer';
+              const nat = next.data.nationality || next.data.city || this.t('unknownNat');
+              tip.innerHTML = `#${next.data.id} ${next.data.creator}<small>${this.t('tipSkyHover', { nat })}</small>`;
+              tip.style.left = `${e.clientX}px`; tip.style.top = `${e.clientY}px`; tip.classList.add('visible');
+            } else {
+              this.renderer.domElement.style.cursor = 'grab';
+              tip.classList.remove('visible');
+            }
+          }
+        };
+
+        this._onPointerDown = (e) => {
+          downPos = { x: e.clientX, y: e.clientY };
+          if (this.activeScene !== 'workshop') return;
+
+          this._updatePointer(e);
+          this.raycaster.setFromCamera(this.pointer, this.camera);
+
+          if (this.wsPhase === 'frame') {
+            const hits = this.raycaster.intersectObjects(this.trayMeshes, false);
+            if (hits.length > 0) {
+              const piece = this.trayItemMap.get(hits[0].object);
+              if (piece) {
+                if (this.activePiece && this.activePiece !== piece) {
+                  tween(this.activePiece.mesh.position, { x: this.activePiece.homePos.x, y: this.activePiece.homePos.y, z: this.activePiece.homePos.z }, 0.25);
+                }
+                this.activePiece = piece; this.isDraggingPiece = true; this.controls.enabled = false;
+                piece.mesh.position.y = 1.34; sfx.pick(); this._syncFrameUI();
+                return;
+              }
+            }
+            if (this.activePiece && this.raycaster.ray.intersectPlane(this.dragPlane, planeHit)) {
+              const d = Math.hypot(planeHit.x - this.activePiece.targetWorld.x, planeHit.z - this.activePiece.targetWorld.z);
+              if (d < 1.55) this._placeFramePiece(this.activePiece);
+            }
+          } else if (this.wsPhase === 'design' && this.designTab === 'paint') {
+            const hits = this.raycaster.intersectObjects(this.heroWau.hitTargets, false);
+            if (hits.length > 0 && hits[0].uv) {
+              this.controls.enabled = false;
+              this.isPaintingOnKite = true;
+              const uv = hits[0].uv;
+              this.lastPaintUV = uv.clone();
+              this.heroTex.paintAtUV(uv.x, uv.y, this.paintTool, this.paintInk, this.paintMirror, 0.9);
+              this._spawnSparks(hits[0].point);
+              sfx.brush();
+            }
+          }
+        };
+
+        this._onPointerUp = (e) => {
+          this.isSlidingZoom = false;
+          const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+
+          if (this.activeScene === 'workshop') {
+            this.controls.enabled = true;
+            this.isPaintingOnKite = false;
+            this.lastPaintUV = null;
+
+            if (this.wsPhase === 'frame' && this.isDraggingPiece && this.activePiece) {
+              this.isDraggingPiece = false;
+              const p = this.activePiece;
+              const dropDist = Math.hypot(p.mesh.position.x - p.targetWorld.x, p.mesh.position.z - p.targetWorld.z);
+              if (dropDist < 1.45) {
+                this._placeFramePiece(p);
+              } else if (dist < 8) {
+                p.mesh.position.set(p.homePos.x, 1.32, p.homePos.z);
+                this._syncFrameUI();
+              } else {
+                tween(p.mesh.position, { x: p.homePos.x, y: p.homePos.y, z: p.homePos.z }, 0.35);
+                this.activePiece = null; this._syncFrameUI();
+              }
+            }
+            return;
+          }
+
+          if (dist >= 6) return;
+          this._updatePointer(e);
+          this.raycaster.setFromCamera(this.pointer, this.camera);
+
+          if (this.activeScene === 'museum' && !this.isInspectZoomed) {
+            if (this.raycaster.intersectObjects(this.heroWau.hitTargets, false).length > 0) {
+              tip.classList.remove('visible');
+              this._toggleInspectZoom(true);
+            }
+          } else if (this.activeScene === 'sky') {
+            const hits = this.raycaster.intersectObjects(this.skyKites.flatMap(k => k.kite.hitTargets), false);
+            if (hits.length > 0) {
+              const entry = this.skyHitMap.get(hits[0].object);
+              if (entry) this._selectSkyKite(entry);
+            }
+          }
+        };
+
+        const dom = this.renderer.domElement;
+        dom.addEventListener('pointermove', this._onPointerMove);
+        dom.addEventListener('pointerdown', this._onPointerDown);
+        window.addEventListener('pointerup', this._onPointerUp);
+
+        this._onKeyDown = (e) => {
+          if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+          this.skyKeys[e.code] = true;
+        };
+        this._onKeyUp = (e) => {
+          this.skyKeys[e.code] = false;
+        };
+        window.addEventListener('keydown', this._onKeyDown);
+        window.addEventListener('keyup', this._onKeyUp);
+
+        // Sky on-screen directional pad
+        const padMap = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] };
+        document.querySelectorAll('[data-pan]').forEach(btn => {
+          const [px, py] = padMap[btn.dataset.pan];
+          btn.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            this.skyPadDir = { x: px, y: py };
+            btn.classList.add('active');
+          });
+          const clearPad = () => {
+            this.skyPadDir = { x: 0, y: 0 };
+            btn.classList.remove('active');
+          };
+          btn.addEventListener('pointerup', clearPad);
+          btn.addEventListener('pointerleave', clearPad);
+        });
+        document.getElementById('btn-sky-recenter').addEventListener('click', () => {
+          tween(this.camera.position, { x: 0, y: 8.5, z: 16.5 }, 0.75);
+          tween(this.controls.target, { x: 0, y: 9.0, z: -8.0 }, 0.75);
+        });
+
+        // Sky Zoom Touchbar (- / slider / +)
+        const applyZoomRatio = (ratio01) => {
+          const r = THREE.MathUtils.clamp(ratio01, 0, 1);
+          const targetDist = THREE.MathUtils.lerp(36, 4.5, r);
+          const dir = new THREE.Vector3().subVectors(this.camera.position, this.controls.target);
+          if (dir.lengthSq() < 0.0001) dir.set(0, 0, 1);
+          dir.normalize().multiplyScalar(targetDist);
+          this.camera.position.copy(this.controls.target).add(dir);
+        };
+
+        const zoomSlider = document.getElementById('sky-zoom-slider');
+        zoomSlider.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.isSlidingZoom = true; });
+        zoomSlider.addEventListener('input', (e) => {
+          applyZoomRatio(Number(e.target.value) / 100);
+        });
+        document.getElementById('btn-sky-zoom-in').addEventListener('click', () => {
+          const next = Math.min(100, Number(zoomSlider.value) + 12);
+          zoomSlider.value = String(next);
+          applyZoomRatio(next / 100);
+        });
+        document.getElementById('btn-sky-zoom-out').addEventListener('click', () => {
+          const next = Math.max(0, Number(zoomSlider.value) - 12);
+          zoomSlider.value = String(next);
+          applyZoomRatio(next / 100);
+        });
+
+        // Top nav & Language switcher
+        document.querySelectorAll('.nav-pill').forEach(b => b.addEventListener('click', () => this.switchScene(b.dataset.scene)));
+        document.querySelectorAll('.lang-pill').forEach(b => b.addEventListener('click', () => {
+          this.setLanguage(b.dataset.lang);
+          sfx.pick();
+        }));
+
+        // Scene 1
+        const syncHistoryCard = () => {
+          document.getElementById('museum-history-card').classList.toggle('visible', this.activeScene === 'museum' && this.historyOpen);
+          document.getElementById('btn-museum-history').classList.toggle('active', this.historyOpen);
+        };
+        document.getElementById('btn-museum-history').addEventListener('click', () => {
+          this.historyOpen = !this.historyOpen;
+          syncHistoryCard();
+        });
+        document.getElementById('btn-close-history').addEventListener('click', () => {
+          this.historyOpen = false;
+          syncHistoryCard();
+        });
+        document.getElementById('btn-zoom-inspect').addEventListener('click', () => this._toggleInspectZoom(true));
+        document.getElementById('btn-zoom-reset').addEventListener('click', () => this._toggleInspectZoom(false));
+        document.getElementById('btn-go-workshop').addEventListener('click', () => this.switchScene('workshop'));
+
+        // Scene 2 Frame & Free Design
+        document.getElementById('btn-ws-back-museum').addEventListener('click', () => this.switchScene('museum'));
+        document.getElementById('btn-ws-skip-frame').addEventListener('click', () => {
+          FRAME_ITEMS.forEach(it => this.placedFrameIds.add(it.id));
+          this._enterFreeDesignPhase();
+        });
+        document.getElementById('btn-design-rebuild-frame').addEventListener('click', () => this._enterFramePhase());
+        document.getElementById('btn-design-back-museum').addEventListener('click', () => this.switchScene('museum'));
+
+        document.querySelectorAll('[data-design-tab]').forEach(b => {
+          b.addEventListener('click', () => this._setDesignTab(b.dataset.designTab));
+        });
+
+        // Paint Tools & Inks
+        document.querySelectorAll('#brush-tools [data-tool]').forEach(b => {
+          b.addEventListener('click', () => {
+            document.querySelectorAll('#brush-tools [data-tool]').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            this.paintTool = b.dataset.tool;
+          });
+        });
+        document.querySelectorAll('.ink-dot').forEach(d => {
+          d.addEventListener('click', () => {
+            document.querySelectorAll('.ink-dot').forEach(x => x.classList.remove('active'));
+            d.classList.add('active');
+            this.paintInk = d.dataset.ink;
+          });
+        });
+        document.getElementById('btn-toggle-mirror').addEventListener('click', (e) => {
+          this.paintMirror = !this.paintMirror;
+          e.currentTarget.classList.toggle('active', this.paintMirror);
+          e.currentTarget.textContent = this.t(this.paintMirror ? 'mirrorOn' : 'mirrorOff');
+        });
+        document.getElementById('btn-preset-art').addEventListener('click', () => {
+          this.heroTex.paintTraditionalPreset();
+          sfx.stepDone();
+        });
+        document.getElementById('btn-clear-art').addEventListener('click', () => {
+          this.heroTex.clearArt();
+          sfx.pick();
+        });
+
+        // Color Pickers & Schemes
+        document.querySelectorAll('#scheme-options [data-scheme]').forEach(b => {
+          b.addEventListener('click', () => {
+            document.querySelectorAll('#scheme-options [data-scheme]').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            const key = b.dataset.scheme;
+            this.heroTex.applyScheme(key);
+            this.heroWau._buildModularOrnaments();
+            this.heroWau.ornamentParts.busur.visible = this.ornEnabled.busur;
+            this.heroWau.ornamentParts.crown.visible = this.ornEnabled.crown;
+            this.heroWau.ornamentParts.tassels.visible = this.ornEnabled.tassels;
+
+            const pal = COLOR_SCHEMES[key];
+            document.getElementById('picker-upper-color').value = pal.upper;
+            document.getElementById('picker-crescent-color').value = pal.crescent;
+            document.getElementById('picker-rim-color').value = pal.rim;
+            sfx.pick();
+          });
+        });
+        document.getElementById('picker-upper-color').addEventListener('input', e => this.heroTex.setCustomColors({ upper: e.target.value }));
+        document.getElementById('picker-crescent-color').addEventListener('input', e => this.heroTex.setCustomColors({ crescent: e.target.value }));
+        document.getElementById('picker-rim-color').addEventListener('input', e => this.heroTex.setCustomColors({ rim: e.target.value }));
+
+        // Ornament toggles
+        const bindOrn = (btnId, key, labelKey) => {
+          document.getElementById(btnId).addEventListener('click', e => {
+            this.ornEnabled[key] = !this.ornEnabled[key];
+            this.heroWau.ornamentParts[key].visible = this.ornEnabled[key];
+            e.currentTarget.classList.toggle('active', this.ornEnabled[key]);
+            e.currentTarget.textContent = `${this.t(labelKey)}: ${this.t(this.ornEnabled[key] ? 'ornOn' : 'ornOff')}`;
+            sfx.pick();
+          });
+        };
+        bindOrn('toggle-orn-busur', 'busur', 'ornBusur');
+        bindOrn('toggle-orn-crown', 'crown', 'ornCrown');
+        bindOrn('toggle-orn-tassels', 'tassels', 'ornTassels');
+
+        // Finish Buttons & Pre-Flight Name + Nationality Registration Modal
+        document.getElementById('btn-finish-pedestal').addEventListener('click', () => this.switchScene('museum'));
+
+        const openLaunchModal = () => {
+          document.getElementById('modal-creator').value = document.getElementById('input-creator').value.trim();
+          document.getElementById('modal-nationality').value = document.getElementById('input-nationality').value.trim();
+          document.getElementById('modal-wish').value = document.getElementById('input-wish').value.trim();
+          document.getElementById('launch-error').textContent = '';
+          document.querySelectorAll('#modal-nat-chips .nat-chip').forEach(c => {
+            c.classList.toggle('active', c.dataset.nat === document.getElementById('modal-nationality').value);
+          });
+          document.getElementById('launch-modal').classList.add('open');
+          document.getElementById('modal-creator').focus();
+        };
+
+        document.getElementById('btn-finish-fly').addEventListener('click', openLaunchModal);
+        document.getElementById('btn-modal-cancel').addEventListener('click', () => {
+          document.getElementById('launch-modal').classList.remove('open');
+        });
+        document.querySelectorAll('#modal-nat-chips .nat-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            document.querySelectorAll('#modal-nat-chips .nat-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            const cleanLabel = chip.textContent.replace(/^[\u{1F1E6}-\u{1F1FF}]{2}\s*/u, '').trim();
+            document.getElementById('modal-nationality').value = cleanLabel || chip.dataset.nat;
+            document.getElementById('launch-error').textContent = '';
+          });
+        });
+        document.getElementById('btn-modal-confirm').addEventListener('click', () => {
+          const creator = document.getElementById('modal-creator').value.trim();
+          const nationality = document.getElementById('modal-nationality').value.trim();
+          const wish = document.getElementById('modal-wish').value.trim() || this.t('defaultWish');
+
+          if (!creator || !nationality) {
+            document.getElementById('launch-error').textContent = this.t(!creator ? 'errNoCreator' : 'errNoNat');
+            return;
+          }
+
+          // Sync back to Tab 3 fields too
+          document.getElementById('input-creator').value = creator;
+          document.getElementById('input-nationality').value = nationality;
+          document.getElementById('input-wish').value = wish;
+          document.getElementById('launch-modal').classList.remove('open');
+
+          const idNum = String(PRESET_VISITOR_KITES.length + loadUserKites().length + 1).padStart(3, '0');
+          saveUserKite({
+            id: idNum,
+            creator,
+            nationality,
+            scheme: this.heroTex.schemeKey,
+            wish,
+            isUser: true,
+            orn: { ...this.ornEnabled },
+            customDataUrl: this.heroTex.exportDataUrl()
+          });
+          this.switchScene('sky', false, true);
+        });
+
+        // Scene 3
+        document.getElementById('btn-close-blessing').addEventListener('click', () => document.getElementById('sky-blessing-card').classList.remove('visible'));
+        document.getElementById('btn-next-sky-kite').addEventListener('click', () => {
+          if (!this.skyKites.length) return;
+          this._selectSkyKite(this.skyKites[(this.selectedSkyIndex + 1) % this.skyKites.length]);
+        });
+        document.getElementById('btn-sky-mode-toggle').addEventListener('click', (e) => {
+          this.skyMood = this.skyMood === 'day' ? 'sunset' : 'day';
+          e.currentTarget.textContent = this.t(this.skyMood === 'day' ? 'skyToggleSunset' : 'skyToggleDay');
+          this._applySkyMoodColors(0.95);
+        });
+        document.getElementById('btn-sky-make-mine').addEventListener('click', () => this.switchScene('workshop'));
+      }
+
+      _animate() {
+        this._rafId = requestAnimationFrame(() => this._animate());
+        const dt = Math.min(this.clock.getDelta(), 0.05);
+        this.elapsed += dt;
+
+        if (this.activeScene === 'museum') {
+          if (!this.isInspectZoomed) this.heroHolder.rotation.y += dt * 0.28;
+          this.heroWau.animateOrnaments(this.elapsed, 0.7);
+        } else if (this.activeScene === 'workshop') {
+          this.heroWau.animateOrnaments(this.elapsed, 0.5);
+          if (this.wsPhase === 'frame') {
+            this.slotMarkers.forEach((s, idx) => {
+              if (!s.grp.visible) return;
+              const isTarget = this.activePiece && this.activePiece.id === s.id;
+              const pulse = isTarget ? (1.25 + Math.sin(this.elapsed * 8) * 0.2) : (1.0 + Math.sin(this.elapsed * 4 + idx) * 0.1);
+              if (!this.isDraggingPiece || !isTarget) s.ring.scale.setScalar(pulse);
+            });
+          }
+          if (this.sparkLife > 0) {
+            this.sparkLife = Math.max(0, this.sparkLife - dt * 1.8);
+            this.sparks.material.opacity = this.sparkLife;
+            const pos = this.sparks.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+              pos.setXYZ(i, pos.getX(i) + this.sparkVels[i].x * dt, pos.getY(i) + this.sparkVels[i].y * dt, pos.getZ(i) + this.sparkVels[i].z * dt);
+              this.sparkVels[i].y -= dt * 3.5;
+            }
+            pos.needsUpdate = true;
+          }
+        } else if (this.activeScene === 'sky') {
+          // Smooth keyboard (WASD / Arrow keys) & on-screen D-pad panning up/down/left/right
+          let px = this.skyPadDir.x;
+          let py = this.skyPadDir.y;
+          if (this.skyKeys['ArrowLeft'] || this.skyKeys['KeyA']) px -= 1;
+          if (this.skyKeys['ArrowRight'] || this.skyKeys['KeyD']) px += 1;
+          if (this.skyKeys['ArrowUp'] || this.skyKeys['KeyW']) py += 1;
+          if (this.skyKeys['ArrowDown'] || this.skyKeys['KeyS']) py -= 1;
+
+          if (px !== 0 || py !== 0) {
+            const speed = 15 * dt;
+            const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0);
+            const up = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1);
+            const move = new THREE.Vector3()
+              .addScaledVector(right, px * speed)
+              .addScaledVector(up, py * speed);
+            this.camera.position.add(move);
+            this.controls.target.add(move);
+          }
+
+          // Clamp sky pan bounds so camera always stays around the sky kite wall
+          const prevTx = this.controls.target.x;
+          const prevTy = this.controls.target.y;
+          const clampedTx = THREE.MathUtils.clamp(prevTx, -26, 26);
+          const clampedTy = THREE.MathUtils.clamp(prevTy, 2, 26);
+          if (clampedTx !== prevTx || clampedTy !== prevTy) {
+            this.camera.position.x += (clampedTx - prevTx);
+            this.camera.position.y += (clampedTy - prevTy);
+            this.controls.target.x = clampedTx;
+            this.controls.target.y = clampedTy;
+          }
+
+          for (const k of this.skyKites) {
+            const ph = k.phase;
+            k.holder.position.y = k.basePos.y + Math.sin(this.elapsed * 1.15 + ph) * 0.35;
+            k.holder.position.x = k.basePos.x + Math.cos(this.elapsed * 0.75 + ph) * 0.22;
+            k.holder.rotation.z = Math.sin(this.elapsed * 1.1 + ph) * 0.08;
+            k.holder.rotation.y = (k.basePos.x * -0.025) + Math.sin(this.elapsed * 0.6 + ph) * 0.07;
+            k.kite.animateOrnaments(this.elapsed + ph, 1.35);
+          }
+          for (const c of this.clouds) {
+            c.mesh.position.x += c.speed * dt;
+            if (c.mesh.position.x > 85) c.mesh.position.x = -85;
+          }
+
+          if (!this.isSlidingZoom) {
+            const dist = this.camera.position.distanceTo(this.controls.target);
+            const pct = Math.round(THREE.MathUtils.clamp((36 - dist) / (36 - 4.5), 0, 1) * 100);
+            document.getElementById('sky-zoom-slider').value = String(pct);
+          }
+        }
+
+        this.controls.update();
+        this.renderer.render(this.scene, this.camera);
+      }
+
+      dispose() {
+        cancelAnimationFrame(this._rafId);
+        window.removeEventListener('resize', this._onResize);
+        window.removeEventListener('pointerup', this._onPointerUp);
+        window.removeEventListener('keydown', this._onKeyDown);
+        window.removeEventListener('keyup', this._onKeyUp);
+        this.renderer.domElement.removeEventListener('pointermove', this._onPointerMove);
+        this.renderer.domElement.removeEventListener('pointerdown', this._onPointerDown);
+        this.controls.dispose();
+        this.renderer.dispose();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const app = new WauMuseumApp();
+      window.addEventListener('beforeunload', () => app.dispose());
+    });
+  </script>
+</body>
+</html>

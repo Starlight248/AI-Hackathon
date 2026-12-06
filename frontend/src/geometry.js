@@ -58,6 +58,10 @@ export function slopedBeam(out, [x1,y1,z], [x2,y2], thickness, depth, color) {
 
 export function panel(out, [x,y,z], width, height, facing = 0) {
   const w=width/2, h=height/2;
+  if (facing === 'positiveZ') {
+    quad(out,[x+w,y-h,z],[x-w,y-h,z],[x-w,y+h,z],[x+w,y+h,z],[0,0,1],palette.white);
+    return;
+  }
   const points = facing === 0
     ? [[x-w,y-h,z],[x+w,y-h,z],[x+w,y+h,z],[x-w,y+h,z]]
     : [[x,y-h,z+facing*w],[x,y-h,z-facing*w],[x,y+h,z-facing*w],[x,y+h,z+facing*w]];

@@ -1,49 +1,74 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="步行探索第一间 HeritageVerse 3D 展室。">
-  <title>HeritageVerse · 3D 博物馆</title>
+  <meta name="description" content="Explore Malaysian cultural heritage in the HeritageVerse 3D museum.">
+  <title>HeritageVerse · 3D Museum</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/src/museum.js"></script>
 </head>
 <body>
   <main id="museum">
-    <canvas id="scene" tabindex="0" aria-label="Muzium Negara 第一人称 3D 博物馆。WASD 移动，方向键转动视角，E 互动。"></canvas>
+    <canvas id="scene" tabindex="0" aria-label="National Museum, a first-person 3D museum. Use W, A, S, and D to move, the arrow keys to look around, and E to interact."></canvas>
     <header class="hud">
       <div class="identity">
         <h1>Heritage<span>Verse</span></h1>
-        <p>马来西亚文化数字博物馆</p>
+        <p>Malaysian Cultural Heritage Museum</p>
       </div>
-      <div id="location" class="location">博物馆正门</div>
-      <button id="reset" type="button" class="hud-button">返回入口</button>
+      <div id="location-badge" class="location"><span id="location">Museum Entrance</span></div>
+      <div class="hud-actions">
+        <a class="hud-button" href="/">Back to Map</a>
+        <button id="reset" type="button" class="hud-button">Return to Entrance</button>
+      </div>
     </header>
     <span class="reticle" aria-hidden="true"></span>
-    <section id="notice" class="notice" aria-label="当前操作">
-      <p id="message" role="status">上台阶后向左走，左侧是可进入的正门。</p>
-      <button id="interact" class="action" type="button" hidden><kbd>E</kbd><span id="action-label">打开大门</span></button>
+    <section id="notice" class="notice" aria-label="Current action">
+      <p id="message" role="status">Go up the steps and turn left to reach the main entrance.</p>
+      <button id="interact" class="action" type="button" hidden><kbd>E</kbd><span id="action-label">Open Main Door</span></button>
     </section>
-    <nav class="touch" aria-label="移动控制">
-      <button data-move="KeyW" type="button" aria-label="前进">▲</button>
-      <button data-move="KeyA" type="button" aria-label="左移">◀</button>
-      <button data-move="KeyS" type="button" aria-label="后退">▼</button>
-      <button data-move="KeyD" type="button" aria-label="右移">▶</button>
+    <nav class="touch" aria-label="Movement controls">
+      <button data-move="KeyW" type="button" aria-label="Move forward">▲</button>
+      <button data-move="KeyA" type="button" aria-label="Move left">◀</button>
+      <button data-move="KeyS" type="button" aria-label="Move backward">▼</button>
+      <button data-move="KeyD" type="button" aria-label="Move right">▶</button>
     </nav>
     <footer class="controls">
-      <span class="desktop-tip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <span class="divider"></span> 按住 <kbd>Shift</kbd> 跑步 <span class="divider"></span> 鼠标拖动或方向键转视角 <span class="divider"></span> <kbd>E</kbd> 互动</span>
-      <span class="touch-tip">拖动画面转视角</span>
+      <span class="desktop-tip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move <span class="divider"></span> Hold <kbd>Shift</kbd> to run <span class="divider"></span> Drag or use arrow keys to look <span class="divider"></span> <kbd>E</kbd> Interact</span>
+      <span class="touch-tip">Swipe to look around</span>
     </footer>
-    <dialog id="exhibit">
-      <form method="dialog"><button type="submit" class="hud-button">关闭展签</button></form>
-      <p id="exhibit-subtitle" class="subtitle"></p>
-      <h2 id="exhibit-title"></h2>
-      <p id="exhibit-text"></p>
+    <button id="bird-chat-toggle" class="hud-button" type="button" aria-controls="bird-chat" aria-expanded="false">Chat with Bird Guide</button>
+    <aside id="bird-chat" aria-labelledby="bird-chat-title" hidden>
+      <header><h2 id="bird-chat-title">Bird Guide</h2><button id="bird-chat-close" class="hud-button" type="button">Close</button></header>
+      <div id="bird-chat-log" role="log" aria-label="Conversation" aria-relevant="additions text">
+        <article><strong>Bird Guide</strong><p>Welcome! Gallery B is on the left. Ask me about the museum or an exhibit as we walk.</p></article>
+      </div>
+      <form id="bird-chat-form">
+        <input id="bird-chat-input" type="text" maxlength="500" placeholder="Ask the Bird Guide…" aria-label="Ask the Bird Guide" required>
+        <button id="bird-chat-send" class="hud-button" type="submit">Send</button>
+      </form>
+    </aside>
+    <dialog id="exhibit" aria-labelledby="exhibit-title">
+      <form method="dialog"><button type="submit" class="hud-button">Close</button></form>
+      <div class="exhibit-content">
+        <section id="exhibit-preview" aria-label="Artifact preview" hidden>
+          <canvas id="exhibit-canvas" aria-label="Three-dimensional view of the Hang Tuah display"></canvas>
+          <p id="exhibit-preview-status" role="status"></p>
+          <button id="exhibit-flip" type="button" class="hud-button" aria-pressed="false" disabled>Flip Artifact</button>
+        </section>
+        <div class="exhibit-description">
+          <p id="exhibit-subtitle" class="subtitle"></p>
+          <h2 id="exhibit-title"></h2>
+          <p id="exhibit-text"></p>
+          <div id="exhibit-story"></div>
+          <a id="exhibit-activity" class="hud-button" target="_blank" rel="noopener noreferrer" hidden>Activity</a>
+        </div>
+      </div>
     </dialog>
     <section id="unavailable" class="unavailable" hidden>
-      <h2>无法进入 3D 场景</h2>
-      <p>此展厅需要支持 WebGL 2 的浏览器。请开启浏览器图形加速后重新载入。</p>
-      <button id="reload" type="button" class="hud-button">重新载入</button>
+      <h2>3D Museum Unavailable</h2>
+      <p>The museum requires WebGL 2. Enable graphics acceleration in your browser, then reload the page.</p>
+      <button id="reload" type="button" class="hud-button">Reload</button>
     </section>
   </main>
 </body>

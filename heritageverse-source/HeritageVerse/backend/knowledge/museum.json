@@ -1,0 +1,468 @@
+{
+  "demoHeritage": [
+    {
+      "id": "wayang",
+      "gallery": "D",
+      "name": "Wayang Kulit",
+      "malay": "Wayang Kulit",
+      "period": "Living heritage",
+      "material": "Carved leather",
+      "prop": "puppet",
+      "color": "#b27746",
+      "theme": "Supplementary display",
+      "description": "Intricately cut leather puppets appear as shadows on a translucent screen. A Tok Dalang moves the figures, voices the characters and cues the ensemble.",
+      "source": "https://www.heritage.gov.my/",
+      "tags": [
+        "wayang",
+        "shadow puppet",
+        "puppet",
+        "tok dalang",
+        "皮影",
+        "皮影戏"
+      ],
+      "zh": "Wayang Kulit 是马来西亚的传统皮影戏。表演者 Tok Dalang 操纵皮制偶，负责配音，并与乐手配合。",
+      "ms": "Wayang kulit menggunakan patung kulit berukir dan cahaya di sebalik kelir. Tok Dalang menggerakkan patung dan menyuarakan watak."
+    },
+    {
+      "id": "gasing",
+      "gallery": "D",
+      "name": "Gasing",
+      "malay": "Gasing",
+      "period": "Living heritage",
+      "material": "Hardwood",
+      "prop": "top",
+      "color": "#a7744e",
+      "theme": "Supplementary display",
+      "description": "The traditional wooden spinning top has been used in games for generations. Some competitions reward the longest spin, while others involve striking another top.",
+      "source": "https://www.heritage.gov.my/",
+      "tags": [
+        "gasing",
+        "spinning top",
+        "top striking",
+        "陀螺"
+      ],
+      "zh": "Gasing 是传统木陀螺。比赛有比谁转得最久的玩法，也有用自己的陀螺撞击对手陀螺的玩法。",
+      "ms": "Gasing ialah permainan tradisional. Gasing uri menilai tempoh putaran, sementara gasing pangkah melibatkan serangan terhadap gasing lawan."
+    },
+    {
+      "id": "wau",
+      "gallery": "D",
+      "name": "Wau Bulan",
+      "malay": "Wau Bulan",
+      "period": "Living heritage",
+      "material": "Bamboo and paper",
+      "prop": "kite",
+      "color": "#8c617c",
+      "theme": "Supplementary display",
+      "description": "The Wau Bulan is named for its crescent-shaped tail. Its bamboo frame supports colourful paper with intricate cut-out motifs.",
+      "source": "https://www.kraftangan.gov.my/",
+      "tags": [
+        "wau",
+        "wau bulan",
+        "moon kite",
+        "kite",
+        "风筝",
+        "月亮风筝"
+      ],
+      "zh": "Wau Bulan 是传统月亮风筝，以新月形的尾翼命名。竹框上覆有彩纸，并饰以镂空花纹。",
+      "ms": "Wau bulan dinamakan sempena ekornya yang berbentuk bulan sabit. Bingkai buluhnya menyokong kertas berwarna dengan corak sobek."
+    }
+  ],
+  "directorySource": "https://www.muziumnegara.gov.my/sites/default/files/2024-01/Direktori%20Muzium.pdf",
+  "exhibits": [
+    {
+      "id": "dong-son-bell",
+      "gallery": "A",
+      "name": "Dong Son Bell",
+      "malay": "Loceng Dong Son",
+      "period": "Circa 150 CE",
+      "material": "Bronze",
+      "prop": "bell",
+      "color": "#8d967e",
+      "description": "This bronze bell, dated by the museum to around 150 CE, belongs to the Dong Son bronze-working tradition of Southeast Asia. Its presence in the Early History gallery provides a starting point for exploring early regional exchange and metalworking.",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-pre-history",
+      "tags": [
+        "dong son",
+        "bell",
+        "loceng",
+        "bronze casting",
+        "东山",
+        "青铜钟",
+        "铜钟",
+        "铜铃"
+      ],
+      "zh": "东山铜钟陈列于 A 馆。博物馆将它定年在公元约 150 年，它反映了东南亚东山文化的青铜铸造传统，也有助于理解当时的区域交流。",
+      "ms": "Loceng gangsa Dong Son dipamerkan di Galeri A. Muzium menganggarkan tarikhnya sekitar tahun 150 Masihi. Loceng ini menunjukkan tradisi pembuatan gangsa dan hubungan serantau di Asia Tenggara."
+    },
+    {
+      "id": "perak-man",
+      "gallery": "A",
+      "name": "Perak Man",
+      "malay": "Manusia Perak",
+      "period": "10,000–11,000 years ago",
+      "material": "Skeleton replica",
+      "prop": "skeleton",
+      "color": "#aa937a",
+      "description": "The exhibit is a replica of a human skeleton found in Gunung Runtuh Cave in Lenggong, Perak. The remains date to about 10,000–11,000 years ago and offer a window into prehistoric life and burial in the region.",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-pre-history",
+      "tags": [
+        "perak man",
+        "manusia perak",
+        "skeleton",
+        "lenggong",
+        "gunung runtuh",
+        "霹雳人",
+        "霹雳古人",
+        "骨骼",
+        "考古"
+      ],
+      "zh": "霹雳人展品是骨骼复制品。原骨骼在霹雳州玲珑的 Gunung Runtuh 洞穴发现，距今约 10,000 至 11,000 年，为了解当地史前生活与埋葬方式提供了线索。",
+      "ms": "Pameran ini ialah replika rangka manusia yang ditemui di Gua Gunung Runtuh, Lenggong, Perak. Usianya sekitar 10,000 hingga 11,000 tahun dan penemuan ini membantu kita memahami kehidupan serta amalan pengebumian prasejarah."
+    },
+    {
+      "id": "neolithic-pottery",
+      "gallery": "A",
+      "name": "Neolithic Pottery",
+      "malay": "Tembikar Neolitik",
+      "period": "Neolithic period",
+      "material": "Fired clay",
+      "prop": "pot",
+      "color": "#af806c",
+      "description": "The museum displays several kinds of Neolithic pottery. Fired-clay vessels give a tangible record of tools and skills used by early communities. This model is a representative vessel inspired by the group of objects on display.",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-pre-history",
+      "tags": [
+        "neolithic",
+        "pottery",
+        "jar",
+        "ceramic",
+        "tembikar",
+        "neolitik",
+        "陶器",
+        "陶罐",
+        "新石器"
+      ],
+      "zh": "A 馆展出多种新石器时代陶器。这些烧制的黏土容器保留了早期社群的制陶技术。眼前的模型是根据这类文物制作的代表性示意。",
+      "ms": "Galeri A mempamerkan beberapa jenis tembikar Neolitik. Bekas daripada tanah liat yang dibakar membantu menunjukkan kemahiran masyarakat awal. Model ini memberikan gambaran tentang jenis bekas yang dipamerkan."
+    },
+    {
+      "id": "avalokiteshvara",
+      "gallery": "B",
+      "name": "Avalokiteshvara",
+      "malay": "Arca Avalokiteshvara",
+      "period": "Early Malay kingdoms",
+      "material": "Sculpture",
+      "prop": "statue",
+      "color": "#aa9982",
+      "description": "This sculpture depicts the Buddhist bodhisattva Avalokiteshvara. The museum identifies it as one of the key objects in Gallery B and records its recognition as a National Heritage Artefact in 2009.",
+      "source": "https://www.muziumnegara.gov.my/en/national-museum-gallery",
+      "tags": [
+        "avalokiteshvara",
+        "bodhisattva",
+        "buddhist",
+        "statue",
+        "arca",
+        "观音",
+        "菩萨",
+        "佛像"
+      ],
+      "zh": "这尊雕像表现的是佛教的观世音菩萨。它是 B 馆的重点展品之一，并于 2009 年被认定为国家遗产文物。",
+      "ms": "Arca ini menggambarkan Avalokiteshvara, seorang bodhisattva dalam tradisi Buddha. Ia merupakan antara pameran utama Galeri B dan diiktiraf sebagai Artifak Warisan Kebangsaan pada tahun 2009."
+    },
+    {
+      "id": "perak-throne",
+      "gallery": "B",
+      "name": "Perak Royal Throne",
+      "malay": "Singgahsana Perak",
+      "period": "Malay sultanates",
+      "material": "Royal display",
+      "prop": "throne",
+      "color": "#a38454",
+      "description": "The Perak Royal Throne display is one of the stops identified in the museum directory. In Gallery B it sits within the wider story of Malay sultanates and the institutions of monarchy.",
+      "source": "https://www.muziumnegara.gov.my/sites/default/files/2024-01/Direktori%20Muzium.pdf",
+      "tags": [
+        "throne",
+        "royal throne",
+        "singgahsana",
+        "sultanate",
+        "霹雳王座",
+        "王座"
+      ],
+      "zh": "官方导览图把霹雳王座列在 B 馆。这个展项让参观者从马来苏丹国的历史了解王室制度。",
+      "ms": "Direktori muzium menyenaraikan Singgahsana Perak di Galeri B. Pameran ini memberikan konteks tentang institusi beraja dalam sejarah kesultanan Melayu."
+    },
+    {
+      "id": "bunga-mas",
+      "gallery": "C",
+      "name": "Bunga Mas",
+      "malay": "Bunga Emas",
+      "period": "Malay–Siam relations",
+      "material": "Golden Flower replica",
+      "prop": "flower",
+      "color": "#c3a164",
+      "description": "The Golden Flower was a ceremonial gift sent by Malay rulers in the northern Malay Peninsula to the king of Siam in Bangkok. A replica is displayed in the Colonial Era gallery, where it illustrates a form of historical diplomacy.",
+      "source": "https://www.muziumnegara.gov.my/en/node/101",
+      "tags": [
+        "bunga mas",
+        "bunga emas",
+        "golden flower",
+        "gold flower",
+        "siam",
+        "金树",
+        "金花",
+        "暹罗"
+      ],
+      "zh": "Bunga Mas 即金花，是马来半岛北部统治者送给曼谷暹罗国王的礼物。C 馆陈列的是复制品，展示了当时处理邦交的一种方式。",
+      "ms": "Bunga Emas merupakan hadiah istiadat daripada pemerintah Melayu di utara Semenanjung kepada raja Siam di Bangkok. Replikanya dipamerkan di Galeri C, sebagai contoh hubungan diplomatik pada masa itu."
+    },
+    {
+      "id": "tin-dredge",
+      "gallery": "C",
+      "name": "Tin Dredge Model",
+      "malay": "Model Kapal Korek",
+      "period": "Colonial era",
+      "material": "Industrial scale model",
+      "prop": "dredge",
+      "color": "#888c97",
+      "description": "The Colonial Era gallery includes a model of a tin dredge, a machine used to excavate and process tin-bearing material. The model helps explain how industrial machinery changed mining during the colonial period.",
+      "source": "https://www.muziumnegara.gov.my/en/node/101",
+      "tags": [
+        "tin dredge",
+        "tin mining",
+        "dredge",
+        "kapal korek",
+        "bijih timah",
+        "采锡",
+        "挖泥船",
+        "锡矿"
+      ],
+      "zh": "C 馆的采锡船模型展示了用机械挖掘和处理含锡物料的方式，也为理解殖民时期采矿业的变化提供了实例。",
+      "ms": "Model kapal korek di Galeri C menunjukkan jentera untuk menggali dan memproses bahan yang mengandungi bijih timah. Ia memberi gambaran tentang perubahan kaedah perlombongan pada zaman kolonial."
+    },
+    {
+      "id": "royal-appointment",
+      "gallery": "D",
+      "name": "Royal Appointment Letter",
+      "malay": "Watikah Pelantikan",
+      "period": "Modern Malaysia",
+      "material": "Historical document",
+      "prop": "document",
+      "color": "#c5ab81",
+      "description": "The official gallery guide identifies the original appointment letter of Malaysia’s 14th Yang di-Pertuan Agong among its exhibits. It is part of the gallery’s account of the modern Malaysian head of state and the royal institution.",
+      "source": "https://www.muziumnegara.gov.my/en/national-museum-gallery",
+      "tags": [
+        "appointment",
+        "letter",
+        "agong",
+        "watikah",
+        "元首",
+        "委任状",
+        "任命书"
+      ],
+      "zh": "官方展馆资料把第 14 任马来西亚最高元首的委任状原件列为 D 馆展品之一，用来介绍现代马来西亚的国家元首与王室制度。",
+      "ms": "Panduan galeri menyenaraikan watikah pelantikan asal Yang di-Pertuan Agong ke-14. Dokumen ini merupakan sebahagian daripada penerangan tentang ketua negara dan institusi diraja Malaysia."
+    }
+  ],
+  "galleries": [
+    {
+      "id": "A",
+      "name": "Early History",
+      "malay": "Sejarah Awal",
+      "floor": 1,
+      "color": "#766696",
+      "theme": "#5b514c",
+      "intro": "From stone tools to bronze casting, this gallery follows the traces left by early communities in Malaysia.",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-pre-history"
+    },
+    {
+      "id": "B",
+      "name": "Malay Kingdoms",
+      "malay": "Kerajaan-Kerajaan Melayu",
+      "floor": 1,
+      "color": "#547568",
+      "theme": "#465c52",
+      "intro": "Follow the rise of the Malay kingdoms and discover the trade and cultural exchange that shaped Melaka.",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-b-malay-kingdoms"
+    },
+    {
+      "id": "C",
+      "name": "Colonial Era",
+      "malay": "Era Kolonial",
+      "floor": 2,
+      "color": "#a26c50",
+      "theme": "#705443",
+      "intro": "Objects from this period help tell the story of foreign rule and its effects on local society and industry.",
+      "source": "https://www.muziumnegara.gov.my/en/node/101"
+    },
+    {
+      "id": "D",
+      "name": "Malaysia Today",
+      "malay": "Malaysia Kini",
+      "floor": 2,
+      "color": "#907747",
+      "theme": "#5a4e60",
+      "intro": "Trace the path to independence and the institutions and communities that shape modern Malaysia.",
+      "source": "https://www.muziumnegara.gov.my/en/national-museum-gallery"
+    }
+  ],
+  "museumSource": "https://www.jmm.gov.my/en/content/national-museum",
+  "topics": [
+    {
+      "id": "museum",
+      "name": "About Muzium Negara",
+      "source": "https://www.jmm.gov.my/en/content/national-museum",
+      "tags": [
+        "muzium negara",
+        "national museum",
+        "museum",
+        "building",
+        "architecture",
+        "open",
+        "opened",
+        "1963",
+        "murals",
+        "location",
+        "address",
+        "where",
+        "博物馆",
+        "国家博物馆",
+        "建筑",
+        "馆址",
+        "位于",
+        "开幕",
+        "成立",
+        "bangunan",
+        "alamat",
+        "perasmian"
+      ],
+      "description": "Muzium Negara is Malaysia’s National Museum on Jalan Damansara in Kuala Lumpur. It officially opened on 31 August 1963. Its architecture draws on Malay palace design, and two Italian glass mosaic murals span its front.",
+      "zh": "马来西亚国家博物馆（Muzium Negara）坐落在吉隆坡 Jalan Damansara，于 1963 年 8 月 31 日正式开幕。建筑参考马来宫殿式样，正面有两幅意大利玻璃马赛克壁画。",
+      "ms": "Muzium Negara terletak di Jalan Damansara, Kuala Lumpur. Ia dirasmikan pada 31 Ogos 1963. Seni binanya mengambil ilham daripada istana Melayu dan bahagian hadapan mempunyai dua mural mozek kaca Itali."
+    },
+    {
+      "id": "layout",
+      "name": "Museum galleries and floors",
+      "source": "https://www.muziumnegara.gov.my/sites/default/files/2024-01/Direktori%20Muzium.pdf",
+      "tags": [
+        "floor",
+        "floors",
+        "galleries",
+        "wings",
+        "layout",
+        "directory",
+        "where do i start",
+        "first floor",
+        "second floor",
+        "tingkat",
+        "galeri",
+        "楼层",
+        "几楼",
+        "展厅",
+        "展馆",
+        "路线"
+      ],
+      "description": "The museum directory puts galleries A (Early History) and B (Malay Kingdoms) on the first floor. Galleries C (Colonial Era) and D (Malaysia Today) are on the second floor. The central hall connects both wings.",
+      "zh": "官方导览图标示 A 馆（早期历史）与 B 馆（马来王国）在第一层，C 馆（殖民时期）与 D 馆（今日马来西亚）在第二层。两翼通过中央大厅相连。",
+      "ms": "Direktori meletakkan Galeri A (Sejarah Awal) dan B (Kerajaan-Kerajaan Melayu) di lantai pertama. Galeri C (Era Kolonial) dan D (Malaysia Kini) berada di lantai kedua. Dewan tengah menghubungkan kedua-dua sayap."
+    },
+    {
+      "id": "melaka",
+      "name": "The Melaka Sultanate",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-b-malay-kingdoms",
+      "tags": [
+        "melaka",
+        "malacca",
+        "port",
+        "trade",
+        "spice trade",
+        "pelabuhan",
+        "perdagangan",
+        "马六甲",
+        "贸易",
+        "港口"
+      ],
+      "description": "Gallery B traces Malay kingdoms around the region, with special attention to the Melaka Sultanate. In the 15th century Melaka became a major international port. It was also a centre for the spread of Islam and learning.",
+      "zh": "B 馆介绍地区内的马来王国，重点之一是马六甲苏丹国。15 世纪，马六甲成为重要的国际港口，也是伊斯兰教和学术传播的中心。",
+      "ms": "Galeri B menumpukan perhatian kepada Kesultanan Melayu Melaka. Pada abad ke-15 Melaka berkembang sebagai pelabuhan perdagangan antarabangsa dan pusat penyebaran Islam serta ilmu."
+    },
+    {
+      "id": "independence",
+      "name": "Independence and Malaysia Day",
+      "source": "https://www.muziumnegara.gov.my/en/national-museum-gallery",
+      "tags": [
+        "independence",
+        "merdeka",
+        "malaysia day",
+        "1957",
+        "1963 formation",
+        "kemerdekaan",
+        "pembentukan malaysia",
+        "独立",
+        "马来西亚日",
+        "马来西亚成立"
+      ],
+      "description": "The Federation of Malaya gained independence on 31 August 1957. Malaysia was formed on 16 September 1963. Gallery D traces the path to independence and the formation of Malaysia.",
+      "zh": "马来亚联合邦于 1957 年 8 月 31 日独立。马来西亚于 1963 年 9 月 16 日成立。D 馆介绍了走向独立及成立马来西亚的历程。",
+      "ms": "Persekutuan Tanah Melayu mencapai kemerdekaan pada 31 Ogos 1957. Malaysia dibentuk pada 16 September 1963. Galeri D menceritakan perjalanan ke arah kemerdekaan dan pembentukan Malaysia."
+    },
+    {
+      "id": "gallery-a",
+      "name": "Early History",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-pre-history",
+      "tags": [
+        "early history",
+        "sejarah awal",
+        "gallery a",
+        "galeri a",
+        "a馆"
+      ],
+      "description": "From stone tools to bronze casting, this gallery follows the traces left by early communities in Malaysia. In this virtual visit you can explore Dong Son Bell, Perak Man, Neolithic Pottery.",
+      "zh": "A 馆 · 早期历史，展品包括东山铜钟、霹雳人和新石器时代陶器。",
+      "ms": "Galeri A · Sejarah Awal. Antara pameran dalam lawatan maya ini: Loceng Dong Son, Manusia Perak, Tembikar Neolitik."
+    },
+    {
+      "id": "gallery-b",
+      "name": "Malay Kingdoms",
+      "source": "https://www.muziumnegara.gov.my/en/gallery-b-malay-kingdoms",
+      "tags": [
+        "malay kingdoms",
+        "kerajaan-kerajaan melayu",
+        "gallery b",
+        "galeri b",
+        "b馆"
+      ],
+      "description": "Follow the rise of the Malay kingdoms and discover the trade and cultural exchange that shaped Melaka. In this virtual visit you can explore Avalokiteshvara, Perak Royal Throne.",
+      "zh": "B 馆 · 马来王国，展品包括观音雕像与霹雳王座。",
+      "ms": "Galeri B · Kerajaan-Kerajaan Melayu. Antara pameran dalam lawatan maya ini: Arca Avalokiteshvara, Singgahsana Perak."
+    },
+    {
+      "id": "gallery-c",
+      "name": "Colonial Era",
+      "source": "https://www.muziumnegara.gov.my/en/node/101",
+      "tags": [
+        "colonial era",
+        "era kolonial",
+        "gallery c",
+        "galeri c",
+        "c馆"
+      ],
+      "description": "Objects from this period help tell the story of foreign rule and its effects on local society and industry. In this virtual visit you can explore Bunga Mas, Tin Dredge Model.",
+      "zh": "C 馆 · 殖民时期，展品包括金花与采锡船模型。",
+      "ms": "Galeri C · Era Kolonial. Antara pameran dalam lawatan maya ini: Bunga Emas, Model Kapal Korek."
+    },
+    {
+      "id": "gallery-d",
+      "name": "Malaysia Today",
+      "source": "https://www.muziumnegara.gov.my/en/national-museum-gallery",
+      "tags": [
+        "malaysia today",
+        "malaysia kini",
+        "gallery d",
+        "galeri d",
+        "d馆"
+      ],
+      "description": "Trace the path to independence and the institutions and communities that shape modern Malaysia. In this virtual visit you can explore Royal Appointment Letter.",
+      "zh": "D 馆 · 今日马来西亚，展品包括最高元首委任状。",
+      "ms": "Galeri D · Malaysia Kini. Antara pameran dalam lawatan maya ini: Watikah Pelantikan."
+    }
+  ]
+}

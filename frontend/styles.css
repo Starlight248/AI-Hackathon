@@ -31,6 +31,9 @@ button { cursor: pointer; font: inherit; }
 .location { padding: 9px 14px; font-size: .875rem; white-space: nowrap; border-radius: 4px; }
 .hud-button { justify-self: end; pointer-events: auto; padding: 8px 13px; min-height: 40px; color: #fff0d5; border-radius: 4px; }
 .hud-button:hover { background: #3b3226; }
+.hud-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+a.hud-button { text-decoration: none; }
+#exhibit-activity { display: inline-flex; align-items: center; margin-top: 8px; }
 .reticle { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border: 1px solid #fff6e4; border-radius: 50%; background: #231a1099; box-shadow: 0 1px 3px #0009; transform: translate(-50%, -50%); pointer-events: none; }
 .notice {
   position: absolute;
@@ -60,13 +63,42 @@ dialog form { display: flex; justify-content: end; }
 dialog h2 { margin-block: 4px 12px; font: 2.5rem Georgia, serif; }
 dialog p { line-height: 1.75; }
 dialog .subtitle { margin-bottom: 2px; }
+dialog.has-preview { width: min(820px, calc(100% - 32px)); }
+.has-preview .exhibit-content { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+#exhibit-canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid #927959; border-radius: 4px; background: #141f1b; }
+#exhibit-flip { margin-top: 10px; }
+#exhibit-preview-status:empty { display: none; }
+#exhibit-preview-status { margin-block: 8px 0; font-size: .875rem; }
+.exhibit-description { overflow-wrap: anywhere; }
+#exhibit-text:empty, #exhibit-story:empty { display: none; }
+#exhibit-story h3 { margin: 18px 0 4px; font-size: 1rem; }
+#exhibit-story p { margin: 0 0 5px; }
+.source-links { margin: 4px 0 9px; padding-inline-start: 1.15rem; font-size: .85rem; }
+.source-links a { color: #ffce8e; }
+#bird-chat, #bird-chat-toggle { position: absolute; z-index: 2; right: 16px; bottom: 72px; }
+#bird-chat { width: min(320px, calc(100% - 32px)); max-height: min(430px, 57dvh); display: flex; flex-direction: column; padding: 12px; background: #19241f; border: 1px solid #927959; border-radius: 6px; }
+#bird-chat header, #bird-chat-form { display: flex; align-items: center; gap: 8px; }
+#bird-chat header { justify-content: space-between; }
+#bird-chat-title { margin: 0; font: 1.25rem Georgia, serif; }
+#bird-chat-log { overflow: auto; overscroll-behavior: contain; min-height: 0; margin-block: 9px; padding: 4px 3px; font-size: .9rem; }
+#bird-chat-log article + article { margin-top: 13px; }
+#bird-chat-log article p { margin: 3px 0; line-height: 1.45; overflow-wrap: anywhere; }
+#bird-chat-input { flex: 1; min-width: 0; min-height: 40px; border-radius: 4px; border: 1px solid #927959; background: #111914; color: inherit; font: inherit; padding: 5px 7px; }
+.museum-welcome { min-height: 100dvh; display: grid; align-items: end; background: linear-gradient(0deg, #0d1412e6, transparent 75%), url('/assets/muzium-negara-entrance.webp') center/cover; }
+.museum-welcome main { margin: clamp(24px, 8vw, 100px); }
+.museum-welcome h1 { font: clamp(2.2rem, 7vw, 5rem) Georgia, serif; }
 .unavailable { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
 .unavailable p { line-height: 1.75; }
 @media (max-width: 660px) {
+  .has-preview .exhibit-content { grid-template-columns: 1fr; }
   .hud { grid-template-columns: 1fr auto; }
   .hud .location { grid-row: 2; justify-self: start; }
   .controls { max-width: calc(100% - 24px); }
   .desktop-tip { white-space: normal; flex-wrap: wrap; justify-content: center; }
+}
+@media (min-width: 661px) {
+  .has-preview .exhibit-description { max-height: 62vh; overflow: auto; padding-inline-end: 8px; }
+  #museum:has(#bird-chat:not([hidden])) .notice { left: calc((100% - 336px) / 2); max-width: calc(100% - 370px); }
 }
 @media (pointer: coarse) {
   .desktop-tip { display: none; }

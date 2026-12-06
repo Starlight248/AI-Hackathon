@@ -1,17 +1,20 @@
 import sceneConfig from '../scene-config.json' with { type: 'json' };
+import { galleryExhibits } from './gallery-exhibits.js';
+import { pedestalPositions, pedestalTop } from './pedestals.js';
 
 export const areaMultiplier = 4.5;
 export const buildingHeightScale = sceneConfig.building.heightScale;
 export const entrance = {
   z: 14, floor: 1.68, halfDoor: 1.63,
   bays: [
-    { id: 'entrance', x: -4.6, title: 'Pintu Utama', subtitle: 'Entrance' },
-    { id: 'tickets', x: 0, title: 'Kaunter Tiket', subtitle: 'Tickets' },
-    { id: 'closed', x: 4.6, title: 'Ditutup', subtitle: 'Closed' },
+    { id: 'entrance', x: -4.6, title: 'Main Entrance' },
+    { id: 'tickets', x: 0, title: 'Ticket Counter' },
+    { id: 'closed', x: 4.6, title: 'Closed' },
   ],
 };
 export const lobby = { halfWidth: sceneConfig.lobby.width / 2, height: 10.2, start: entrance.z, upperRise: 4.95, upperWalkway: 2 };
 lobby.end = lobby.start + sceneConfig.lobby.depth;
+export const lobbyGuide = { x: -2.1, z: lobby.start + 4.7, size: 1.35, reach: 3.2 };
 const galleryCenter = (lobby.start + lobby.end) / 2;
 export const galleryDimensions = {
   width: sceneConfig.gallery.width, halfDepth: sceneConfig.gallery.depth / 2,
@@ -21,19 +24,7 @@ const galleryPortalOffset = galleryDimensions.halfDepth * .7;
 
 const galleryPlans = [
   { id: 'A', side: 1, level: 1, open: false },
-  {
-    id: 'B', side: -1, level: 1, open: true, title: '风筝与陀螺', signTitle: 'Kite & Spinning Top',
-    exhibits: [
-      {
-        id: 'wau', widthFraction: .28, offsetZ: -4.4, size: 2.3, title: 'Wau Bulan', subtitle: '月亮风筝',
-        text: '月亮风筝得名于下缘的新月形尾翼。看看竹骨撑起的翼面，以及两侧互相呼应的剪纸纹样。',
-      },
-      {
-        id: 'gasing', widthFraction: .68, offsetZ: 4.4, size: 2.1, title: 'Gasing', subtitle: '马来陀螺',
-        text: '玩家把绳索缠在陀螺上，抛出时拉开，让陀螺持续旋转。展台上的模型也保留了发射用的绳索。',
-      },
-    ],
-  },
+  { id: 'B', side: -1, level: 1, open: true },
   { id: 'C', side: -1, level: 2, open: false },
   { id: 'D', side: 1, level: 2, open: false },
 ];
@@ -49,14 +40,24 @@ export const galleries = galleryPlans.map(plan => ({
     { id: plan.id + '-entrance', role: 'entrance', z: galleryCenter - galleryPortalOffset },
     { id: plan.id + '-exit', role: 'exit', z: galleryCenter + galleryPortalOffset },
   ],
-  exhibits: (plan.exhibits ?? []).map(exhibit => ({
-    ...exhibit,
-    x: plan.side * (lobby.halfWidth + galleryDimensions.width * exhibit.widthFraction),
-    z: galleryCenter + exhibit.offsetZ,
-    height: entrance.floor + 1.06,
-    rotation: -plan.side * Math.PI / 2,
-  })),
-}));
+})).map(gallery => {
+  if (gallery.id !== 'B') return { ...gallery, pedestals: [], exhibits: [] };
+  const inner = gallery.side * lobby.halfWidth;
+  const outside = gallery.side * (lobby.halfWidth + galleryDimensions.width);
+  const pedestals = pedestalPositions(gallery, inner, outside);
+  const exhibits = galleryExhibits.map(exhibit => {
+    const { x, z, facing } = pedestals[exhibit.pedestal - 1];
+    const rotation = facing === -1 ? Math.PI / 2 : facing === 0 ? Math.PI : 0;
+    const scale = exhibit.scale ?? 1;
+    const floorFootprint = exhibit.floorFootprint?.map(dimension => dimension * scale);
+    return {
+      ...exhibit, x: exhibit.centerX ?? x, z: z + (exhibit.offsetZ ?? 0), rotation,
+      size: exhibit.size * scale, floorFootprint,
+      height: gallery.floor + (floorFootprint ? 0 : pedestalTop),
+    };
+  });
+  return { ...gallery, pedestals, exhibits };
+});
 
 export const exhibits = galleries.filter(gallery => gallery.open).flatMap(gallery => gallery.exhibits);
 const groundGalleries = galleries.filter(gallery => gallery.level === 1);
