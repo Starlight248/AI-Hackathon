@@ -61,9 +61,13 @@
           <h2 id="exhibit-title"></h2>
           <p id="exhibit-text"></p>
           <div id="exhibit-story"></div>
-          <a id="exhibit-activity" class="hud-button" target="_blank" rel="noopener noreferrer" hidden>Activity</a>
+          <a id="exhibit-activity" class="hud-button" hidden>Activity</a>
         </div>
       </div>
+    </dialog>
+    <dialog id="activity" aria-label="Exhibit activity">
+      <form method="dialog"><button type="submit" class="hud-button">Back</button></form>
+      <iframe id="activity-frame" title="Exhibit activity" allow="autoplay; fullscreen"></iframe>
     </dialog>
     <section id="unavailable" class="unavailable" hidden>
       <h2>3D Museum Unavailable</h2>

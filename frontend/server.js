@@ -20,6 +20,9 @@ const activities = new Map(Object.values(exhibitActivities).flatMap(({ page }) =
   const file = new URL('../HeritageVerse-3-Exhibits/' + page, import.meta.url);
   return [['/activities/' + page, file], ['/HeritageVerse-3-Exhibits/' + page, file]];
 }));
+const activityBack = new URL('../HeritageVerse-3-Exhibits/activity-back.js', import.meta.url);
+activities.set('/HeritageVerse-3-Exhibits/activity-back.js', activityBack);
+activities.set('/activities/activity-back.js', activityBack);
 const files = new Set(museumFiles.map(path => '/' + path));
 const mime = {
   '.html': 'text/html; charset=utf-8',

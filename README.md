@@ -25,7 +25,7 @@ npm --prefix frontend run dev
 - 进入大厅后，Bird 会跟随玩家经过已开放的动线。走近按 **E** 或点 **Chat with Bird Guide** 可打开聊天，回答来自根目录的 `muzium_knowledge base` 和项目自带展品资料。
 - 一楼左侧是 **Gallery B**，右侧是 **Gallery A**。两间展厅都设有前入口和后出口。Gallery B 从大厅前门按 **E** 进入，在展厅内按 **E** 打开后门并返回大厅。Gallery A 暂未开放。
 - Gallery B 有 11 个展位和 15 件展品。05 号展示五件陶器，10 号的 Hang Tuah 展柜与 11 号的 Perak Royal Throne 直接落地。铭牌显示展品英文名称，08 号保留编号。将 `frontend/src/pedestals.js` 中的 `SHOW_PEDESTAL_LABELS` 改为 `false` 并刷新页面，即可隐藏铭牌。
-- 01、05、08 号展签里的 **Activity** 会在新标签页打开 Makara、Turiang 和 Wayang Kulit 活动。05 号的五件陶器共用同一个 Turiang 活动。
+- 01、05、08 号展签里的 **Activity** 分别打开 Makara、Turiang 和 Wayang Kulit 活动。点 **Back** 可回到打开活动前的展签或地图介绍页。05 号的五件陶器共用同一个 Turiang 活动。
 - 大厅后部的双跑楼梯连接二楼平台，二楼的 **Gallery C** 和 **Gallery D** 暂未开放，楼梯口有 **Coming soon** 围挡。
 
 ### 3D 场景模块与接口

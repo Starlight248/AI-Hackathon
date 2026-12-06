@@ -18,6 +18,8 @@ const action = byId('interact');
 const actionLabel = byId('action-label');
 const exhibitDialog = byId('exhibit');
 const activityLink = byId('exhibit-activity');
+const activityDialog = byId('activity');
+const activityFrame = byId('activity-frame');
 const previewPanel = byId('exhibit-preview');
 const showArtifactPreview = createExhibitPreview(byId('exhibit-canvas'), byId('exhibit-flip'), byId('exhibit-preview-status'));
 const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
@@ -82,7 +84,7 @@ function readExhibit(exhibit) {
   const activity = exhibitActivities[exhibit.pedestal];
   if (activity) {
     activityLink.href = new URL('../../HeritageVerse-3-Exhibits/' + activity.page, import.meta.url).href;
-    activityLink.setAttribute('aria-label', `Activity: ${activity.title} (opens in a new tab)`);
+    activityLink.setAttribute('aria-label', `Activity: ${activity.title}`);
     activityLink.hidden = false;
   }
   if (!isHangTuah) return;
@@ -210,12 +212,22 @@ function updateHud(modelErrors) {
 }
 
 function attachControls() {
-  activityLink.addEventListener('click', () => {
+  activityLink.addEventListener('click', event => {
     try {
       if (!localStorage.getItem('heritageverse-language')) localStorage.setItem('heritageverse-language', 'en');
     } catch {
       // The standalone activity can still open when browser storage is unavailable.
     }
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const url = new URL(activityLink.href);
+    url.searchParams.set('embedded', '1');
+    activityFrame.src = url.href;
+    activityDialog.showModal();
+  });
+  activityDialog.addEventListener('close', () => {
+    activityFrame.removeAttribute('src');
+    activityLink.focus({ preventScroll: true });
   });
   window.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || exhibitDialog.open || event.target.closest?.('#bird-chat, #bird-chat-toggle')) return;
