@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>马来传统风筝博物馆 · 自由设计 Wau Bulan 与共创天空展厅</title>
+  <script defer src="../../HeritageVerse-3-Exhibits/activity-back.js" data-container=".museum-header"></script>
   <style>
     :root {
       --glass-bg: rgba(20, 18, 16, 0.74);
@@ -842,8 +843,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "../../Bird/vendor/three/three.module.js",
+        "three/addons/": "../../Bird/vendor/three/addons/"
       }
     }
   </script>
@@ -1962,8 +1963,8 @@
         this.historyOpen = true;
         this.isSlidingZoom = false;
         let savedLang = 'zh';
-        try { savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'zh'; } catch {}
-        this.lang = I18N[savedLang] ? savedLang : 'zh';
+        try { savedLang = localStorage.getItem(LANG_STORAGE_KEY) || localStorage.getItem('heritageverse-language'); } catch {}
+        this.lang = I18N[savedLang] ? savedLang : 'en';
 
         this._buildIndoorScene();
         this._buildHeroWau();

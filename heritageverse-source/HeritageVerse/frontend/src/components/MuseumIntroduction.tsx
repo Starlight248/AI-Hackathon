@@ -37,9 +37,10 @@ const copy = {
 } satisfies Record<Language, { back: string; visit: string; activities: string; language: string; photo: string; description: string }>;
 
 const activities = [
-  { file: 'heritageverse-makara.html', label: { ms: 'Makara', en: 'Makara', 'zh-Hans': '摩竭' } },
-  { file: 'heritageverse-turiang.html', label: { ms: 'Kapal Karam Turiang', en: 'Turiang Shipwreck', 'zh-Hans': '吐良号沉船' } },
-  { file: 'heritageverse-shadow-play.html', label: { ms: 'Wayang Kulit Kelantan', en: 'Kelantan Shadow Puppetry', 'zh-Hans': '吉兰丹皮影戏' } },
+  { file: 'HeritageVerse-3-Exhibits/heritageverse-makara.html', label: { ms: 'Makara', en: 'Makara', 'zh-Hans': '摩竭' } },
+  { file: 'wau/wau/main.html', label: { ms: 'Bengkel Wau Bulan', en: 'Wau Bulan Workshop', 'zh-Hans': '月亮风筝工作坊' } },
+  { file: 'HeritageVerse-3-Exhibits/heritageverse-turiang.html', label: { ms: 'Kapal Karam Turiang', en: 'Turiang Shipwreck', 'zh-Hans': '吐良号沉船' } },
+  { file: 'HeritageVerse-3-Exhibits/heritageverse-shadow-play.html', label: { ms: 'Wayang Kulit Kelantan', en: 'Kelantan Shadow Puppetry', 'zh-Hans': '吉兰丹皮影戏' } },
 ];
 
 const languageStorageKey = 'heritageverse-museum-language';
@@ -127,7 +128,7 @@ export default function MuseumIntroduction({ active, playingVisit, onBack, onVis
         {text.visit}
       </button>
       {pages && <nav className="museum-introduction-activities" aria-label={text.activities}>
-        {activities.map(({ file, label }) => <a key={file} href={`${import.meta.env.BASE_URL}HeritageVerse-3-Exhibits/${file}`} onClick={setActivityLanguage}>
+        {activities.map(({ file, label }) => <a key={file} href={`${import.meta.env.BASE_URL}${file}`} onClick={setActivityLanguage}>
           {label[language]}
         </a>)}
       </nav>}

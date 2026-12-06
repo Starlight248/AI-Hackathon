@@ -1,9 +1,14 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { museumFiles, museumModels } from './museum-files.js';
+import { activityFiles, museumFiles, museumModels } from './museum-files.js';
 import { prepareExhibit } from './src/exhibit-mesh.js';
 
 const pages = new URL('../heritageverse-source/HeritageVerse/frontend/dist/pages/', import.meta.url);
 const destination = new URL('museum/', pages);
+await Promise.all(activityFiles.map(async path => {
+  const file = new URL(path, pages);
+  await mkdir(new URL('.', file), { recursive: true });
+  await copyFile(new URL('../' + path, import.meta.url), file);
+}));
 await Promise.all(['src/', 'exhibits/'].map(path => mkdir(new URL(path, destination), { recursive: true })));
 await Promise.all(museumFiles.map(async path => {
   const input = new URL(path, import.meta.url);

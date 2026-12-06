@@ -83,7 +83,7 @@ function readExhibit(exhibit) {
   openLabel(exhibit.title, openGallery.name, isHangTuah ? '' : exhibit.text ?? 'Coming soon', isHangTuah);
   const activity = exhibitActivities[exhibit.pedestal];
   if (activity) {
-    activityLink.href = new URL('../../HeritageVerse-3-Exhibits/' + activity.page, import.meta.url).href;
+    activityLink.href = new URL('../../' + activity.page, import.meta.url).href;
     activityLink.setAttribute('aria-label', `Activity: ${activity.title}`);
     activityLink.hidden = false;
   }

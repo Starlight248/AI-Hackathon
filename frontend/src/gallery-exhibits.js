@@ -1,12 +1,14 @@
 export const exhibitActivities = {
-  1: { title: 'Makara', page: 'heritageverse-makara.html' },
-  5: { title: 'Turiang', page: 'heritageverse-turiang.html' },
-  8: { title: 'Wayang Kulit Kelantan', page: 'heritageverse-shadow-play.html' },
+  1: { title: 'Makara', page: 'HeritageVerse-3-Exhibits/heritageverse-makara.html' },
+  2: { title: 'Wau Bulan Workshop', page: 'wau/wau/main.html' },
+  5: { title: 'Turiang', page: 'HeritageVerse-3-Exhibits/heritageverse-turiang.html' },
+  8: { title: 'Wayang Kulit Kelantan', page: 'HeritageVerse-3-Exhibits/heritageverse-shadow-play.html' },
 };
 
 export const galleryExhibits = [
   { pedestal: 1, id: 'makara', filename: 'Makara.glb', title: 'Makara', size: 1.55, scale: 2 },
-  { pedestal: 2, id: 'pendinng', filename: 'Pendinng.glb', title: 'Pendinng', size: 1.35 },
+  { pedestal: 2, id: 'wau', filename: 'Wau.glb', title: 'Wau Bulan', size: 1.8,
+    text: 'Explore the moon kite in the workshop. Assemble its bamboo frame, decorate the sail, and launch your design into the sky gallery.' },
   { pedestal: 3, id: 'al-quran', filename: 'Al-Quran Seratus Tahun.glb', title: 'Al-Quran Seratus Tahun', size: 1.45 },
   { pedestal: 4, id: 'gasing', filename: 'gasing.glb', title: 'Gasing', size: 1.45 },
   { pedestal: 5, id: 'ribbed-jar', filename: 'hi3d-双耳纵棱陶罐_1.glb', title: 'Ribbed Jar with Two Handles', size: .83, offsetZ: -1.55 },
