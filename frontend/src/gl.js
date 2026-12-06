@@ -7,19 +7,27 @@ layout(location=0) in vec3 position;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec2 uv;
 layout(location=3) in vec3 color;
+layout(location=4) in float headWeight;
 uniform vec3 eye, right, up, forward;
 uniform vec3 offset;
 uniform vec4 transform;
 uniform vec2 lens;
 uniform float buildingHeightScale;
 uniform int material;
+uniform bool skinned;
+uniform mat4 joints[2];
 out vec3 point, surfaceNormal, tint;
 out vec2 texCoord;
 vec3 rotate(vec3 p) {
   return vec3(transform.x*p.x + transform.y*p.z, p.y, -transform.y*p.x + transform.x*p.z);
 }
 void main() {
-  point = rotate(position * transform.z) + offset;
+  vec3 posedPosition = position;
+  if (skinned) {
+    vec4 vertex = vec4(position, 1.);
+    posedPosition = mix(joints[0] * vertex, joints[1] * vertex, headWeight).xyz;
+  }
+  point = rotate(posedPosition * transform.z) + offset;
   if (material != 2) point.y *= buildingHeightScale;
   surfaceNormal = rotate(normal);
   tint = color;
@@ -94,6 +102,8 @@ export function createRenderer(canvas, background = [.43, .59, .68, 1]) {
   const uniform = name => gl.getUniformLocation(program, name);
   const [eye, right, up, forward, offset, transform, lens, material, buildingHeightScale, opacity] =
     ['eye', 'right', 'up', 'forward', 'offset', 'transform', 'lens', 'material', 'buildingHeightScale', 'opacity'].map(uniform);
+  const skinned = uniform('skinned');
+  const joints = uniform('joints[0]');
   gl.uniform1i(uniform('colorMap'), 0);
   gl.uniform1f(buildingHeightScale, configuredHeightScale);
 
@@ -103,11 +113,12 @@ export function createRenderer(canvas, background = [.43, .59, .68, 1]) {
     gl.bufferData(target, data, gl.STATIC_DRAW);
   }
 
-  function mesh(vertices, indices) {
+  function mesh(vertices, indices, hasSkin = false) {
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     const attributes = indices ? [[0, 3, 0], [2, 2, 3]] : [[0, 3, 0], [1, 3, 3], [2, 2, 6], [3, 3, 8]];
-    const stride = indices ? 5 : 11;
+    if (hasSkin) attributes.push([4, 1, 5]);
+    const stride = indices ? (hasSkin ? 6 : 5) : 11;
     buffer(gl.ARRAY_BUFFER, vertices);
     for (const [location, size, start] of attributes) {
       gl.enableVertexAttribArray(location);
@@ -149,11 +160,13 @@ export function createRenderer(canvas, background = [.43, .59, .68, 1]) {
       const field = 1.37;
       gl.uniform2f(lens, field * Math.min(1, height / width), field * Math.min(1, width / height));
     },
-    draw(shape, position = [0, 0, 0], angle = 0, size = 1, map, type = 0, alpha = 1) {
+    draw(shape, position = [0, 0, 0], angle = 0, size = 1, map, type = 0, alpha = 1, pose) {
       gl.uniform3fv(offset, position);
       gl.uniform4f(transform, Math.cos(angle), Math.sin(angle), size, 0);
       gl.uniform1i(material, type);
       gl.uniform1f(opacity, alpha);
+      gl.uniform1i(skinned, pose ? 1 : 0);
+      if (pose) gl.uniformMatrix4fv(joints, false, pose);
       if (map) gl.bindTexture(gl.TEXTURE_2D, map);
       gl.bindVertexArray(shape.vao);
       if (alpha < 1) {
@@ -175,7 +188,10 @@ export async function fetchExhibit(id, renderer) {
   if (!response.ok) throw new Error('Model request failed');
   const data = await response.arrayBuffer();
   const header = new DataView(data);
-  const partCount = header.getUint32(0, true);
+  const flags = header.getUint32(0, true);
+  const partCount = flags & 0x7fffffff;
+  const hasSkin = (flags & 0x80000000) !== 0;
+  const stride = hasSkin ? 6 : 5;
   const bottom = header.getFloat32(4, true);
   const opaque = [], transparent = [];
   let offset = 8;
@@ -186,9 +202,9 @@ export async function fetchExhibit(id, renderer) {
     const color = new Uint8ClampedArray(data.slice(offset + 12, offset + 16));
     const alpha = color[3] / 255;
     const vertexStart = offset + 16;
-    const indexStart = vertexStart + vertexCount * 20;
+    const indexStart = vertexStart + vertexCount * stride * 4;
     const imageStart = indexStart + indexCount * 4;
-    const vertices = new Float32Array(data, vertexStart, vertexCount * 5);
+    const vertices = new Float32Array(data, vertexStart, vertexCount * stride);
     const indices = new Uint32Array(data, indexStart, indexCount);
     offset = imageStart + Math.ceil(imageLength / 4) * 4;
     let texture;
@@ -204,8 +220,15 @@ export async function fetchExhibit(id, renderer) {
       color[3] = 255;
       texture = renderer.texture(new ImageData(color, 1, 1));
     }
-    const shape = renderer.mesh(vertices, indices);
+    const shape = renderer.mesh(vertices, indices, hasSkin);
     (alpha < 1 ? transparent : opaque).push({ shape, texture, alpha });
   }
-  return { opaque, transparent, bottom };
+  let animation;
+  if (hasSkin) {
+    const frameCount = header.getUint32(offset, true);
+    const duration = header.getFloat32(offset + 4, true) * 1000;
+    const frames = Array.from({ length: frameCount }, (_, index) => new Float32Array(data, offset + 8 + index * 128, 32));
+    animation = { duration, frames };
+  }
+  return { opaque, transparent, bottom, animation };
 }

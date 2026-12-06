@@ -29,7 +29,10 @@ export async function decodeDracoMesh(data, attributeIds) {
       decoder.GetFaceFromMesh(mesh, index / 3, face);
       for (let vertex = 0; vertex < 3; vertex++) indices[index + vertex] = face.GetValue(vertex);
     }
-    return { position: attribute('POSITION'), uv: attribute('TEXCOORD_0'), indices };
+    return {
+      position: attribute('POSITION'), uv: attribute('TEXCOORD_0'), indices,
+      joints: attribute('JOINTS_0'), weights: attribute('WEIGHTS_0'),
+    };
   } finally {
     for (const object of [face, attributeData, mesh, input, decoder]) draco.destroy(object);
   }

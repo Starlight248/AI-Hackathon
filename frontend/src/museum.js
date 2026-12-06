@@ -274,6 +274,8 @@ function start() {
   const models = new Map();
   const modelErrors = new Set();
   let bird;
+  let birdAnimationStart;
+  let birdPose;
   let redraw = true;
   new ResizeObserver(() => { redraw = true; }).observe(canvas);
   fetchExhibit('bird-guide', renderer).then(model => {
@@ -305,7 +307,7 @@ function start() {
       const { x, z, yaw } = follower.bird;
       const y = groundHeight(z) * buildingHeightScale + .9 - bird.bottom * lobbyGuide.size;
       for (const { shape, texture } of bird.opaque) {
-        renderer.draw(shape, [x, y, z], yaw, lobbyGuide.size, texture, material.artifact);
+        renderer.draw(shape, [x, y, z], yaw, lobbyGuide.size, texture, material.artifact, 1, birdPose);
       }
     }
     if (eye.z > entrance.z) {
@@ -340,6 +342,20 @@ function start() {
       for (let step = 0; step < steps; step++) controls(elapsed/steps, level.walls);
     }
     if (!exhibitDialog.open && follower.advance(elapsed, (x, z) => passable(x, z, level.walls, doorStates))) redraw = true;
+    if (bird?.animation) {
+      const { duration, frames } = bird.animation;
+      const nearBird = Math.hypot(eye.x - follower.bird.x, eye.z - follower.bird.z) < 13;
+      if (!nearBird) birdAnimationStart = undefined;
+      else if (!exhibitDialog.open) {
+        birdAnimationStart ??= now;
+        const time = (now - birdAnimationStart) % duration;
+        const pose = frames[Math.floor(time / duration * (frames.length - 1))];
+        if (pose !== birdPose) {
+          birdPose = pose;
+          redraw = true;
+        }
+      }
+    }
     updateHud(modelErrors);
     showCoordinates?.(eye.x, groundHeight(eye.z) * buildingHeightScale, eye.z);
     if (redraw || drawn.x !== eye.x || drawn.z !== eye.z || drawn.yaw !== eye.yaw ||

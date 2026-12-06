@@ -17,8 +17,14 @@ export async function prepareExhibit(file) {
     return new Type(file.buffer, file.byteOffset + binaryStart + (view.byteOffset || 0) +
       (accessor.byteOffset || 0), accessor.count * channels);
   };
+  let animation;
+  if (gltf.animations?.some(clip => clip.name === 'Head Shake Loop')) {
+    const { prepareBirdAnimation } = await import('./bird-animation.js');
+    animation = prepareBirdAnimation(gltf, read, middle, size);
+  }
   const header = Buffer.alloc(8);
-  header.writeUInt32LE(primitives.length, 0);
+  // The high bit denotes six floats per vertex and an animation trailer after the meshes.
+  header.writeUInt32LE(primitives.length + (animation ? 0x80000000 : 0), 0);
   header.writeFloatLE((min[1] - middle[1]) / size, 4);
   function bufferView(index) {
     const view = gltf.bufferViews[index];
@@ -39,8 +45,10 @@ export async function prepareExhibit(file) {
         indices: read(primitive.indices, Uint32Array, 1),
       };
     }
-    const { position, uv, indices } = geometry;
-    const { vertices, triangles } = prepareGeometry(position, uv, indices, middle, size);
+    const { position, uv, indices, joints, weights } = geometry;
+    const stride = animation ? 6 : 5;
+    const { vertices, triangles } = animation ? skinnedGeometry(position, uv, indices, middle, size, joints, weights) :
+      prepareGeometry(position, uv, indices, middle, size);
     const { pbrMetallicRoughness: material, alphaMode } = gltf.materials[primitive.material];
     const [red, green, blue, alpha] = material.baseColorFactor ?? [1, 1, 1, 1];
     const color = [red, green, blue, alphaMode === 'BLEND' ? alpha : 1];
@@ -50,18 +58,44 @@ export async function prepareExhibit(file) {
       texture = bufferView(image.bufferView);
     }
     const partHeader = Buffer.alloc(16);
-    partHeader.writeUInt32LE(vertices.length / 5, 0);
+    partHeader.writeUInt32LE(vertices.length / stride, 0);
     partHeader.writeUInt32LE(triangles.length, 4);
     partHeader.writeUInt32LE(texture.length, 8);
     color.forEach((channel, index) => { partHeader[12 + index] = Math.round(channel * 255); });
     const padding = Buffer.alloc((4 - texture.length % 4) % 4);
     return [partHeader, bytes(vertices), bytes(triangles), texture, padding];
   }));
-  return Buffer.concat([header, ...parts.flat()]);
+  const chunks = [header, ...parts.flat()];
+  if (animation) {
+    const trailer = Buffer.alloc(8);
+    trailer.writeUInt32LE(animation.frameCount, 0);
+    trailer.writeFloatLE(animation.duration, 4);
+    chunks.push(trailer, bytes(animation.matrices));
+  }
+  return Buffer.concat(chunks);
 }
 
 function bytes(array) {
   return Buffer.from(array.buffer, array.byteOffset, array.byteLength);
+}
+
+function skinnedGeometry(position, uv, indices, middle, size, joints, weights) {
+  if (!joints || !weights) throw new Error('Animated bird is missing vertex weights');
+  const count = position.length / 3;
+  const vertices = new Float32Array(count * 6);
+  for (let index = 0; index < count; index++) {
+    const offset = index * 6;
+    for (let axis = 0; axis < 3; axis++) vertices[offset + axis] = (position[index * 3 + axis] - middle[axis]) / size;
+    vertices[offset + 3] = uv[index * 2];
+    vertices[offset + 4] = uv[index * 2 + 1];
+    let headWeight = 0, totalWeight = 0;
+    for (let influence = index * 4; influence < index * 4 + 4; influence++) {
+      totalWeight += weights[influence];
+      if (joints[influence] === 1) headWeight += weights[influence];
+    }
+    vertices[offset + 5] = totalWeight ? headWeight / totalWeight : 0;
+  }
+  return { vertices, triangles: indices };
 }
 
 function prepareGeometry(position, uv, indices, middle, size) {

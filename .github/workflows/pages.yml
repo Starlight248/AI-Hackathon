@@ -29,7 +29,7 @@ jobs:
             frontend
             Asset
             Bird/assets
-            Bird/vendor/three/addons/libs/draco/gltf
+            Bird/vendor/three
       - name: Download the Celepa model from Git LFS
         run: git lfs pull --include="Asset/Celepa.glb" --exclude=""
       - uses: actions/setup-node@v4
