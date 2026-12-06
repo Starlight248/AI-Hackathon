@@ -1,0 +1,43 @@
+name: Publish Museum Map
+
+on:
+  push:
+    branches: [ya]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: heritageverse-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            heritageverse-source/HeritageVerse/frontend
+            HeritageVerse-3-Exhibits
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build the map
+        working-directory: heritageverse-source/HeritageVerse/frontend
+        run: |
+          npm ci
+          npm run build:pages
+      - name: Include the three exhibit activities
+        run: cp -R HeritageVerse-3-Exhibits heritageverse-source/HeritageVerse/frontend/dist/pages/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: heritageverse-source/HeritageVerse/frontend/dist/pages
+      - id: deployment
+        uses: actions/deploy-pages@v4

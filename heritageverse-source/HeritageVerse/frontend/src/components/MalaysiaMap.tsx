@@ -190,7 +190,7 @@ export default function MalaysiaMap({ onVisit }: { onVisit: (pin: HTMLButtonElem
     }}>
     <span className="sr-only" id="atlas-instructions">Drag or use arrow keys to move. Scroll, pinch or use plus and minus to zoom. Select a pin to open a museum.</span>
     {scale > 0 && <>
-      <img className="atlas-sheet" src={tall ? '/assets/malaysia-atlas-portrait.webp' : '/assets/malaysia-atlas.webp'}
+      <img className="atlas-sheet" src={`${import.meta.env.BASE_URL}assets/${tall ? 'malaysia-atlas-portrait.webp' : 'malaysia-atlas.webp'}`}
         style={{ left: topLeft.x, top: topLeft.y, width: (bounds.east - bounds.west) * scale, height: (bounds.north - bounds.south) * scale }}
         alt="" draggable={false} fetchPriority="high" />
       {geography.filter(([, , , kind]) => kind !== 'detail' || camera.zoom > 1.9).map(([name, longitude, latitude, kind]) => {

@@ -13,6 +13,7 @@ const copy = {
   ms: {
     back: 'Kembali ke peta',
     visit: 'Lawat muzium',
+    activities: 'Aktiviti pameran',
     language: 'Tukar bahasa',
     photo: 'Pintu masuk utama Muzium Negara dengan tangga dan mural mozek',
     description: 'Dibuka di Kuala Lumpur pada tahun 1963, Muzium Negara menampilkan seni bina yang diilhamkan oleh istana Melayu tradisional. Empat galeri utamanya menelusuri sejarah negara dari zaman prasejarah dan kerajaan Melayu, melalui zaman penjajahan hingga Malaysia moden.',
@@ -20,6 +21,7 @@ const copy = {
   en: {
     back: 'Back to map',
     visit: 'Visit',
+    activities: 'Exhibit activities',
     language: 'Change language',
     photo: 'Muzium Negara’s main entrance, steps and mosaic murals',
     description: 'Opened in Kuala Lumpur in 1963, Malaysia’s national museum draws on the architecture of traditional Malay palaces. Its four main galleries trace the country’s history from prehistory and the Malay kingdoms through the colonial era to modern Malaysia.',
@@ -27,11 +29,18 @@ const copy = {
   'zh-Hans': {
     back: '返回地图',
     visit: '参观',
+    activities: '展品互动活动',
     language: '切换语言',
     photo: '马来西亚国家博物馆的主入口、台阶和马赛克壁画',
     description: '马来西亚国家博物馆于 1963 年在吉隆坡开放，建筑设计取材于传统马来宫殿。馆内四个主要展厅从史前时期和马来王国讲起，展现殖民时期及现代马来西亚的发展。',
   },
-} satisfies Record<Language, { back: string; visit: string; language: string; photo: string; description: string }>;
+} satisfies Record<Language, { back: string; visit: string; activities: string; language: string; photo: string; description: string }>;
+
+const activities = [
+  { file: 'heritageverse-makara.html', label: { ms: 'Makara', en: 'Makara', 'zh-Hans': '摩竭' } },
+  { file: 'heritageverse-turiang.html', label: { ms: 'Kapal Karam Turiang', en: 'Turiang Shipwreck', 'zh-Hans': '吐良号沉船' } },
+  { file: 'heritageverse-shadow-play.html', label: { ms: 'Wayang Kulit Kelantan', en: 'Kelantan Shadow Puppetry', 'zh-Hans': '吉兰丹皮影戏' } },
+];
 
 const languageStorageKey = 'heritageverse-museum-language';
 
@@ -56,6 +65,7 @@ export default function MuseumIntroduction({ active, playingVisit, onBack, onVis
   const [language, setLanguage] = useState(initialLanguage);
   const [menuOpen, setMenuOpen] = useState(false);
   const text = copy[language];
+  const pages = import.meta.env.MODE === 'pages';
 
   useEffect(() => {
     if (active) title.current?.focus({ preventScroll: true });
@@ -89,6 +99,14 @@ export default function MuseumIntroduction({ active, playingVisit, onBack, onVis
     closeLanguageMenu();
   }
 
+  function setActivityLanguage() {
+    try {
+      localStorage.setItem('heritageverse-language', language === 'zh-Hans' ? 'zh' : language);
+    } catch {
+      // The activity still opens when browser storage is unavailable.
+    }
+  }
+
   return <main className="museum-introduction" data-active={active} lang={language}
     aria-labelledby="museum-introduction-title" inert={!active || playingVisit}
     onKeyDown={event => {
@@ -98,16 +116,20 @@ export default function MuseumIntroduction({ active, playingVisit, onBack, onVis
       }
     }}>
     <div className="museum-introduction-photo">
-      <img src="/assets/muzium-negara-entrance.webp" alt={text.photo}
+      <img src={`${import.meta.env.BASE_URL}assets/muzium-negara-entrance.webp`} alt={text.photo}
         width={1360} height={1020} decoding="async" fetchPriority="low" draggable={false} />
     </div>
     <div className="museum-introduction-copy">
       <h1 id="museum-introduction-title" ref={title} tabIndex={-1} lang="ms">Muzium Negara</h1>
       <p aria-live="polite">{text.description}</p>
-      <button className="museum-introduction-visit" type="button" onClick={event => onVisit(event.currentTarget)}>
+      {pages ? <nav className="museum-introduction-activities" aria-label={text.activities}>
+        {activities.map(({ file, label }) => <a key={file} href={`${import.meta.env.BASE_URL}HeritageVerse-3-Exhibits/${file}`} onClick={setActivityLanguage}>
+          {label[language]}
+        </a>)}
+      </nav> : <button className="museum-introduction-visit" type="button" onClick={event => onVisit(event.currentTarget)}>
         <DoorOpen size={21} aria-hidden="true" />
         {text.visit}
-      </button>
+      </button>}
     </div>
     <button className="museum-introduction-icon museum-introduction-back" type="button" aria-label={text.back}
       title={text.back} onClick={onBack}><ArrowLeft size={22} aria-hidden="true" /></button>
