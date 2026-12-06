@@ -24,6 +24,7 @@ jobs:
         with:
           sparse-checkout: |
             heritageverse-source/HeritageVerse/frontend
+            heritageverse-source/HeritageVerse/backend/knowledge
             HeritageVerse-3-Exhibits
       - uses: actions/setup-node@v4
         with:
