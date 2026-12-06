@@ -164,8 +164,8 @@ export default function App() {
         setPlayingVisit(true);
       }} />
       {playingVisit && <MuseumVisitTransition onComplete={() => {
-        const lobbyUrl = import.meta.env.VITE_MUSEUM_LOBBY_URL ?? (import.meta.env.DEV ? 'http://127.0.0.1:4173/lobby' : '/lobby');
-        window.location.assign(lobbyUrl);
+        const visitUrl = import.meta.env.VITE_MUSEUM_LOBBY_URL ?? (import.meta.env.DEV ? 'http://127.0.0.1:4173/museum' : '/museum');
+        window.location.assign(visitUrl);
       }} onFinished={() => {
         setPlayingVisit(false);
         requestAnimationFrame(() => lastVisit.current?.focus({ preventScroll: true }));

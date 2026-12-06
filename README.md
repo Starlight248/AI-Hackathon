@@ -18,11 +18,11 @@ npm --prefix frontend run build:entrance
 npm --prefix frontend run dev
 ```
 
-打开 [HeritageVerse](http://127.0.0.1:4173)，在地图上选择 **Muzium Negara**，再点 **Visit** 进入 3D 大厅。也可以直接打开 [大厅](http://127.0.0.1:4173/lobby) 或 [博物馆外景](http://127.0.0.1:4173/museum)。
+打开 [HeritageVerse](http://127.0.0.1:4173)，在地图上选择 **Muzium Negara**，再点 **Visit** 到达博物馆外面。也可以直接打开 [大厅](http://127.0.0.1:4173/lobby) 或 [博物馆外景](http://127.0.0.1:4173/museum)。
 
 - 用 **WASD** 移动，按住 **Shift** 跑步，用鼠标拖动或方向键转动视角，用 **E** 互动。触屏上可用方向按钮移动，拖动画面转动视角。
-- 从地图进入会直接到大厅。Bird 会跟随玩家经过已开放的动线。走近按 **E** 或点 **Chat with Bird Guide** 可打开聊天，回答来自根目录的 `muzium_knowledge base` 和项目自带展品资料。
-- 从 `/museum` 进入会从室外原点出发。沿台阶上去，从正面左侧的 **Main Entrance** 按 **E** 开门。
+- 从地图点 **Visit** 或打开 `/museum` 会从室外原点出发。沿台阶上去，从正面左侧的 **Main Entrance** 按 **E** 开门。
+- 进入大厅后，Bird 会跟随玩家经过已开放的动线。走近按 **E** 或点 **Chat with Bird Guide** 可打开聊天，回答来自根目录的 `muzium_knowledge base` 和项目自带展品资料。
 - 一楼左侧是 **Gallery B**，右侧是 **Gallery A**。两间展厅都设有前入口和后出口。Gallery B 从大厅前门按 **E** 进入，在展厅内按 **E** 打开后门并返回大厅。Gallery A 暂未开放。
 - Gallery B 有 11 个展位和 15 件展品。05 号展示五件陶器，10 号的 Hang Tuah 展柜与 11 号的 Perak Royal Throne 直接落地。铭牌显示展品英文名称，08 号保留编号。将 `frontend/src/pedestals.js` 中的 `SHOW_PEDESTAL_LABELS` 改为 `false` 并刷新页面，即可隐藏铭牌。
 - 01、05、08 号展签里的 **Activity** 会在新标签页打开 Makara、Turiang 和 Wayang Kulit 活动。05 号的五件陶器共用同一个 Turiang 活动。

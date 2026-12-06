@@ -36,7 +36,7 @@
       <div class="wrap">
         <h1>HeritageVerse</h1>
         <p>Explore Malaysia’s National Museum and its interactive exhibits.</p>
-        <a class="visit" id="visit" href="./lobby" hidden>Enter the 3D Museum</a>
+        <a class="visit" id="visit" href="./museum" hidden>Visit the 3D Museum</a>
         <p id="local-visit">To visit the 3D museum with the Bird Guide, start <code>Start-HeritageVerse.bat</code> from the project folder.</p>
       </div>
     </header>
@@ -54,7 +54,7 @@
       if (!localStorage.getItem('heritageverse-language')) localStorage.setItem('heritageverse-language', 'en');
     } catch {}
     if (location.protocol !== 'file:') {
-      fetch('./lobby', { method: 'HEAD' }).then(response => {
+      fetch(document.getElementById('visit').href, { method: 'HEAD' }).then(response => {
         if (!response.ok) return;
         document.getElementById('visit').hidden = false;
         document.getElementById('local-visit').hidden = true;
